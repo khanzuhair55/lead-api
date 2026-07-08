@@ -1,9 +1,12 @@
 # Working conventions for this project
 
 ## Git workflow
-- Check `git status` at the start of a session to see if anything's uncommitted from before.
-- Commit at the end of a session, or after a meaningful chunk of work, with a message describing what changed and why (not just "update").
-- Ask before pushing ("push too?") rather than assuming — pushing is a separate, explicit step from committing.
+Follow this order at the end of a session, or after a meaningful chunk of work:
+1. Check `git status` at the start of a session to see if anything's uncommitted from before.
+2. Make the code/config changes.
+3. Update `README.md` and/or `SCHEMA.md` if this session's changes made either stale (see "Docs to keep in sync" below) — do this *before* committing, not as a follow-up commit.
+4. Commit — code changes and any doc updates together, in the same commit, with a message describing what changed and why (not just "update").
+5. Ask before pushing ("push too?") rather than assuming — pushing is a separate, explicit step from committing.
 
 ## Remote
 Private GitHub repo: `github.com/khanzuhair55/airotone-api`. Push/pull via the
