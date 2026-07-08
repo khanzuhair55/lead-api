@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+sync.log
+sync_state.json
+.claude/settings.local.json
