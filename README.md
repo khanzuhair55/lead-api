@@ -22,9 +22,8 @@ Run once, to create the Airtable base structure:
 ```
 python setup_airtable.py
 ```
-Creates 4 of the Airtable tables (States, Awards, Opportunities, Events) in the base
-specified by `AIRTABLE_BASE_ID`. **This does not create the `Orgs` table that
-`sync.py` also writes to — see "Known gaps" below.**
+Creates the 5 Airtable tables (States, Awards, Opportunities, Events, Orgs) in the
+base specified by `AIRTABLE_BASE_ID`.
 
 Run once, to enrich the States table with supplementary data from `data/rhtp_50state_airotone_bd.csv`:
 ```
@@ -47,12 +46,15 @@ python sync.py
 
 ## Known gaps
 
-- **Schema drift**: the live Airtable base has tables and fields well beyond what
-  the scripts in this repo create (e.g. the `Orgs` table itself, several rollup/formula
-  fields on States and Awards, and 4 entirely separate tables — `SORHS`, `SORH Contacts`,
-  `SRHAS`, `rhtp spotlight 50` — with no code managing them at all). See
+- **Schema drift**: the live Airtable base has fields well beyond what the scripts
+  in this repo create (several rollup/formula fields on States and Awards), plus
+  4 entirely separate tables — `SORHS`, `SORH Contacts`, `SRHAS`, `rhtp spotlight 50`
+  — that were manually seeded and have no code managing them at all. See
   [`SCHEMA.md`](SCHEMA.md) for the full live schema snapshot and a field-by-field
   breakdown of what's script-managed vs. not.
+- **Orgs table TODO fields**: `fitScore`, `connectorValue`, and `rhtpLane` on the
+  Orgs table are not computed by any script yet — the logic for these hasn't been
+  defined. See `SCHEMA.md`'s Orgs section.
 - **Duplicate award skiplist**: `sync.py` maintains a manually-audited list of known
   duplicate award records (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded
   from every sync. Each entry has an inline comment explaining why it was flagged —

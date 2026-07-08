@@ -92,10 +92,11 @@ Created by `setup_airtable.py`, synced by `sync.py`.
 | topics | multipleSelects | matches code |
 
 ### Orgs
-**Not created by any script in this repo.** Exists live with description
-"Unique awardee organizations derived from Awards" — confirms it was created
-deliberately (likely a one-off API session), just never saved as a permanent
-script here. Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`.
+Created by `setup_airtable.py` (added after this schema was originally
+documented — previously this table existed live but wasn't reproducible from
+any script). Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`,
+which re-derives Orgs from the full Awards table on every sync run, so new
+unique awardees are picked up automatically.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -105,9 +106,9 @@ script here. Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`.
 | awardCount | number | written by `sync.py` |
 | linkedAwards | multipleRecordLinks → Awards | written by `sync.py` |
 | layer | singleLineText | written by `sync.py` (always "1") |
-| fitScore | number | **not written by any script** — populated some other way |
-| connectorValue | singleLineText | **not written by any script** |
-| rhtpLane | singleLineText | **not written by any script** |
+| fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
+| connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
+| rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 
 ## Tables with no corresponding code
 

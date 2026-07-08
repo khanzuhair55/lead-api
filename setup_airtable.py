@@ -159,6 +159,16 @@ TABLES = [
 ]
 
 
+def link_field(name, linked_table_id):
+    return {"name": name, "type": "multipleRecordLinks", "options": {"linkedTableId": linked_table_id}}
+
+
+def get_table_id(name: str) -> str:
+    r = requests.get(META_URL, headers=HEADERS)
+    r.raise_for_status()
+    return next(t["id"] for t in r.json()["tables"] if t["name"] == name)
+
+
 def main():
     existing = existing_table_names()
     for table in TABLES:
@@ -169,6 +179,32 @@ def main():
         result = create_table(table)
         if result:
             print(f"  ✓ created (id={result.get('id', '?')})")
+
+    # Orgs depends on Awards' table id for its linkedAwards field, so it's built
+    # after Awards is guaranteed to exist rather than being a static TABLES entry.
+    orgs_table = {
+        "name": "Orgs",
+        "description": "Unique awardee organizations derived from Awards",
+        "fields": [
+            text("orgName"),        # primary field
+            text("state"),
+            text("entityType"),
+            number("awardCount"),
+            link_field("linkedAwards", get_table_id("Awards")),
+            text("layer"),
+            number("fitScore"),
+            text("connectorValue"),
+            text("rhtpLane"),
+        ],
+    }
+    if orgs_table["name"] in existing:
+        print(f"✓ '{orgs_table['name']}' already exists — skipping")
+    else:
+        print(f"Creating '{orgs_table['name']}' …")
+        result = create_table(orgs_table)
+        if result:
+            print(f"  ✓ created (id={result.get('id', '?')})")
+
     print("\nDone — Airtable schema ready.")
 
 
