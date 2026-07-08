@@ -1,0 +1,175 @@
+# Airtable Schema Snapshot
+
+This is a point-in-time snapshot of the **live** Airtable base structure, pulled
+directly from the Airtable Metadata API on 2026-07-08. It is not generated
+automatically and will drift out of date as the base changes — re-run the query
+below if you need current state:
+
+```
+GET https://api.airtable.com/v0/meta/bases/{AIRTABLE_BASE_ID}/tables
+Authorization: Bearer {AIRTABLE_TOKEN}
+```
+
+It exists because the live base has meaningfully more structure than the scripts
+in this repo create — see the notes under each table below.
+
+## Tables managed by this repo's scripts
+
+### States
+Created by `setup_airtable.py`, enriched by `enrich_states_rhtp.py`, synced by `sync.py`.
+
+| Field | Type | Notes |
+|---|---|---|
+| code | singleLineText | primary field |
+| name | singleLineText | |
+| region | singleLineText | |
+| cahCount | number | |
+| awardeeCount | number | |
+| awardedTotal26 | rollup | **not created by any script** — rolls up via the Awards link field |
+| fundingFY26_M | currency | from `enrich_states_rhtp.py` |
+| fundingLeft | formula | **not created by any script** |
+| airotoneFitScore | number | from `enrich_states_rhtp.py` |
+| airotoneFitTier | singleSelect (High/Med/Low) | from `enrich_states_rhtp.py` |
+| rpmPolicyCommitment | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
+| techStartupFund | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
+| mentionsTelehealth | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
+| mentionsRPM | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
+| mentionsChronicDisease | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
+| airotoneFitNotes | multilineText | from `enrich_states_rhtp.py` |
+| lastActivity | date | |
+| Awards | multipleRecordLinks → Awards | **not created by any script** |
+| awardedTotal_static_legacy | currency | **not created by any script** — legacy field |
+| fundingLeft_static_legacy | currency | **not created by any script** — legacy field |
+
+### Awards
+Created by `setup_airtable.py`, synced by `sync.py`.
+
+| Field | Type | Notes |
+|---|---|---|
+| id | singleLineText | primary field |
+| state | singleLineText | |
+| fiscalYear | singleLineText | |
+| awardeeName | singleLineText | |
+| federalAmount | currency | |
+| currentPeriodAmount | formula | **not created by any script** |
+| activityType | singleSelect | live choices list is longer than `setup_airtable.py`'s — includes extra values like `HEALTH_INFORMATION_TECHNOLOGY`, `WORKFORCE`, `EMS_DEVELOPMENT`, `POPULATION_HEALTH`, `NETWORK_DEVELOPMENT`, `QUALITY_IMPROVEMENT`, `FINANCE`, `REGIONAL_PARTNERSHIP`, `CAPITAL_INVESTMENT`, `TRANSPORTATION_EXPANSION`, `RECOVERY`, `TREATMENT`, and a couple of freeform-looking values |
+| programDescription | multilineText | |
+| Orgs | multipleRecordLinks → Orgs | **not created by any script** |
+| stateLink | multipleRecordLinks → States | written by `sync.py`'s `build_award_record()` |
+
+Note: `sync.py` maintains a manually-audited list of duplicate award IDs
+(`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded from sync — see
+inline comments in `sync.py` for the per-ID rationale and audit history.
+
+### Opportunities
+Created by `setup_airtable.py`, synced by `sync.py`. Matches code as-is — no drift found.
+
+| Field | Type |
+|---|---|
+| id | singleLineText (primary) |
+| state | singleLineText |
+| title | singleLineText |
+| type | singleSelect (RFP/RFA/NOFO/GRANT/AWARD/IFB) |
+| status | singleSelect (OPEN/CLOSING_SOON/UPCOMING/AMENDED/CLOSED) |
+| summary | multilineText |
+| budgetMax | currency |
+| dueDate | date |
+| sourceUrl | url |
+
+### Events
+Created by `setup_airtable.py`, synced by `sync.py`.
+
+| Field | Type | Notes |
+|---|---|---|
+| id | singleLineText | primary field |
+| state | singleLineText | |
+| title | singleLineText | |
+| eventType | singleSelect | live choices include extras not in `setup_airtable.py`: `ANNOUNCEMENT`, `QA_SESSION`, `TOWN_HALL`, `OFFICE_HOURS` |
+| status | singleSelect (UPCOMING/LIVE/COMPLETED/CANCELLED) | |
+| startAt | date | |
+| hostAgency | singleLineText | |
+| registrationUrl | url | |
+| topics | multipleSelects | matches code |
+
+### Orgs
+**Not created by any script in this repo.** Exists live with description
+"Unique awardee organizations derived from Awards" — confirms it was created
+deliberately (likely a one-off API session), just never saved as a permanent
+script here. Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`.
+
+| Field | Type | Notes |
+|---|---|---|
+| orgName | singleLineText | primary field, written by `sync.py` |
+| state | singleLineText | written by `sync.py` |
+| entityType | singleLineText | written by `sync.py` (always "Subrecipient") |
+| awardCount | number | written by `sync.py` |
+| linkedAwards | multipleRecordLinks → Awards | written by `sync.py` |
+| layer | singleLineText | written by `sync.py` (always "1") |
+| fitScore | number | **not written by any script** — populated some other way |
+| connectorValue | singleLineText | **not written by any script** |
+| rhtpLane | singleLineText | **not written by any script** |
+
+## Tables with no corresponding code
+
+These tables exist live in the base but nothing in this repo creates, reads,
+or writes them. Populated through some entirely separate, undocumented process.
+
+### SORHS
+| Field | Type |
+|---|---|
+| State | multilineText |
+| Organization Name | multilineText |
+| FORHP Region | singleSelect (Region A–E) |
+| Org Type | singleSelect (State Government SORH / University Based SORH / Non-Profit SORH / Non Profit SORH) |
+| Primary Email | multilineText |
+| Phone | multilineText |
+| Address | multilineText |
+| Website | multilineText |
+| Year Founded | number |
+| Affiliation | multilineText |
+| Department | multilineText |
+| NOSORH Profile URL | multilineText |
+| Contact Count | number |
+
+### SORH Contacts
+| Field | Type |
+|---|---|
+| State | multilineText |
+| Organization Name | singleSelect (all 50 state SORH org names) |
+| Contact Name | multilineText |
+| Title | multilineText |
+| Is Company Administrator | singleSelect (blank/Yes) |
+
+### SRHAS
+| Field | Type |
+|---|---|
+| Organization Name | multilineText |
+| Abbreviation | multilineText |
+| States Covered | multipleSelects (state names) |
+| Website | multilineText |
+| Description | multilineText |
+| RHIhub Detail URL | multilineText |
+
+### rhtp spotlight 50
+| Field | Type |
+|---|---|
+| stateCode | multilineText |
+| stateName | multilineText |
+| fundingFY26_M | number |
+| execSummary | multilineText |
+| keyThemes | multilineText |
+| spotlightInitiatives | multilineText |
+| proposedOutcomes | multilineText |
+| statePolicyActions | multilineText |
+| mentionsTelehealth | checkbox |
+| mentionsRPM | checkbox |
+| mentionsChronicDisease | checkbox |
+| mentionsWorkforce | checkbox |
+| mentionsMaternalHealth | checkbox |
+| mentionsAI | checkbox |
+| mentionsBehavioralHealth | checkbox |
+| rpmPolicyCommitment | checkbox |
+| techStartupFund | checkbox |
+| airotoneFitScore | number |
+| airotoneFitTier | singleSelect (Low/High/Med) |
+| airotoneFitNotes | multilineText |
