@@ -18,7 +18,7 @@ load_dotenv()
 
 TOKEN        = os.environ["AIRTABLE_TOKEN"]
 BASE_ID      = os.environ["AIRTABLE_BASE_ID"]
-CSV_PATH     = os.path.join(os.path.dirname(__file__), "rhtp_50state_airotone_bd.csv")
+CSV_PATH     = os.path.join(os.path.dirname(__file__), "data", "rhtp_50state_airotone_bd.csv")
 TABLE_NAME   = "States"
 META_BASE    = f"https://api.airtable.com/v0/meta/bases/{BASE_ID}/tables"
 HEADERS      = {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}
