@@ -113,7 +113,18 @@ unique awardees are picked up automatically.
 ## Tables with no corresponding code
 
 These tables exist live in the base but nothing in this repo creates, reads,
-or writes them. Populated through some entirely separate, undocumented process.
+or writes them. Import into Airtable was a manual one-off for all 4 — no script
+in this repo automates it. As of 2026-07-08, the underlying source CSVs for 3
+of them (SORHS, SORH Contacts, SRHAS) have been added to `data/` so at least the
+source data itself is version-controlled, even though the import step isn't:
+- `data/sorh_organizations copy.csv` — source for SORHS
+- `data/sorh_contacts copy.csv` — source for SORH Contacts
+- `data/state_rural_health_associations copy.csv` — source for SRHAS
+
+`rhtp spotlight 50`'s source (`data/rhtp_50state_airotone_bd.csv`) is also the
+same CSV that `enrich_states_rhtp.py` uses to enrich the States table directly —
+the two are duplicative outputs of the same source data, one merged into States,
+one kept as its own standalone table.
 
 ### SORHS
 | Field | Type |
