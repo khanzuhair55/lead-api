@@ -295,10 +295,12 @@ def upsert_table(
     table,
     records: list[dict],
     key_field: str,
-) -> int:
-    """Upsert records into an Airtable table keyed on key_field. Returns count written."""
+) -> list[dict]:
+    """Upsert records into an Airtable table keyed on key_field. Returns the Airtable
+    records ({id, fields}) as reported back by batch_upsert, so callers can reuse them
+    instead of re-fetching the table."""
     if not records:
-        return 0
+        return []
 
     # pyairtable batch_upsert expects {"fields": {...}} wrappers
     # Strip None/empty values to avoid Airtable errors on blank url/date fields
@@ -308,8 +310,8 @@ def upsert_table(
         wrapped.append({"fields": fields})
 
     # replace=False: only update fields present in payload, leave all others untouched
-    table.batch_upsert(wrapped, key_fields=[key_field], replace=False, typecast=True)
-    return len(records)
+    result = table.batch_upsert(wrapped, key_fields=[key_field], replace=False, typecast=True)
+    return result["records"]
 
 
 # ── main ──────────────────────────────────────────────────────────────────────
@@ -333,7 +335,8 @@ def run_sync():
     print("\n[1/4] Pulling States …")
     raw_states = pull_states()
     state_records = [build_state_record(s) for s in raw_states]
-    n_states = upsert_table(states_tbl, state_records, "code")
+    at_state_records = upsert_table(states_tbl, state_records, "code")
+    n_states = len(at_state_records)
     print(f"  ✓ {n_states} states upserted")
 
     # ── Awards ────────────────────────────────────────────────
@@ -342,16 +345,15 @@ def run_sync():
     n_dupes_skipped = sum(1 for a in raw_awards_all if a.get("id") in KNOWN_DUPLICATE_AWARD_IDS)
     raw_awards = [a for a in raw_awards_all if a.get("id") not in KNOWN_DUPLICATE_AWARD_IDS]
 
-    at_state_records = states_tbl.all(fields=["code"])
     state_code_to_id = {r["fields"].get("code", ""): r["id"] for r in at_state_records}
 
     award_records = [build_award_record(a, state_code_to_id) for a in raw_awards]
-    n_awards = upsert_table(awards_tbl, award_records, "id")
+    at_award_records = upsert_table(awards_tbl, award_records, "id")
+    n_awards = len(at_award_records)
     print(f"  ✓ {n_awards} awards upserted ({n_dupes_skipped} known duplicates skipped)")
 
     # ── Orgs (derived from Awards) ────────────────────────────
     print("\n[2.5/5] Building Orgs from Awards …")
-    at_award_records = awards_tbl.all(fields=["awardeeName", "state"])
     orgs = build_orgs(raw_awards, at_award_records)
     n_orgs = upsert_orgs(orgs_tbl, orgs)
     print(f"  ✓ {n_orgs} orgs upserted ({n_orgs} unique awardees)")
@@ -361,14 +363,14 @@ def run_sync():
     raw_opps = pull_opportunities()
     filtered_opps, skipped_opps = filter_opportunities(raw_opps)
     opp_records = [build_opportunity_record(o) for o in filtered_opps]
-    n_opps = upsert_table(opps_tbl, opp_records, "id")
+    n_opps = len(upsert_table(opps_tbl, opp_records, "id"))
     print(f"  ✓ {n_opps} opportunities upserted, {len(skipped_opps)} filtered out")
 
     # ── Events ────────────────────────────────────────────────
     print("\n[5/5] Pulling Events (UPCOMING) …")
     raw_events = pull_events()
     event_records = [build_event_record(e) for e in raw_events]
-    n_events = upsert_table(events_tbl, event_records, "id")
+    n_events = len(upsert_table(events_tbl, event_records, "id"))
     print(f"  ✓ {n_events} events upserted")
 
     # ── Summary ───────────────────────────────────────────────
