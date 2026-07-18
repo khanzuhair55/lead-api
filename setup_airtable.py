@@ -1,8 +1,9 @@
 """
-Creates the 4 Airtable tables (States, Awards, Opportunities, Events)
+Creates the 5 Airtable tables (States, Awards, Opportunities, Events, Orgs)
 in the base specified by AIRTABLE_BASE_ID.
 
-Run once before the first sync:
+Run before the first sync. Safe to rerun: existing tables are skipped, and
+missing fields (e.g. dateAdded) are added to them.
     python setup_airtable.py
 """
 
@@ -81,6 +82,12 @@ def multi_select(name, choices: list[str]):
 
 def url_field(name):
     return {"name": name, "type": "url"}
+
+def created_time(name):
+    # Auto-populated from record metadata; back-fills for existing records.
+    # A formula rather than a native "Created time" field because the API
+    # refuses to create the latter (UNSUPPORTED_FIELD_TYPE_FOR_CREATE).
+    return {"name": name, "type": "formula", "options": {"formula": "CREATED_TIME()"}}
 
 
 # ── table definitions ─────────────────────────────────────────────────────────
@@ -169,6 +176,22 @@ def get_table_id(name: str) -> str:
     return next(t["id"] for t in r.json()["tables"] if t["name"] == name)
 
 
+def ensure_field(table_schema: dict, field_def: dict) -> None:
+    """Add field_def to an existing table if it doesn't already have it.
+
+    create_table skips tables that already exist, so fields added to the
+    definitions above only reach a live base through this.
+    """
+    if any(f["name"] == field_def["name"] for f in table_schema["fields"]):
+        print(f"✓ '{table_schema['name']}.{field_def['name']}' already exists — skipping")
+        return
+    r = requests.post(
+        f"{META_URL}/{table_schema['id']}/fields", headers=HEADERS, json=field_def
+    )
+    r.raise_for_status()
+    print(f"  ✓ added field '{field_def['name']}' to '{table_schema['name']}'")
+
+
 def main():
     existing = existing_table_names()
     for table in TABLES:
@@ -204,6 +227,15 @@ def main():
         result = create_table(orgs_table)
         if result:
             print(f"  ✓ created (id={result.get('id', '?')})")
+
+    # dateAdded is added here rather than in the table definitions: the field
+    # API accepts the CREATED_TIME() formula, and this same path also backfills
+    # tables that predate the field (create_table skips existing tables).
+    r = requests.get(META_URL, headers=HEADERS)
+    r.raise_for_status()
+    schemas = {t["name"]: t for t in r.json()["tables"]}
+    for table_def in [*TABLES, orgs_table]:
+        ensure_field(schemas[table_def["name"]], created_time("dateAdded"))
 
     print("\nDone — Airtable schema ready.")
 

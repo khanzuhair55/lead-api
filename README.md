@@ -18,7 +18,8 @@ the base with supplementary state-level data.
 
 ## Usage
 
-Run once, to create the Airtable base structure:
+Run to create the Airtable base structure (safe to re-run — existing tables are
+skipped, and missing fields like `dateAdded` are added to them):
 ```
 python setup_airtable.py
 ```
@@ -35,10 +36,20 @@ Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sy
 python sync.py
 ```
 
+### Seeing recent additions
+
+Every script-managed table has a `dateAdded` field (a `CREATED_TIME()` formula):
+it shows when the record first entered the base, i.e. when the sync inserted it,
+and is back-filled for records that predate the field. To see what's new, sort or
+filter any table by `dateAdded` in Airtable (e.g. a view filtered to the last 7
+days). Caveat: history only goes back to the initial 2026-06-30 seed, and a record
+whose upsert key changed upstream (an org rename, a new award `id`) appears as
+"new" on that date even though it's a rename rather than new source data.
+
 ## Files
 
 - `sync.py` — main RCJ → Airtable sync pipeline
-- `setup_airtable.py` — one-time Airtable table setup
+- `setup_airtable.py` — Airtable table/field setup (idempotent)
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)

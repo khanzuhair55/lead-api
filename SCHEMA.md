@@ -1,7 +1,7 @@
 # Airtable Schema Snapshot
 
 This is a point-in-time snapshot of the **live** Airtable base structure, pulled
-directly from the Airtable Metadata API on 2026-07-08. It is not generated
+directly from the Airtable Metadata API on 2026-07-18. It is not generated
 automatically and will drift out of date as the base changes — re-run the query
 below if you need current state:
 
@@ -40,6 +40,7 @@ Created by `setup_airtable.py`, enriched by `enrich_states_rhtp.py`, synced by `
 | Awards | multipleRecordLinks → Awards | **not created by any script** |
 | awardedTotal_static_legacy | currency | **not created by any script** — legacy field |
 | fundingLeft_static_legacy | currency | **not created by any script** — legacy field |
+| dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the record entered the base (back-filled for pre-existing records from Airtable's record metadata) |
 
 ### Awards
 Created by `setup_airtable.py`, synced by `sync.py`.
@@ -56,6 +57,7 @@ Created by `setup_airtable.py`, synced by `sync.py`.
 | programDescription | multilineText | |
 | Orgs | multipleRecordLinks → Orgs | **not created by any script** |
 | stateLink | multipleRecordLinks → States | written by `sync.py`'s `build_award_record()` |
+| dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
 
 Note: `sync.py` maintains a manually-audited list of duplicate award IDs
 (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded from sync — see
@@ -75,6 +77,7 @@ Created by `setup_airtable.py`, synced by `sync.py`. Matches code as-is — no d
 | budgetMax | currency |
 | dueDate | date |
 | sourceUrl | url |
+| dateAdded | formula `CREATED_TIME()` — added by `setup_airtable.py`'s `ensure_field()` |
 
 ### Events
 Created by `setup_airtable.py`, synced by `sync.py`.
@@ -90,6 +93,7 @@ Created by `setup_airtable.py`, synced by `sync.py`.
 | hostAgency | singleLineText | |
 | registrationUrl | url | |
 | topics | multipleSelects | matches code |
+| dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()` |
 
 ### Orgs
 Created by `setup_airtable.py` (added after this schema was originally
@@ -109,6 +113,7 @@ unique awardees are picked up automatically.
 | fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
+| dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
 
 ## Tables with no corresponding code
 
