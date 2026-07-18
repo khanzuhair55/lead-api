@@ -63,6 +63,15 @@ Note: `sync.py` maintains a manually-audited list of duplicate award IDs
 (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded from sync — see
 inline comments in `sync.py` for the per-ID rationale and audit history.
 
+**Views** (created manually in the UI on 2026-07-18 — the Airtable API cannot
+create views, so these aren't reproducible from any script):
+- `added last 7 days` — `dateAdded` within the past 7 days
+- `added in last 14 days` — `dateAdded` from 14 to 7 days ago (`is on or after`
+  14 days ago AND `is before` 7 days ago), deliberately non-overlapping with
+  the 7-day view
+
+Both arranged by state, as a recent-additions digest.
+
 ### Opportunities
 Created by `setup_airtable.py`, synced by `sync.py`. Matches code as-is — no drift found.
 
@@ -114,6 +123,14 @@ unique awardees are picked up automatically.
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
+
+**Views** (created manually in the UI on 2026-07-18 — the Airtable API cannot
+create views, so these aren't reproducible from any script):
+- `added in last 7 days` — `dateAdded` within the past 7 days
+- `added in past 14 days` — `dateAdded` from 14 to 7 days ago, deliberately
+  non-overlapping with the 7-day view
+
+Both arranged by state, as a recent-additions digest.
 
 ## Tables with no corresponding code
 

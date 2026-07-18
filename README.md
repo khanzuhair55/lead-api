@@ -40,9 +40,17 @@ python sync.py
 
 Every script-managed table has a `dateAdded` field (a `CREATED_TIME()` formula):
 it shows when the record first entered the base, i.e. when the sync inserted it,
-and is back-filled for records that predate the field. To see what's new, sort or
-filter any table by `dateAdded` in Airtable (e.g. a view filtered to the last 7
-days). Caveat: history only goes back to the initial 2026-06-30 seed, and a record
+and is back-filled for records that predate the field.
+
+Awards and Orgs each have two digest views built on it, arranged by state
+(created by hand — the Airtable API can't create views, so any view changes are
+UI-only and just documented here and in `SCHEMA.md`):
+- **added (in) last 7 days** — `dateAdded` within the past 7 days
+- **added in last/past 14 days** — the 14-to-7-days-ago band (non-overlapping
+  with the 7-day view): `dateAdded` is on or after 14 days ago AND before 7
+  days ago
+
+Caveat: history only goes back to the initial 2026-06-30 seed, and a record
 whose upsert key changed upstream (an org rename, a new award `id`) appears as
 "new" on that date even though it's a rename rather than new source data.
 
