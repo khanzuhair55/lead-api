@@ -31,6 +31,14 @@ Run once, to enrich the States table with supplementary data from `data/rhtp_50s
 python enrich_states_rhtp.py
 ```
 
+Run once, to layer on second-source enrichment from the RHT Program state abstracts
+(`data/rht_abstracts_50state.csv`) — adds respiratory / remote-monitoring /
+value-based-payment signals, the funded `rhtpLane`, a corroborating `abstractFitTier`,
+and per-state outreach hooks to the States table (safe to re-run — existing fields are skipped):
+```
+python enrich_states_abstracts.py
+```
+
 Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sync_state.json`):
 ```
 python sync.py
@@ -60,6 +68,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `setup_airtable.py` — Airtable table/field setup (idempotent)
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
+- `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
+- `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
 

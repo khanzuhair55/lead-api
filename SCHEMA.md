@@ -16,7 +16,8 @@ in this repo create — see the notes under each table below.
 ## Tables managed by this repo's scripts
 
 ### States
-Created by `setup_airtable.py`, enriched by `enrich_states_rhtp.py`, synced by `sync.py`.
+Created by `setup_airtable.py`, enriched by `enrich_states_rhtp.py` and
+`enrich_states_abstracts.py`, synced by `sync.py`.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -36,6 +37,13 @@ Created by `setup_airtable.py`, enriched by `enrich_states_rhtp.py`, synced by `
 | mentionsRPM | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
 | mentionsChronicDisease | singleSelect (Y/N) | from `enrich_states_rhtp.py` |
 | airotoneFitNotes | multilineText | from `enrich_states_rhtp.py` |
+| mentionsRespiratory | singleSelect (Y/N) | from `enrich_states_abstracts.py` — Y only when COPD/asthma/pulmonary is explicitly named in the RHT abstract (only OH, WV) |
+| mentionsRemoteMonitoring | singleSelect (Y/N) | from `enrich_states_abstracts.py` — abstract-sourced remote-monitoring mention (distinct from CSV-sourced `mentionsRPM`) |
+| mentionsValueBasedPayment | singleSelect (Y/N) | from `enrich_states_abstracts.py` — RTM/MTM-relevant value-based / alternative-payment signal |
+| rhtpLane | singleLineText | from `enrich_states_abstracts.py` — the named funded RHT initiative Airotone rides in that state |
+| abstractFitTier | singleSelect (High/Med/Low) | from `enrich_states_abstracts.py` — second-source fit tier corroborating/correcting `airotoneFitTier` |
+| abstractOutreachHook | multilineText | from `enrich_states_abstracts.py` — one quotable sentence per state for BD outreach |
+| subrecipientTypes | multilineText | from `enrich_states_abstracts.py` — buyer archetypes the abstract names |
 | lastActivity | date | |
 | Awards | multipleRecordLinks → Awards | **not created by any script** |
 | awardedTotal_static_legacy | currency | **not created by any script** — legacy field |
@@ -147,6 +155,13 @@ source data itself is version-controlled, even though the import step isn't:
 same CSV that `enrich_states_rhtp.py` uses to enrich the States table directly —
 the two are duplicative outputs of the same source data, one merged into States,
 one kept as its own standalone table.
+
+Separately, `data/rht_abstracts_50state.csv` is a second-source enrichment input
+(used by `enrich_states_abstracts.py`, not by any standalone table) — hand-tagged
+from the official RHT Program State Project Abstracts (Dec 2025 PDF). It drives the
+`mentionsRespiratory` / `mentionsRemoteMonitoring` / `mentionsValueBasedPayment`,
+`rhtpLane`, `abstractFitTier`, `abstractOutreachHook`, and `subrecipientTypes`
+fields on States.
 
 ### SORHS
 | Field | Type |
