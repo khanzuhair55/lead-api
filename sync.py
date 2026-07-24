@@ -294,9 +294,10 @@ def upsert_orgs(table, orgs: list[dict]) -> int:
         return 0
     wrapped = [{"fields": o} for o in orgs]
     # replace=False for the same reason as upsert_table: only touch the fields in the
-    # payload. With replace=True this wiped every field sync.py doesn't write on each
-    # run — including the manually-owned BD Shortlisted / Target Status and the
-    # fitScore/connectorValue/rhtpLane TODOs, which is why those never held a value.
+    # payload. With replace=True this cleared every field sync.py doesn't write on each
+    # run — on Orgs that is fitScore, connectorValue and rhtpLane, which is why those
+    # TODO fields could never hold a value, and it would equally clear any field added
+    # to this table later by hand or by another script.
     table.batch_upsert(wrapped, key_fields=["orgName"], replace=False)
     return len(orgs)
 
