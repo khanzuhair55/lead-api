@@ -119,6 +119,15 @@ any script). Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`,
 which re-derives Orgs from the full Awards table on every sync run, so new
 unique awardees are picked up automatically.
 
+`upsert_orgs()` upserts with `replace=False`, matching every other table's
+`upsert_table()` path: a sync only writes the fields it manages (`orgName`,
+`state`, `entityType`, `awardCount`, `linkedAwards`, `layer`) and leaves
+everything else on the record untouched. It used `replace=True` until
+2026-07-24, which silently cleared every other field on each run — that is why
+`fitScore`/`connectorValue`/`rhtpLane` could never hold a value, and it would
+equally have wiped any manually-maintained field. Fields added to Orgs by hand
+or by another script are now safe across syncs.
+
 | Field | Type | Notes |
 |---|---|---|
 | orgName | singleLineText | primary field, written by `sync.py` |
