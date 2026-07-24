@@ -53,7 +53,13 @@ AIRTABLE_TOKEN  = os.environ["AIRTABLE_TOKEN"]
 AIRTABLE_BASE_ID = os.environ["AIRTABLE_BASE_ID"]
 
 RCJ_BASE = "https://rhtp.amemobile.net/api/v1"
-RCJ_HEADERS = {"Authorization": f"Bearer {RCJ_API_KEY}"}
+# The RCJ edge (nginx) 403s the default python-requests User-Agent before the
+# request ever reaches the API — the body comes back as nginx HTML, not the API's
+# own JSON error. Sending an explicit UA is what gets us past it.
+RCJ_HEADERS = {
+    "Authorization": f"Bearer {RCJ_API_KEY}",
+    "User-Agent": "airotone-sync/1.0",
+}
 
 # ── RCJ fetch helpers ─────────────────────────────────────────────────────────
 

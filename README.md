@@ -44,6 +44,26 @@ Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sy
 python sync.py
 ```
 
+#### If RCJ returns 403 Forbidden
+
+Check the response body before assuming the API key is bad. The RCJ edge (nginx)
+blocks requests sending the default `python-requests/x.y.z` User-Agent, and returns
+an nginx HTML error page:
+```
+<html><head><title>403 Forbidden</title></head>  ← edge block, key is fine
+```
+The API's own auth rejection is JSON instead, and only that one means a key problem:
+```
+{"error":"Invalid or revoked API key."}          ← actually a key problem
+```
+`sync.py` sets an explicit `User-Agent` in `RCJ_HEADERS` to stay past the edge rule.
+Any new script calling RCJ must do the same. A quick check that bypasses the rule
+entirely (curl sends its own UA):
+```
+curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RCJ_API_KEY" \
+  https://rhtp.amemobile.net/api/v1/states
+```
+
 ### Seeing recent additions
 
 Every script-managed table has a `dateAdded` field (a `CREATED_TIME()` formula):
