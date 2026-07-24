@@ -92,6 +92,7 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
+- [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
 
 ## Known gaps
 
@@ -103,7 +104,9 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
   breakdown of what's script-managed vs. not.
 - **Orgs table TODO fields**: `fitScore`, `connectorValue`, and `rhtpLane` on the
   Orgs table are not computed by any script yet — the logic for these hasn't been
-  defined. See `SCHEMA.md`'s Orgs section.
+  defined. See `SCHEMA.md`'s Orgs section. Note that until 2026-07-24 these could
+  not have held a value even if written: `sync.py` cleared them on every run. See
+  [`FIXES.md`](FIXES.md).
 - **Duplicate award skiplist**: `sync.py` maintains a manually-audited list of known
   duplicate award records (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded
   from every sync. Each entry has an inline comment explaining why it was flagged —
