@@ -40,8 +40,21 @@ is indistinguishable from a script write — diff the actual fields before concl
 the code did it.
 
 ## Known open items
-- `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO — no script
-  computes them yet, logic not yet defined.
+- **Stale-record drift (Awards, Orgs).** `sync.py` only upserts, never deletes, so
+  records RCJ stops returning stay in the base forever. As of 2026-07-24: Awards
+  981 in Airtable vs 867 returned by RCJ (gap 114); Orgs 828 vs 787 (gap 41). The
+  gap grows every sync. Consequence: BD shortlisting can score orgs whose awards no
+  longer exist upstream. Undecided whether to flag or prune these — pruning is
+  irreversible, so **ask before deleting anything**.
+- `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO and now
+  arguably dead: the BD scoring logic they were meant to hold ended up in
+  `shortlist_criteria.py` / `shortlist_leads.py` instead. Decide whether to
+  back-fill them from the shortlist score or drop the fields. Note `sync.py` no
+  longer wipes them (see `FIXES.md`), so they can hold a value now.
+- `SORH Contacts` is deliberately not wired into shortlisting. SORHS carries the
+  org-level `Primary Email`/`Phone`; SORH Contacts carries names and titles with no
+  contact details. Decision: use it directly in the Airtable UI when a named human
+  is needed — no linking or scripted join required. Don't "fix" this.
 - `KNOWN_DUPLICATE_AWARD_IDS` in `sync.py` is a manually-audited skiplist of
   duplicate award records — check there before assuming an award is "missing."
 - `SORHS`, `SORH Contacts`, `SRHAS`, `rhtp spotlight 50` tables were manually
