@@ -80,7 +80,12 @@ frozen. Records still undecided are recomputed each run, so the flag goes on *or
 as criteria change, and the queue always reflects the current criteria.
 
 Tune the criteria in [`shortlist_criteria.py`](shortlist_criteria.py) — target states,
-scoring weights, per-table counts, noise filters — then re-run. `shortlist_leads.py`
+scoring weights, award-text keywords, per-table counts, noise filters — then re-run.
+Scoring reads both `Awards.activityType` (a coarse bucket) and `Awards.programDescription`
+via `DESCRIPTION_KEYWORDS`, which is where the real detail is: COPD/asthma/pulmonary,
+remote monitoring, telehealth and chronic-disease language. That award-level signal
+beats the state-level abstract tags — it's what this awardee was funded for, not what
+their state wrote in its plan. `shortlist_leads.py`
 holds the mechanics and shouldn't need editing. Every run prints a per-table delta
 (new / removed / skipped-already-decided) and regenerates
 [`data/leads-shortlist.md`](data/leads-shortlist.md), which is committed so

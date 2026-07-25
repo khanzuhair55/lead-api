@@ -20,6 +20,7 @@ Usage:  python shortlist_leads.py
 
 import math
 import os
+import re
 import sys
 from collections import defaultdict
 
@@ -29,6 +30,7 @@ from pyairtable import Api as AirtableApi
 
 from shortlist_criteria import (
     COUNTS,
+    DESCRIPTION_KEYWORDS,
     EXCLUDE_NAME_PATTERNS,
     MAX_PER_STATE,
     MIN_AWARD_AMOUNT,
@@ -110,6 +112,17 @@ def ensure_schema(schemas: dict[str, dict], dry_run: bool = False) -> None:
 
 # ── scoring helpers ───────────────────────────────────────────────────────────
 
+def label_for(pattern: str) -> str:
+    """Readable tag from a keyword regex, so notes stay legible when criteria change.
+
+    Derived rather than mapped, so editing DESCRIPTION_KEYWORDS can't leave a stale
+    label behind. r"respiratory|pulmonar" -> "respiratory"; r"\\bcopd\\b" -> "copd".
+    """
+    first = pattern.split("|")[0]
+    cleaned = re.sub(r"\\b|\\s\+|[()?]", " ", first)
+    return re.sub(r"\s+", " ", cleaned).strip() or pattern
+
+
 def amount_bonus(amount: float | None) -> float:
     """Log-scaled award-size bonus, capped. $100k ≈ 6.3, $1M ≈ 7.5, $10M ≈ 8.8."""
     if not amount or amount <= 0:
@@ -186,6 +199,14 @@ def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
         ]
         if relevant:
             score += WEIGHTS["relevant_activity"]
+
+        # What the awards actually fund, read from programDescription. Union across
+        # the org's awards so each pattern counts once regardless of award count.
+        blob = " ".join((a.get("programDescription") or "") for a in awards).lower()
+        for pattern, points in DESCRIPTION_KEYWORDS.items():
+            if re.search(pattern, blob):
+                score += points
+                why.append(label_for(pattern))
 
         pool = relevant or awards
         best = max(pool, key=lambda a: a.get("federalAmount") or 0, default=None)
@@ -417,7 +438,8 @@ def main() -> None:
     states_by_name = {f["name"]: f for f in (r["fields"] for r in states) if f.get("name")}
 
     awards_by_org = defaultdict(list)
-    for r in base.table("Awards").all(fields=["awardeeName", "activityType", "federalAmount"]):
+    for r in base.table("Awards").all(
+            fields=["awardeeName", "activityType", "federalAmount", "programDescription"]):
         f = r["fields"]
         awards_by_org[(f.get("awardeeName") or "").strip()].append(f)
 

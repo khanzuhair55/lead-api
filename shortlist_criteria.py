@@ -36,6 +36,29 @@ RELEVANT_ACTIVITY = {
     "TECH_INFRASTRUCTURE",
 }
 
+# ── award text signal ─────────────────────────────────────────────────────────
+
+# activityType is a coarse bucket — it has no "telehealth" or "respiratory" value in
+# practice. The real detail is in Awards.programDescription (populated on 828 of 966
+# awards), so these regexes read what each award actually funds.
+#
+# This is award-level signal, which beats the state-level abstract tags: it's what
+# THIS awardee got money for, not what their state wrote in its plan. Respiratory
+# hits score highest — they're the closest thing in the base to a direct product fit.
+#
+# Scored as a union across all of an org's awards: each distinct pattern counts once,
+# however many awards it appears in, so an org with 30 awards isn't inflated.
+DESCRIPTION_KEYWORDS = {
+    r"\bcopd\b":                       30,   # direct product fit
+    r"\basthma\b":                     30,
+    r"respiratory|pulmonar":           25,   # e.g. NV pulmonary/critical care programs
+    r"remote\s+(patient\s+)?monitor":  20,
+    r"\brtm\b|\brpm\b":                20,   # word-bounded: "rtm" inside other words is noise
+    r"telehealth|virtual\s+care":      12,
+    r"chronic":                        10,
+    r"digital\s+health|wearable":       8,
+}
+
 # ── noise filters ─────────────────────────────────────────────────────────────
 
 # The Orgs table is derived from Awards.awardeeName, which includes project
@@ -62,17 +85,20 @@ EXCLUDE_NAME_PATTERNS = [
 # real entities with program line-items, so new junk surfaces as criteria loosen —
 # add a pattern when you spot one in the report.
 
-# Cap how many rows one state can take, so a single well-populated state can't
-# crowd out the rest of the list. Michigan alone took 9 of 32 slots without this.
-# Set to None to disable.
-MAX_PER_STATE = 4
+# Cap on how many rows one state can take. Currently off — the list is meant to be
+# inclusive and sifted through by hand, and a cap silently drops well-scoring orgs
+# just for sharing a state. Set it to a number (e.g. 4) if one state ever swamps the
+# list badly enough to be a problem.
+MAX_PER_STATE = None
 
 # ── how many to shortlist per table ───────────────────────────────────────────
 
+# Sized for sifting, not for a curated shortlist — better to review and reject than
+# to never see a candidate. Raise freely; the cost of a bigger list is review time.
 COUNTS = {
-    "Orgs":  32,   # buyer candidates
-    "SORHS": 12,   # state offices of rural health — connectors, all have Primary Email
-    "SRHAS":  6,   # state rural health associations — connectors, multi-state
+    "Orgs":  75,   # buyer candidates
+    "SORHS": 20,   # state offices of rural health — connectors, all have Primary Email
+    "SRHAS": 12,   # state rural health associations — connectors, multi-state
 }
 
 # ── scoring weights ───────────────────────────────────────────────────────────
