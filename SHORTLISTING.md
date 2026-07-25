@@ -109,6 +109,13 @@ direct respiratory fit as this data gets.
   same mapping.
 - **Placeholder awards.** Several sit at exactly $1. `MIN_AWARD_AMOUNT` stops them earning
   the relevance bonus.
+- **Stale records inflate the pool.** `sync.py` never deletes, so awards and orgs RCJ has
+  stopped returning stay in the base. As of 2026-07-24 that's 114 extra Awards and 41 extra
+  Orgs, and it grows each sync. Some shortlisted orgs may therefore be scored on awards that
+  no longer exist upstream. Unresolved — see "Known open items" in `CLAUDE.md`.
+- **`SORH Contacts` is intentionally not used here.** SORHS has the org email and phone;
+  SORH Contacts has the named person and title but no contact details. When you need a
+  human's name, look it up directly in the UI — it isn't worth a scripted join.
 
 ## The manual bits
 
