@@ -97,6 +97,9 @@ python sync.py && python shortlist_leads.py
 ```
 then work the `Shortlist Review` view in each table and set `Target Status`.
 
+Full workflow — tuning knobs, scoring, data quirks, how to verify a change — is in
+[`SHORTLISTING.md`](SHORTLISTING.md).
+
 ### Seeing recent additions
 
 Every script-managed table has a `dateAdded` field (a `CREATED_TIME()` formula):
@@ -129,6 +132,7 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
 - [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
+- [`SHORTLISTING.md`](SHORTLISTING.md) — the BD lead shortlisting workflow in full
 
 ## Known gaps
 
