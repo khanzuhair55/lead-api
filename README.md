@@ -64,6 +64,34 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RCJ_API_KEY"
   https://rhtp.amemobile.net/api/v1/states
 ```
 
+### BD lead shortlisting
+
+Scores Orgs / SORHS / SRHAS and ticks `BD Shortlisted` on the top candidates, so
+there's a reviewable queue instead of a whole base to sort through:
+```
+python shortlist_leads.py
+python shortlist_leads.py --dry-run    # report only, no Airtable writes
+```
+
+**Field ownership is the rule everything else follows:** code owns `BD Shortlisted`
+and `BD Shortlist Notes`; you own `Target Status`. The script never writes
+`Target Status`, and never touches a record that has one set — a decided record is
+frozen. Records still undecided are recomputed each run, so the flag goes on *or off*
+as criteria change, and the queue always reflects the current criteria.
+
+Tune the criteria in [`shortlist_criteria.py`](shortlist_criteria.py) — target states,
+scoring weights, per-table counts, noise filters — then re-run. `shortlist_leads.py`
+holds the mechanics and shouldn't need editing. Every run prints a per-table delta
+(new / removed / skipped-already-decided) and regenerates
+[`data/leads-shortlist.md`](data/leads-shortlist.md), which is committed so
+`git diff` shows what a criteria change did.
+
+The recurring loop:
+```
+python sync.py && python shortlist_leads.py
+```
+then work the `Shortlist Review` view in each table and set `Target Status`.
+
 ### Seeing recent additions
 
 Every script-managed table has a `dateAdded` field (a `CREATED_TIME()` formula):
@@ -90,6 +118,9 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
 - `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
+- `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
+- `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
+- `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
 - [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
