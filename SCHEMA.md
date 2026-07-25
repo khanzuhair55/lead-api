@@ -139,6 +139,9 @@ or by another script are now safe across syncs.
 | fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
+| BD Shortlisted | checkbox | created by hand in the UI; written by `shortlist_leads.py` |
+| BD Shortlist Notes | singleLineText | created and written by `shortlist_leads.py` — why the record surfaced |
+| Target Status | singleSelect (Candidate/Target/Passed) | created and written **by hand only**. No script writes this; `shortlist_leads.py` reads it solely to skip decided records |
 | dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
 
 **Views** (created manually in the UI on 2026-07-18 — the Airtable API cannot
@@ -149,10 +152,35 @@ create views, so these aren't reproducible from any script):
 
 Both arranged by state, as a recent-additions digest.
 
+## BD shortlisting fields (Orgs, SORHS, SRHAS)
+
+`shortlist_leads.py` adds the same three fields to **Orgs**, **SORHS** and **SRHAS**
+(listed per-table below). The ownership split is the whole design:
+
+| Field | Type | Created by | Written by |
+|---|---|---|---|
+| `BD Shortlisted` | checkbox | hand (UI) | `shortlist_leads.py` |
+| `BD Shortlist Notes` | singleLineText | `shortlist_leads.py` | `shortlist_leads.py` |
+| `Target Status` | singleSelect (Candidate/Target/Passed) | hand (UI) | **hand only — never by script** |
+
+`shortlist_leads.py` recomputes `BD Shortlisted` on every run for records whose
+`Target Status` is empty, so the flag can go on *or* off as criteria change. A record
+with any `Target Status` value is frozen: skipped entirely, never re-flagged, notes
+never rewritten. The script refuses to run if `BD Shortlisted` or `Target Status` is
+missing rather than creating them, since their names and select options are the
+user's to define.
+
+**Views** (created by hand — the API cannot create views), per table:
+- `Shortlist Review` — `BD Shortlisted` is checked AND `Target Status` is empty.
+  The second clause makes the queue self-emptying as decisions get made.
+- `Target` — `Target Status = Target`.
+
 ## Tables with no corresponding code
 
 These tables exist live in the base but nothing in this repo creates, reads,
-or writes them. Import into Airtable was a manual one-off for all 4 — no script
+or writes them. (Since 2026-07-24 `SORHS` and `SRHAS` are read, and have their
+BD shortlisting fields written, by `shortlist_leads.py` — see above. Nothing
+else touches them.) Import into Airtable was a manual one-off for all 4 — no script
 in this repo automates it. As of 2026-07-08, the underlying source CSVs for 3
 of them (SORHS, SORH Contacts, SRHAS) have been added to `data/` so at least the
 source data itself is version-controlled, even though the import step isn't:
