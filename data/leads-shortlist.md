@@ -11,7 +11,7 @@ reshape these lists.
 
 Derived from RHTP awardees. **No contact details exist on this table** — finding a named human is a manual follow-up step.
 
-32 shortlisted · 0 skipped (already decided)
+75 shortlisted · 1 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
@@ -23,36 +23,79 @@ Derived from RHTP awardees. **No contact details exist on this table** — findi
 | 6 | Liberty of Indiana Corporation | IN | 79 | burden, Med, QUALITY_IMPROVEMENT $15.9M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
 | 7 | Indiana Community Connect (via Indiana 211) | IN | 78.1 | burden, Med, NETWORK_DEVELOPMENT $3.3M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
 | 8 | Myers and Stauffer LC | IN | 77.2 | burden, Med, QUALITY_IMPROVEMENT $564k | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 9 | Delaware Department of Health and Social Services | DE | 64.1 | High, RM, POPULATION_HEALTH $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 10 | Delaware Division of Public Health | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 11 | Delaware Division of Public Health / School-Based Health Centers Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 12 | Rural Community Health Hubs (Mobile Health Units) | DE | 63.8 | High, RM, QUALITY_IMPROVEMENT $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 13 | Great Plains Health Alliance | KS | 63.5 | High, RM, HIT $6.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 14 | Maryland Health Care Commission (MHCC) | MD | 63.5 | High, RM, QUALITY_IMPROVEMENT $6.3M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
-| 15 | Michigan Health and Hospital Association (MHA) | MI | 63.5 | High, RM, NETWORK_DEVELOPMENT $6.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 16 | Michigan Center for Rural Health (MCRH) | MI | 63.1 | High, RM, HIT $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 17 | Northern Michigan Public Health Alliance | MI | 63.1 | High, RM, POPULATION_HEALTH $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 18 | Tribal Health Program (Kansas Federally Recognized Tribes) | KS | 63 | High, RM, POPULATION_HEALTH $2.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 19 | Michigan Primary Care Association (MPCA) | MI | 62.9 | High, RM, HIT $2.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 20 | Deloitte LLP (Grants Management System Support) | TX | 62.8 | High, RM, HIT $1.8M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 21 | UKHS Care Collaborative Association | KS | 62.6 | High, RM, NETWORK_DEVELOPMENT $1.2M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 22 | Sunflower Foundation | KS | 62.1 | High, RM, QUALITY_IMPROVEMENT $475k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 23 | Beatrice Community Hospital (BFIM) | NE | 61.9 | High, RM, POPULATION_HEALTH $304k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 24 | Beatrice Community Hospital (Virtual Nursing) | NE | 61.9 | High, RM, POPULATION_HEALTH $335k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 25 | Boone County Health Center | NE | 61.9 | High, RM, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 26 | Chase Community Hospital | NE | 61.9 | High, RM, POPULATION_HEALTH $339k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 27 | Department of State Health Services Community Health Workers Program (Initiative 4, Part 1 DSHS IAC) | TX | 61.9 | High, RM, POPULATION_HEALTH $304k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 28 | IT Technician At Your Service | NV | 60.8 | High, RM, HIT $40k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 29 | Indiana Commission for Higher Education (CHE) Graduate Medical Education Board | IN | 59.3 | burden, Med, award $30.0M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 30 | Missouri Doula Association (MDA) | MO | 57.3 | burden, Med, award $733k | Missouri's ToRCH Care will launch 'alternative payment models' and telehealth-enabled regional networks to … |
-| 31 | Horne LLP | MS | 56.5 | burden, Med, award $150k | Mississippi's TAPS initiative advances telehealth and consumer-facing tools, with value-based care piloted … |
-| 32 | Colorado Rural Health Center (CRHC) | CO | 53.5 | Med, RM, HIT $6.5M | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
+| 9 | Delaware Department of Health and Social Services | DE | 74.1 | High, RM, chronic, POPULATION_HEALTH $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 10 | Delaware Division of Public Health | DE | 73.8 | High, RM, chronic, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 11 | Rural Community Health Hubs (Mobile Health Units) | DE | 73.8 | High, RM, chronic, QUALITY_IMPROVEMENT $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 12 | Northern Michigan Public Health Alliance | MI | 73.1 | High, RM, chronic, POPULATION_HEALTH $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 13 | Michigan Health Improvement Alliance (MiHIA) | MI | 72.7 | High, RM, chronic, POPULATION_HEALTH $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 14 | Upper Peninsula Commission for Area Progress (UPCAP) | MI | 72.7 | High, RM, chronic, POPULATION_HEALTH $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 15 | Thumb Alliance – Sanilac County Health Department | MI | 72.5 | High, RM, chronic, POPULATION_HEALTH $1.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 16 | Beatrice Community Hospital (BFIM) | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $304k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 17 | Beatrice Community Hospital (Virtual Nursing) | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $335k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 18 | Boone County Health Center | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 19 | Chase Community Hospital | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $339k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 20 | Chippewa Luce-Mackinac Community Action Agency | MI | 71.9 | High, RM, chronic, POPULATION_HEALTH $350k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 21 | Encounter Telehealth | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $318k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 22 | Gothenburg Health | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $310k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 23 | Memorial Health Care System | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 24 | Morrill County Community Hospital | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 25 | Niobrara Valley Hospital | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 26 | Panhandle Public Health District | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $309k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 27 | Pawnee County Memorial Hospital | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 28 | Urban Indian Medical Center | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $339k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 29 | Winnebago Comprehensive Health System | NE | 71.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 30 | Antelope Memorial Hospital | NE | 71.8 | High, RM, chronic, POPULATION_HEALTH $285k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 31 | ELVPHD - Elkhorn Logan Valley Public Health District | NE | 71.8 | High, RM, chronic, POPULATION_HEALTH $257k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 32 | RxConnect CaringWire - Madison | NE | 71.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 33 | RxConnect CaringWire - North Platte | NE | 71.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 34 | Saline Medical Specialties | NE | 71.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 35 | Pediatric Dental Specialists of Greater Nebraska | NE | 71.7 | High, RM, chronic, POPULATION_HEALTH $238k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 36 | Southeast District Health Department | NE | 71.6 | High, RM, chronic, POPULATION_HEALTH $196k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 37 | Berrien County Health Department | MI | 71.5 | High, RM, chronic, POPULATION_HEALTH $150k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 38 | Chippewa County Health Department | MI | 71.5 | High, RM, chronic, POPULATION_HEALTH $150k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 39 | Memorial Community Hospital and Health System | NE | 71.5 | High, RM, chronic, POPULATION_HEALTH $152k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 40 | Blue Valley Community Action Inc | NE | 71.4 | High, RM, chronic, POPULATION_HEALTH $128k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 41 | Northside Behavioral Health | NE | 71.3 | High, RM, chronic, POPULATION_HEALTH $118k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 42 | Arizona Health Care Cost Containment System (AHCCCS) | AZ | 71.2 | Med, remote patient monitor, telehealth, NETWORK_DEVELOPMENT $25.0M | Arizona's 'Making Rural Healthcare Accessible' expands telehealth infrastructure alongside chronic disease … |
+| 43 | Webster County Community Hospital | NE | 71.2 | High, RM, chronic, POPULATION_HEALTH $90k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 44 | Oklahoma State Department of Health (OSDH) | OK | 69.5 | Med, telehealth, chronic, digital health, NETWORK_DEVELOPMENT $43.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 45 | Dignity Health - Pulmonary & Critical Care Medicine | NV | 67.6 | High, RM, respiratory, award $1.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 46 | Dignity Health Dominican Hospital Pulmonary and Critical Care Medicine Fellowship Program | NV | 67.6 | High, RM, respiratory, award $1.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 47 | University of Nevada, Reno Pulmonary Disease and Critical Care Medicine Fellowship Program | NV | 67.5 | High, RM, respiratory, award $919k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 48 | University of Nevada, Reno SOM - Pulmonary Disease and Critical Care Medicine | NV | 67.5 | High, RM, respiratory, award $919k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 49 | Delaware Division of Public Health / School-Based Health Centers Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 50 | School-Based Health Centers Expansion Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 51 | Great Plains Health Alliance | KS | 63.5 | High, RM, HIT $6.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 52 | Maryland Health Care Commission (MHCC) | MD | 63.5 | High, RM, QUALITY_IMPROVEMENT $6.3M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 53 | Michigan Health and Hospital Association (MHA) | MI | 63.5 | High, RM, NETWORK_DEVELOPMENT $6.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 54 | Michigan Center for Rural Health (MCRH) | MI | 63.1 | High, RM, HIT $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 55 | Tribal Health Program (Kansas Federally Recognized Tribes) | KS | 63 | High, RM, POPULATION_HEALTH $2.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 56 | Michigan Primary Care Association (MPCA) | MI | 62.9 | High, RM, HIT $2.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 57 | Deloitte LLP (Grants Management System Support) | TX | 62.8 | High, RM, HIT $1.8M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 58 | Superior Health Foundation | MI | 62.8 | High, RM, HIT $1.6M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 59 | Michigan Health Information Network (MiHIN) | MI | 62.7 | High, RM, HIT $1.4M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 60 | Upper Peninsula Health Care Solutions, Inc. | MI | 62.7 | High, RM, NETWORK_DEVELOPMENT $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 61 | UKHS Care Collaborative Association | KS | 62.6 | High, RM, NETWORK_DEVELOPMENT $1.2M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 62 | Laurel Health Advisors LLC | IN | 62.4 | burden, Med, telehealth, award $1 | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
+| 63 | Central Michigan University (CMU) - Rural Health Center for Excellence (Technical Assistance for Hubs) | MI | 62.3 | High, RM, NETWORK_DEVELOPMENT $750k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 64 | Northern Michigan Center for Rural Health (Technical Assistance for Hubs) | MI | 62.3 | High, RM, NETWORK_DEVELOPMENT $750k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 65 | Access Health | MI | 62.2 | High, RM, HIT $600k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 66 | Center for Health & Research Transformation (CHRT) | MI | 62.2 | High, RM, HIT $600k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 67 | Sunflower Foundation | KS | 62.1 | High, RM, QUALITY_IMPROVEMENT $475k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 68 | Catholic Human Services Inc. | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 69 | Family Service & Children's Aid | MI | 62 | High, RM, POPULATION_HEALTH $371k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 70 | Mariners Inn | MI | 62 | High, RM, POPULATION_HEALTH $369k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 71 | National Council on Alcoholism and Drug Dependence - Greater Detroit Area | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 72 | National Jewish Health (Quitlink) | MI | 62 | High, RM, POPULATION_HEALTH $435k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 73 | Department of State Health Services Community Health Workers Program (Initiative 4, Part 1 DSHS IAC) | TX | 61.9 | High, RM, POPULATION_HEALTH $304k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 74 | Bay-Saginaw County Partnership | MI | 61.8 | High, RM, HIT $300k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 75 | Child and Family Charities | MI | 61.7 | High, RM, POPULATION_HEALTH $233k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
 
 ## Connectors — State Offices of Rural Health
 
 All rows carry `Primary Email` and `Phone`, so these are directly actionable.
 
-12 shortlisted · 0 skipped (already decided)
+20 shortlisted · 0 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
@@ -68,12 +111,20 @@ All rows carry `Primary Email` and `Phone`, so these are directly actionable.
 | 10 | Tennessee Office of Rural Health | TN | 55 | burden, Med, 6 contacts | Tennessee will invest in 'outcomes-based payment models' and health-tech solutions, leveraging its TennCare… |
 | 11 | Well Ahead Louisiana | LA | 55 | burden, Med, 1 contacts | Louisiana will 'implement value-based payment and care models' and a tech catalyst fund for digital tools t… |
 | 12 | Arkansas Rural Health Section | AR | 40 | High, RM, 6 contacts | Arkansas's THRIVE initiative funds 'telehealth platforms, technology-enabled monitoring for chronic disease… |
+| 13 | Delaware Office of Primary Care and Rural Health | DE | 40 | High, RM, 1 contacts | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 14 | Florida Office of Rural Health | FL | 40 | High, RM, 6 contacts | Florida will 'integrate telehealth and remote monitoring for preventive, primary, and specialty care' and i… |
+| 15 | Kansas Office of Primary Care and Rural Health | KS | 40 | High, RM, 3 contacts | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 16 | Maryland Office of Rural Health | MD | 40 | High, RM, 2 contacts | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 17 | Michigan Center for Rural Health | MI | 40 | High, RM, 14 contacts | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 18 | Nebraska Office of Rural Health | NE | 40 | High, RM, 9 contacts | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 19 | Nevada State Office of Rural Health | NV | 40 | High, RM, 8 contacts | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 20 | New Jersey Office of Primary Care and Rural Health | NJ | 40 | High, RM, 2 contacts | New Jersey's RHT3 funds 'telehealth, remote patient monitoring, and mobile care,' partnering with SciTech S… |
 
 ## Connectors — State Rural Health Associations
 
 Multi-state coverage; scored on how many burden states each one covers.
 
-6 shortlisted · 0 skipped (already decided)
+12 shortlisted · 0 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
@@ -83,3 +134,9 @@ Multi-state coverage; scored on how many burden states each one covers.
 | 4 | Delaware Rural Health Initiative | DE | 35 | High, RM | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
 | 5 | Florida Rural Health Association | FL | 35 | High, RM | Florida will 'integrate telehealth and remote monitoring for preventive, primary, and specialty care' and i… |
 | 6 | Kansas Rural Health Association | KS | 35 | High, RM | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 7 | Maryland Rural Health Association | MD | 35 | High, RM | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 8 | Michigan Center for Rural Health | MI | 35 | High, RM | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 9 | Nebraska Rural Health Association | NE | 35 | High, RM | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 10 | North Dakota Rural Health Association | ND | 35 | High, RM | North Dakota's plan repeatedly funds 'telehealth hubs, mobile clinics, remote patient monitoring' with mult… |
+| 11 | Rural Health Association of Arkansas | AR | 35 | High, RM | Arkansas's THRIVE initiative funds 'telehealth platforms, technology-enabled monitoring for chronic disease… |
+| 12 | South Carolina Office of Rural Health | SC | 35 | High, RM | South Carolina's 'Connections to Care' implements 'remote patient monitoring, telehealth services' with a T… |
