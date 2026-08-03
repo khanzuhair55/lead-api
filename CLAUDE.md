@@ -63,4 +63,13 @@ the code did it.
   `BD Shortlisted`/`BD Shortlist Notes` fields — but the seeding is still manual.)
 - Orgs contains non-organizations — program line-items, evaluation contracts, TBD
   vendors — because it's derived from `Awards.awardeeName`. `EXCLUDE_NAME_PATTERNS`
-  in `shortlist_criteria.py` filters the known ones; expect to add more.
+  in `shortlist_criteria.py` filters the known ones; expect to add more. **This is
+  load-bearing since the 2026-08-03 criteria change:** `COUNTS` is now `None` on every
+  table, so junk names are no longer quietly out-ranked off the bottom of the list —
+  they get ticked. Check `data/leads-shortlist.md` after each run and add patterns.
+- `DESCRIPTION_KEYWORDS` weights should be tuned against measured hit counts, not
+  intuition — each pattern carries its org-hit count as a comment. `\bcopd\b` and
+  `\basthma\b` were the two highest-weighted patterns and match **zero** awards; they
+  stay as future-proofing. Conversely `workforce`/`value-based`/`transformation`/
+  `infrastructure` hit 75–92 orgs each and are deliberately *not* keywords (RHTP
+  boilerplate, would flatten the ranking). See the "not keywords" block in the file.
