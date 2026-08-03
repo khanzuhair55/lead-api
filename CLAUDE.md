@@ -73,3 +73,14 @@ the code did it.
   stay as future-proofing. Conversely `workforce`/`value-based`/`transformation`/
   `infrastructure` hit 75–92 orgs each and are deliberately *not* keywords (RHTP
   boilerplate, would flatten the ranking). See the "not keywords" block in the file.
+- **Oregon fell from 235 orgs to 2** under the 2026-08-03 criteria (`MIN_SCORE["Orgs"]
+  = 30`). Mostly correct — the OR rows clustering at 28–29 are aggregates ("35 Rural
+  Hospitals in Oregon", "100 Rural Health Clinics in Oregon"), not buyers, and those
+  patterns are now excluded. Not yet confirmed that no *real* Oregon org is sitting
+  just under the gate. Worth one pass through the 28–30 band before trusting it.
+- **Keyword scoring ignores `MIN_AWARD_AMOUNT`.** `score_orgs()` builds the
+  `DESCRIPTION_KEYWORDS` blob from *all* of an org's awards, while the relevance and
+  amount bonuses respect the $25k floor — so a $1 placeholder award whose description
+  says "telehealth" still scores full keyword points. Arguably intended (text signal is
+  independent of funding size) but never decided. The 8→33 keyword expansion makes it
+  bite harder than it used to.
