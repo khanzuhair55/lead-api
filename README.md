@@ -66,8 +66,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RCJ_API_KEY"
 
 ### BD lead shortlisting
 
-Scores Orgs / SORHS / SRHAS and ticks `BD Shortlisted` on the top candidates, so
-there's a reviewable queue instead of a whole base to sort through:
+Scores Orgs / SORHS / SRHAS and ticks `BD Shortlisted` on everything scoring at or
+above that table's `MIN_SCORE`, so there's a reviewable queue instead of a whole base
+to sort through:
 ```
 python shortlist_leads.py
 python shortlist_leads.py --dry-run    # report only, no Airtable writes
@@ -79,14 +80,16 @@ and `BD Shortlist Notes`; you own `Target Status`. The script never writes
 frozen. Records still undecided are recomputed each run, so the flag goes on *or off*
 as criteria change, and the queue always reflects the current criteria.
 
-Tune the criteria in [`shortlist_criteria.py`](shortlist_criteria.py) — target states,
-scoring weights, award-text keywords, per-table counts, noise filters — then re-run.
-Scoring reads both `Awards.activityType` (a coarse bucket) and `Awards.programDescription`
-via `DESCRIPTION_KEYWORDS`, which is where the real detail is: COPD/asthma/pulmonary,
-remote monitoring, telehealth and chronic-disease language. That award-level signal
-beats the state-level abstract tags — it's what this awardee was funded for, not what
-their state wrote in its plan. `shortlist_leads.py`
-holds the mechanics and shouldn't need editing. Every run prints a per-table delta
+Tune the criteria in [`shortlist_criteria.py`](shortlist_criteria.py) — score gate,
+scoring weights, award-text keywords, noise filters — then re-run. Scoring is national:
+there is no geographic weighting, so an org is judged on what its awards fund and on its
+state's RHT abstract signals. It reads both `Awards.activityType` (a coarse bucket) and
+`Awards.programDescription` via `DESCRIPTION_KEYWORDS`, which is where the real detail
+is: respiratory, remote monitoring, telehealth, chronic care management, digital health,
+technology and innovation language. That award-level signal beats the state-level
+abstract tags — it's what this awardee was funded for, not what their state wrote in its
+plan. `shortlist_leads.py` holds the mechanics and shouldn't need editing. Every run
+prints a per-table delta
 (new / removed / skipped-already-decided) and regenerates
 [`data/leads-shortlist.md`](data/leads-shortlist.md), which is committed so
 `git diff` shows what a criteria change did.

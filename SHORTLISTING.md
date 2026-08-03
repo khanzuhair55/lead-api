@@ -10,8 +10,9 @@ BD Shortlisted        Shortlist Review          Target Status         Target vie
   (code writes)   →   view, per table      →    (you set by hand)  →  (feeds downstream)
 ```
 
-`shortlist_leads.py` scores every candidate and ticks `BD Shortlisted` on the top N per
-table. You work the `Shortlist Review` view and set `Target Status`. That's it.
+`shortlist_leads.py` scores every candidate and ticks `BD Shortlisted` on everything at or
+above that table's `MIN_SCORE`. You work the `Shortlist Review` view and set
+`Target Status`. That's it.
 
 ## The one rule
 
@@ -45,10 +46,13 @@ Every run prints a per-table delta, so a no-op run is visibly a no-op rather tha
 write:
 
 ```
-Orgs  :  75 shortlisted  (+4 new, -2 removed, 11 skipped — already decided)  [6 writes]
-SORHS :  20 shortlisted  (+0 new, -0 removed,  0 skipped — already decided)  [0 writes]
-SRHAS :  12 shortlisted  (+0 new, -0 removed,  0 skipped — already decided)  [0 writes]
+Orgs  : 464 shortlisted  (+0 new, -0 removed,  1 skipped — already decided)  [0 writes]
+SORHS :  33 shortlisted  (+0 new, -0 removed, 18 skipped — already decided)  [0 writes]
+SRHAS :  22 shortlisted  (+0 new, -0 removed, 17 skipped — already decided)  [0 writes]
 ```
+
+The connector tables look short only because so much of them is already decided —
+33 + 18 is all 51 state offices, 22 + 17 is all 39 associations.
 
 It also regenerates `data/leads-shortlist.md` in full — committed, so `git diff` on it shows
 exactly what a criteria change did.
@@ -60,25 +64,52 @@ mechanics and shouldn't need editing. Edit criteria, re-run, read the delta.
 
 | Knob | What it does |
 |---|---|
-| `TARGET_STATES` | Rural COPD/asthma burden states. Scores high, doesn't filter. |
+| `MIN_SCORE` | **The gate.** Score at or above which a candidate is ticked. Per table. |
 | `DESCRIPTION_KEYWORDS` | Regex → points against `Awards.programDescription`. The sharpest signal. |
 | `RELEVANT_ACTIVITY` | `Awards.activityType` buckets that plausibly fund an RTM purchase. |
-| `WEIGHTS` | Points for burden state, fit tier, respiratory/RM state tags, award size. |
-| `COUNTS` | How many per table. Sized for sifting — better to reject than never see. |
+| `WEIGHTS` | Points for fit tier, respiratory/RM state tags, activity, award size. |
+| `COUNTS` | Optional rank cap per table, on top of `MIN_SCORE`. All `None` — no cap. |
 | `MIN_AWARD_AMOUNT` | Floor below which an award is a placeholder, not funding. |
 | `EXCLUDE_NAME_PATTERNS` | Substring matches that drop non-organizations. Expect to grow. |
 | `MAX_PER_STATE` | Cap per state. Currently `None` — the list is meant to be inclusive. |
 
-### Scoring is deliberate, not a filter
+### Geography carries no weight
 
-A hard filter on `TARGET_STATES` plus a relevant award type yields **9 orgs**, because six of
-the eleven burden states have no awardees in the base at all — their RHT abstracts said
-*"Subrecipients: To be determined."* That's an upstream data gap, not a criteria problem.
+There is no state bonus. An org is judged on what its awards fund plus its state's RHT
+abstract signals; where it is on the map doesn't score.
 
-Scoring keeps burden states at the top without letting that gap produce an empty queue. A
-West Virginia org scores 40 (burden) + 20 (High tier) + 25 (respiratory) + 15 (remote
-monitoring) = 100 before any award signal, so WV and OH lead the list on their own, while a
-strong non-burden org can still earn a slot.
+This replaced an 11-state rural COPD/asthma burden list worth +40 — the largest single
+weight in the model. It was distorting the list: only 69 of 880 orgs were in those states,
+six of the eleven had no awardees upstream at all (their abstracts said *"Subrecipients: To
+be determined"*), and the states carrying most of the base (OR 235 orgs, GA 102, TX 71,
+PA 66) were pushed down regardless of fit. Dropping it surfaced orgs geography had been
+burying — Utah Education and Telehealth Network, Michigan Health Information Network,
+Oklahoma State Department of Health.
+
+The list is preserved as a commented `LEGACY_BURDEN_STATES` block at the top of
+`shortlist_criteria.py` if it ever needs restoring.
+
+### The gate, not a rank cap
+
+Nothing is truncated by rank — `COUNTS` is `None` on all three tables, so nothing good gets
+dropped for placing 76th. `MIN_SCORE` is what decides who gets ticked.
+
+**The three tables score on different scales and are not comparable.** Orgs reaches 102
+because it stacks award text, activity and amount signal; SORHS tops out at 65 and SRHAS at
+75, since neither has any award to score. A gate of 30 on the connector tables would drop 29
+of 51 SORHS and 21 of 39 SRHAS, which is why they sit at `0` — every connector is reachable
+and worth surfacing.
+
+Orgs distribution as of 2026-08-03 (median 35.4, p90 57.5, max 102.5):
+
+| `MIN_SCORE["Orgs"]` | orgs ticked |
+|---|---|
+| `0` | 874 |
+| `10` | 675 |
+| `25` | 548 |
+| **`30` (current)** | **467**, across 30 of the 36 states present |
+| `40` | 295 |
+| `50` | 105 |
 
 ### Two levels of signal
 
@@ -88,12 +119,32 @@ strong non-burden org can still earn a slot.
   was *actually funded for*. Sharper, and weighted accordingly.
 
 Award-level matching is a union across each org's awards, so a pattern counts once however
-many awards it appears in — an org with 30 awards isn't inflated. Short tokens (`rtm`, `rpm`,
-`copd`) are word-bounded; bare `rtm` as a substring matched 19 awards, nearly all noise.
+many awards it appears in — an org with 30 awards isn't inflated. Patterns *do* stack with
+each other, though: an award saying both "telehealth" and "telemedicine" scores both, which
+is why values within a family are kept deliberately low. Short tokens (`rtm`, `rpm`, `copd`)
+are word-bounded; bare `rtm` as a substring matched 19 awards, nearly all noise.
 
 Award text is what surfaced the four Nevada pulmonary and critical-care programs. No state
 tag or activityType bucket would ever have found those, and they're about as close to a
 direct respiratory fit as this data gets.
+
+**Tune against the measured hit counts, not intuition.** Every pattern in
+`DESCRIPTION_KEYWORDS` carries the number of orgs it currently hits, and the numbers are
+surprising in both directions:
+
+- `\bcopd\b` and `\basthma\b` match **zero** awards. They were the two highest-weighted
+  patterns for months and never once fired. They're kept as future-proofing — a pattern
+  hitting 0 costs nothing, and each sync can bring new awards in — but don't mistake a big
+  weight for a working one.
+- Descriptions are short free prose (median 122 chars), so long clinical phrases mostly
+  miss and single words carry the load. `telehealth` (25 orgs) and `chronic` (46) are the
+  strongest live signals.
+- The reverse trap is boilerplate. `workforce` hits 92 orgs, `value-based` 87,
+  `transformation` 80, `infrastructure` 76, `behavioral health` 75. These read like signal
+  but describe the *funding program*, not the buyer — adding them hands nearly everyone the
+  same points and flattens the ranking. `shortlist_criteria.py` lists them under a "not
+  keywords" block so nobody re-adds them. Same test before adding anything: if a pattern
+  hits a large fraction of the 874 orgs, leave it out.
 
 ## Data quirks worth knowing
 
@@ -103,6 +154,10 @@ direct respiratory fit as this data gets.
 - **Orgs contains non-organizations.** Program line-items, evaluation contracts, TBD vendors,
   even a *presentation*, all become "orgs" because they appear as awardee names. Add to
   `EXCLUDE_NAME_PATTERNS` as you spot them; new ones surface whenever criteria loosen.
+  **This list is load-bearing now.** With no rank cap, junk names are no longer quietly
+  out-ranked off the bottom — they get ticked. Widening the criteria immediately surfaced
+  "IT Technician At Your Service" at rank 2 and several Oregon aggregates ("35 Rural
+  Hospitals in Oregon"); those patterns are in the list, and more will turn up.
 - **State formats differ.** Orgs stores 2-letter codes (`OR`); SORHS `State` and SRHAS
   `States Covered` store full names (`New Mexico`). The States table is the only place both
   live, so it's the join key for everything. Any new script touching these tables needs the
@@ -150,7 +205,9 @@ moved that shouldn't have:
 3. Assert: **no `Target Status` value changed anywhere**; no record with a `Target Status`
    was touched at all; the second run reports 0 new, 0 removed, 0 writes.
 
-Last verified across all 909 records: all three checks pass.
+Last verified 2026-08-03 across all 970 records, after the geography/keyword criteria
+change: all three checks pass. That run changed 491 records — exactly the 442 + 27 + 22
+writes it reported, and none of the 37 records carrying a `Target Status`.
 
 One gotcha when doing this: a UI edit made between snapshot and run looks identical to a
 script write. If a check fails, diff the actual fields before concluding the code did it —

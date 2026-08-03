@@ -2,7 +2,8 @@
 Airotone — BD lead shortlisting
 
 Scores Orgs / SORHS / SRHAS against shortlist_criteria.py, ticks `BD Shortlisted`
-on the top N per table, and writes data/leads-shortlist.md.
+on everything scoring at or above that table's MIN_SCORE, and writes
+data/leads-shortlist.md.
 
 Field ownership — the rule everything else follows:
     code owns `BD Shortlisted` and `BD Shortlist Notes`
@@ -34,10 +35,10 @@ from shortlist_criteria import (
     EXCLUDE_NAME_PATTERNS,
     MAX_PER_STATE,
     MIN_AWARD_AMOUNT,
+    MIN_SCORE,
     RELEVANT_ACTIVITY,
     SORHS_RULES,
     SRHAS_RULES,
-    TARGET_STATES,
     WEIGHTS,
 )
 
@@ -120,6 +121,9 @@ def label_for(pattern: str) -> str:
     """
     first = pattern.split("|")[0]
     cleaned = re.sub(r"\\b|\\s\+|[()?]", " ", first)
+    # Optional-hyphen groups like `self-?manage` leave a dangling "-" once "?" is
+    # stripped; drop it so notes read "self manage", not "self- manage".
+    cleaned = re.sub(r"-(?=\s|$)", " ", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip() or pattern
 
 
@@ -132,14 +136,14 @@ def amount_bonus(amount: float | None) -> float:
 
 
 def state_score(sf: dict | None) -> tuple[float, list[str]]:
-    """Score components common to every table: burden list + Phase A state signals."""
+    """Score components common to every table: the Phase A state abstract signals.
+
+    Geography itself carries no weight — see the top of shortlist_criteria.py. What a
+    state wrote in its RHT plan still counts; where it is on the map doesn't.
+    """
     if not sf:
         return 0.0, []
     score, why = 0.0, []
-
-    if sf.get("code") in TARGET_STATES:
-        score += WEIGHTS["burden_state"]
-        why.append("burden")
 
     tier = (sf.get("abstractFitTier") or "").strip()
     if tier == "High":
@@ -267,18 +271,17 @@ def score_srhas(records, states_by_name) -> list[dict]:
         covered = f.get("States Covered") or []
         sfs = [states_by_name[n] for n in covered if n in states_by_name]
 
-        burden = [s["code"] for s in sfs if s["code"] in TARGET_STATES]
-        score = min(SRHAS_RULES["cap"], len(burden) * SRHAS_RULES["per_burden_state_covered"])
-        why = [f"covers {len(burden)} burden ({','.join(sorted(burden))})"] if burden else []
+        # Breadth: an association covering more states reaches further.
+        codes = [s["code"] for s in sfs]
+        score = min(SRHAS_RULES["cap"], len(codes) * SRHAS_RULES["per_state_covered"])
+        why = [f"covers {len(codes)} ({','.join(sorted(codes))})"] if codes else []
 
         # Best state signal across everything it covers.
         best = max(sfs, key=lambda s: state_score(s)[0], default=None)
         if best:
             bscore, bwhy = state_score(best)
-            # burden already counted above; take only the tier/resp/RM part
-            tier_part = bscore - (WEIGHTS["burden_state"] if best["code"] in TARGET_STATES else 0)
-            score += tier_part
-            why += [w for w in bwhy if w != "burden"]
+            score += bscore
+            why += bwhy
 
         out.append({
             "id": rec["id"],
@@ -301,8 +304,12 @@ def build_notes(cand: dict) -> str:
     return " · ".join(b for b in bits if b)[:255]
 
 
-def apply_table(table, cands: list[dict], want: int, dry_run: bool) -> dict:
-    """Select the top `want` undecided candidates and sync the flag.
+def apply_table(table, cands: list[dict], want: int | None, min_score: float,
+                dry_run: bool) -> dict:
+    """Select the undecided candidates scoring >= `min_score` and sync the flag.
+
+    `want` is an optional rank cap on top of that gate; None means no cap, which is
+    the default — MIN_SCORE is what decides who gets ticked.
 
     Records with a `Target Status` are frozen: excluded from selection and never
     written to. Undecided records are recomputed, so the flag may go on or off.
@@ -316,14 +323,14 @@ def apply_table(table, cands: list[dict], want: int, dry_run: bool) -> dict:
 
     # Deterministic: score desc, then name — so reruns on unchanged data are stable.
     ranked = sorted(
-        [c for c in undecided if c["score"] > 0],
+        [c for c in undecided if c["score"] >= min_score],
         key=lambda c: (-c["score"], c["name"]),
     )
 
     # Take in rank order, but stop any one state from crowding out the list.
     selected, per_state = [], defaultdict(int)
     for c in ranked:
-        if len(selected) >= want:
+        if want is not None and len(selected) >= want:
             break
         if MAX_PER_STATE and c["state"] and per_state[c["state"]] >= MAX_PER_STATE:
             continue
@@ -386,7 +393,7 @@ def write_report(results: dict[str, dict]) -> None:
         "Orgs":  "Derived from RHTP awardees. **No contact details exist on this table** — "
                  "finding a named human is a manual follow-up step.",
         "SORHS": "All rows carry `Primary Email` and `Phone`, so these are directly actionable.",
-        "SRHAS": "Multi-state coverage; scored on how many burden states each one covers.",
+        "SRHAS": "Scored on breadth of coverage plus the best state signal they reach.",
     }
 
     for tname in SHORTLIST_TABLES:
@@ -461,7 +468,8 @@ def main() -> None:
         "SRHAS": score_srhas(raw["SRHAS"], states_by_name),
     }
     results = {
-        n: apply_table(tables[n], cands[n], COUNTS[n], dry_run) for n in SHORTLIST_TABLES
+        n: apply_table(tables[n], cands[n], COUNTS[n], MIN_SCORE[n], dry_run)
+        for n in SHORTLIST_TABLES
     }
 
     print("\n[4/4] Writing report …")
