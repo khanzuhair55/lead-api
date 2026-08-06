@@ -236,16 +236,19 @@ conversion; see the note below the table.
 | NOSORH Profile URL | multilineText | |
 | Contact Count | number | |
 
-**Two bad state codes from the rename conversion** (as of 2026-08-06, unfixed):
-- *Alaska State Office of Rural Health* carries `AL` (Alabama), should be `AK`. It
-  joins to Alabama's abstract signal — scores 30 instead of 40 and shows Alabama's
-  outreach hook.
-- *Virginia State Office of Rural Health* carries `VI` (US Virgin Islands), should be
-  `VA`. `VI` is not in `States` at all, so it resolves to nothing and loses its state
-  signal entirely — it scored 40 before the rename.
+**Two bad state codes from that conversion — found and fixed 2026-08-06.** Worth keeping
+as the evidence for why the ⚠️ above matters: *Alaska State Office of Rural Health* came
+out as `AL` (Alabama), so it joined Alabama's abstract signal and scored 30 instead of 40
+against Alabama's outreach hook; *Virginia State Office of Rural Health* came out as `VI`
+(US Virgin Islands), which isn't in `States` at all, so it resolved to nothing and lost
+its state signal entirely. Both corrected in the UI. Neither ever flipped
+`BD Shortlisted` — SORHS `MIN_SCORE` is 0, so every row with an `Email` is ticked
+regardless — and the shortlist was never run against the bad codes, so nothing wrong was
+written to the base.
 
-Neither flips `BD Shortlisted` (SORHS `MIN_SCORE` is 0, so every row with an `Email`
-is ticked regardless), so the damage is confined to scores, notes and the report.
+Audited 2026-08-06 after the fix: all 51 rows carry a valid USPS code that matches their
+org name and resolves against `States`. `MI` is the only duplicated code, which is
+correct — Michigan has two offices. Re-run that audit after any future bulk edit here.
 
 ### SORH Contacts
 | Field | Type |

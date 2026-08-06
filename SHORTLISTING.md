@@ -165,11 +165,11 @@ surprising in both directions:
   same mapping. SORHS held full names until the 2026-08-04 rename of `State` → `state`
   switched it to codes — which is why `score_sorhs()` joins on `states_by_code` and
   `score_srhas()` still joins on `states_by_name`.
-- **Two SORHS rows carry the wrong state code** (unfixed as of 2026-08-06): Alaska's office
-  has `AL` and Virginia's has `VI`, both artifacts of that name→code conversion. Alaska
-  scores against Alabama's abstract signal; `VI` isn't in `States`, so Virginia resolves to
-  nothing and loses its signal. Neither flips `BD Shortlisted` (SORHS `MIN_SCORE` is 0), so
-  only scores, notes and the report are wrong. Fix in the UI, then re-run.
+- **That conversion mis-coded two SORHS rows** — Alaska came out as `AL` and Virginia as
+  `VI`. Found and fixed in the UI on 2026-08-06, before any run wrote the bad scores. The
+  lesson generalises: after a bulk edit here, audit that every `state` is a valid USPS code
+  that resolves against `States` *and* matches its org name. A code can be perfectly valid
+  and still be the wrong state — `AL` looked fine and joined Alabama's abstract signal.
 - **Placeholder awards.** Several sit at exactly $1. `MIN_AWARD_AMOUNT` stops them earning
   the relevance bonus.
 - **Stale records inflate the pool.** `sync.py` never deletes, so awards and orgs RCJ has
