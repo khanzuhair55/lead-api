@@ -177,8 +177,3 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
   duplicate award records (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded
   from every sync. Each entry has an inline comment explaining why it was flagged —
   see that constant near the top of `sync.py` before assuming an award is "missing."
-- **Two bad SORHS state codes**: the 2026-08-04 rename converted `SORHS.State` from
-  full state names to 2-letter codes and mis-coded two rows — Alaska's office carries
-  `AL` (Alabama) and Virginia's carries `VI` (US Virgin Islands). Both score against
-  the wrong state, or no state at all. Fix them in the Airtable UI; no script owns
-  that column. See [`SCHEMA.md`](SCHEMA.md)'s SORHS section.

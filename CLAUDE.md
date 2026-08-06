@@ -47,15 +47,16 @@ the code did it.
   `WRITTEN_FIELDS` before its first write — **keep that map in step with the record
   builders**. `shortlist_leads.py` has no such guard; it 422s on load instead, which is
   loud enough. After any UI rename, run both.
-- **Two bad SORHS state codes (unfixed as of 2026-08-06).** The rename converted
-  `SORHS.State` from full names to 2-letter codes and got two wrong: Alaska's office
-  carries `AL`, Virginia's carries `VI`. Alaska scores against Alabama's abstract; `VI`
-  isn't in `States` so Virginia loses its signal entirely. Doesn't flip `BD Shortlisted`
-  (SORHS `MIN_SCORE` is 0), so it only corrupts scores, notes and the report. Fix in the
-  UI — no script owns that column — then re-run `shortlist_leads.py`.
+  **A rename can also change a column's contents, not just its name** — the same pass
+  turned `SORHS.State` from full state names into 2-letter codes, which a name-only fix
+  would have joined against nothing, silently zeroing every SORHS state signal. It also
+  mis-coded two rows (Alaska→`AL`, Virginia→`VI`; both fixed 2026-08-06). So after a
+  rename, check the *values*, not only that the field names resolve.
 - **Stale-record drift now also affects States.** `WY` is in Airtable but no longer
-  returned by RCJ, so the table holds 51 rows against RCJ's 50. Same never-deletes cause
-  as below.
+  returned by RCJ. The row counts mislead: RCJ's 50 includes a `US` national pseudo-row,
+  so it supplies only 49 real states, and Airtable's 51 is 50 real states plus `US`. That
+  `US` row is a non-state sitting in `States` — harmless today (no SORHS row joins it) but
+  something the drift cleanup will trip over. Same never-deletes cause as below.
 - **Stale-record drift (Awards, Orgs).** `sync.py` only upserts, never deletes, so
   records RCJ stops returning stay in the base forever. As of 2026-08-06: Awards
   1097 in Airtable vs 917 returned by RCJ (gap 180); Orgs 895 vs 830 (gap 65). The
