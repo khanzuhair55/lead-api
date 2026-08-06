@@ -149,8 +149,9 @@ surprising in both directions:
 ## Data quirks worth knowing
 
 - **Orgs has no contact details.** It's derived from `Awards.awardeeName`. Finding a named
-  human is a manual follow-up. `SORHS` is the opposite — all 50 rows have `Primary Email` and
-  `Phone`, so connectors are immediately actionable.
+  human is a manual follow-up. `SORHS` is the opposite — all 51 rows have `Email` and
+  `Phone`, so connectors are immediately actionable. (Orgs gained empty `Email`/`Phone`/
+  `Website` columns in the 2026-08-04 rename, but nothing populates them.)
 - **Orgs contains non-organizations.** Program line-items, evaluation contracts, TBD vendors,
   even a *presentation*, all become "orgs" because they appear as awardee names. Add to
   `EXCLUDE_NAME_PATTERNS` as you spot them; new ones surface whenever criteria loosen.
@@ -158,10 +159,17 @@ surprising in both directions:
   out-ranked off the bottom — they get ticked. Widening the criteria immediately surfaced
   "IT Technician At Your Service" at rank 2 and several Oregon aggregates ("35 Rural
   Hospitals in Oregon"); those patterns are in the list, and more will turn up.
-- **State formats differ.** Orgs stores 2-letter codes (`OR`); SORHS `State` and SRHAS
-  `States Covered` store full names (`New Mexico`). The States table is the only place both
+- **State formats differ.** Orgs and SORHS store 2-letter codes (`OR`); SRHAS
+  `States Covered` stores full names (`New Mexico`). The States table is the only place both
   live, so it's the join key for everything. Any new script touching these tables needs the
-  same mapping.
+  same mapping. SORHS held full names until the 2026-08-04 rename of `State` → `state`
+  switched it to codes — which is why `score_sorhs()` joins on `states_by_code` and
+  `score_srhas()` still joins on `states_by_name`.
+- **Two SORHS rows carry the wrong state code** (unfixed as of 2026-08-06): Alaska's office
+  has `AL` and Virginia's has `VI`, both artifacts of that name→code conversion. Alaska
+  scores against Alabama's abstract signal; `VI` isn't in `States`, so Virginia resolves to
+  nothing and loses its signal. Neither flips `BD Shortlisted` (SORHS `MIN_SCORE` is 0), so
+  only scores, notes and the report are wrong. Fix in the UI, then re-run.
 - **Placeholder awards.** Several sit at exactly $1. `MIN_AWARD_AMOUNT` stops them earning
   the relevance bonus.
 - **Stale records inflate the pool.** `sync.py` never deletes, so awards and orgs RCJ has

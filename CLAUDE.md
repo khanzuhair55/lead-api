@@ -40,9 +40,25 @@ is indistinguishable from a script write — diff the actual fields before concl
 the code did it.
 
 ## Known open items
+- **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
+  nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
+  sync for three days, and the same pass renamed SORHS/SRHAS out from under
+  `shortlist_leads.py`. `sync.py` now runs `preflight_schema_check()` against
+  `WRITTEN_FIELDS` before its first write — **keep that map in step with the record
+  builders**. `shortlist_leads.py` has no such guard; it 422s on load instead, which is
+  loud enough. After any UI rename, run both.
+- **Two bad SORHS state codes (unfixed as of 2026-08-06).** The rename converted
+  `SORHS.State` from full names to 2-letter codes and got two wrong: Alaska's office
+  carries `AL`, Virginia's carries `VI`. Alaska scores against Alabama's abstract; `VI`
+  isn't in `States` so Virginia loses its signal entirely. Doesn't flip `BD Shortlisted`
+  (SORHS `MIN_SCORE` is 0), so it only corrupts scores, notes and the report. Fix in the
+  UI — no script owns that column — then re-run `shortlist_leads.py`.
+- **Stale-record drift now also affects States.** `WY` is in Airtable but no longer
+  returned by RCJ, so the table holds 51 rows against RCJ's 50. Same never-deletes cause
+  as below.
 - **Stale-record drift (Awards, Orgs).** `sync.py` only upserts, never deletes, so
-  records RCJ stops returning stay in the base forever. As of 2026-07-24: Awards
-  981 in Airtable vs 867 returned by RCJ (gap 114); Orgs 828 vs 787 (gap 41). The
+  records RCJ stops returning stay in the base forever. As of 2026-08-06: Awards
+  1097 in Airtable vs 917 returned by RCJ (gap 180); Orgs 895 vs 830 (gap 65). The
   gap grows every sync. Consequence: BD shortlisting can score orgs whose awards no
   longer exist upstream. Undecided whether to flag or prune these — pruning is
   irreversible, so **ask before deleting anything**.

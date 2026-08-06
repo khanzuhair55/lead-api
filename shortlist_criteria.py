@@ -174,7 +174,7 @@ MAX_PER_STATE = None
 # number here to re-impose a "top N by score" ceiling on a table.
 COUNTS = {
     "Orgs":  None,   # buyer candidates — 874 scored after EXCLUDE_NAME_PATTERNS
-    "SORHS": None,   # state offices of rural health — 51, all with Primary Email
+    "SORHS": None,   # state offices of rural health — 51, all with Email
     "SRHAS": None,   # state rural health associations — 39
 }
 
@@ -216,7 +216,7 @@ WEIGHTS = {
 # state(s) they cover (via the States join) plus their own native columns.
 
 SORHS_RULES = {
-    "require_email":       True,   # drop rows with no Primary Email — unreachable
+    "require_email":       True,   # drop rows with no Email — unreachable
     "contact_count_bonus":    5,   # flat bonus if Contact Count > 0
 }
 

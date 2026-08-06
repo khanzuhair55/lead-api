@@ -211,7 +211,7 @@ def main():
         "fields": [
             text("orgName"),        # primary field
             text("state"),
-            text("entityType"),
+            text("orgType"),
             number("awardCount"),
             link_field("linkedAwards", get_table_id("Awards")),
             text("layer"),

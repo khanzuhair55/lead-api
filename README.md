@@ -44,6 +44,29 @@ Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sy
 python sync.py
 ```
 
+#### If the sync stops at `[0/5] Checking schema`
+
+Before writing anything, `sync.py` validates every field name it writes against the
+live base (`preflight_schema_check()`, driven by the `WRITTEN_FIELDS` map). If a field
+was renamed in the Airtable UI, the run refuses up front rather than dying partway:
+
+```
+Schema check failed — the base no longer matches what sync.py writes.
+Nothing has been written. Update WRITTEN_FIELDS and the record builders together.
+
+  ✗ Orgs: unknown field 'entityType' — renamed in the UI?
+      live fields on Orgs: orgName, state, orgType, awardCount, …
+```
+
+The live field list is printed so the new name is right there. Fix both the record
+builder and `WRITTEN_FIELDS` — they must stay in step — then re-run.
+
+This exists because a UI rename on 2026-08-04 (`Orgs.entityType` → `orgType`) killed
+the nightly sync at step 3 of 5 *after* States and Awards had been written, leaving
+Opportunities and Events silently stale for three days. The traceback was in
+`sync.log`, but the partial success looked like a normal run from Airtable's side.
+A rename also breaks `shortlist_leads.py`, which 422s on load — check both.
+
 #### If RCJ returns 403 Forbidden
 
 Check the response body before assuming the API key is bad. The RCJ edge (nginx)
@@ -154,3 +177,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
   duplicate award records (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded
   from every sync. Each entry has an inline comment explaining why it was flagged —
   see that constant near the top of `sync.py` before assuming an award is "missing."
+- **Two bad SORHS state codes**: the 2026-08-04 rename converted `SORHS.State` from
+  full state names to 2-letter codes and mis-coded two rows — Alaska's office carries
+  `AL` (Alabama) and Virginia's carries `VI` (US Virgin Islands). Both score against
+  the wrong state, or no state at all. Fix them in the Airtable UI; no script owns
+  that column. See [`SCHEMA.md`](SCHEMA.md)'s SORHS section.
