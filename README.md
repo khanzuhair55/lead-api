@@ -41,8 +41,14 @@ python enrich_states_abstracts.py
 
 Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sync_state.json`):
 ```
-python sync.py
+python sync.py >> sync.log 2>&1
 ```
+Append to `sync.log` rather than running bare — that's what the nightly cron does, and
+it's the only thing that puts a run in the log. A bare `python sync.py` prints to the
+terminal and leaves the log showing whatever failed last, which reads as "still broken"
+long after the sync is fine. If the log and the base ever disagree, check
+`sync_state.json`: it's written only after the summary block, so its mtime and counts can
+only have come from a run that finished.
 
 #### If the sync stops at `[0/5] Checking schema`
 

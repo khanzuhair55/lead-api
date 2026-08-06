@@ -39,6 +39,18 @@ ask first. When verifying idempotency, remember a UI edit between snapshot and r
 is indistinguishable from a script write — diff the actual fields before concluding
 the code did it.
 
+## Running the sync manually
+`sync.py` prints to stdout; only cron's redirect puts anything in `sync.log`. A bare
+`python sync.py` leaves no trace, so the log's last entry stays whatever failed last —
+which reads as "still broken" even when the sync is fine. Always append:
+```
+python sync.py >> sync.log 2>&1
+```
+`sync.log` and `sync_state.json` are both git-ignored. When the log and the base seem to
+disagree, `sync_state.json` is the tiebreaker for "did a run actually finish?" — it's
+written only after the summary block, so its mtime and counts can only come from a run
+that got all the way through.
+
 ## Known open items
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
