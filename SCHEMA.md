@@ -1,7 +1,7 @@
 # Airtable Schema Snapshot
 
 This is a point-in-time snapshot of the **live** Airtable base structure, pulled
-directly from the Airtable Metadata API on 2026-07-18. It is not generated
+directly from the Airtable Metadata API on 2026-08-06. It is not generated
 automatically and will drift out of date as the base changes — re-run the query
 below if you need current state:
 
@@ -12,6 +12,12 @@ Authorization: Bearer {AIRTABLE_TOKEN}
 
 It exists because the live base has meaningfully more structure than the scripts
 in this repo create — see the notes under each table below.
+
+**2026-08-04 UI rename.** `Orgs`, `SORHS` and `SRHAS` were normalized by hand onto a
+common shape (`state` / `orgName` / `orgType` / `Email` / `Phone` / `Website`). That
+broke `sync.py` and `shortlist_leads.py`, which still used the old names — see the
+per-table notes. `sync.py` now runs `preflight_schema_check()` before its first write,
+so the next rename fails fast and names the field instead of half-syncing the base.
 
 ## Tables managed by this repo's scripts
 
@@ -121,7 +127,7 @@ unique awardees are picked up automatically.
 
 `upsert_orgs()` upserts with `replace=False`, matching every other table's
 `upsert_table()` path: a sync only writes the fields it manages (`orgName`,
-`state`, `entityType`, `awardCount`, `linkedAwards`, `layer`) and leaves
+`state`, `orgType`, `awardCount`, `linkedAwards`, `layer`) and leaves
 everything else on the record untouched. It used `replace=True` until
 2026-07-24, which silently cleared every other field on each run — that is why
 `fitScore`/`connectorValue`/`rhtpLane` could never hold a value, and it would
@@ -132,10 +138,13 @@ or by another script are now safe across syncs.
 |---|---|---|
 | orgName | singleLineText | primary field, written by `sync.py` |
 | state | singleLineText | written by `sync.py` |
-| entityType | singleLineText | written by `sync.py` (always "Subrecipient") |
+| orgType | singleLineText | written by `sync.py` (always "Subrecipient"). Named `entityType` until the 2026-08-04 rename |
 | awardCount | number | written by `sync.py` |
 | linkedAwards | multipleRecordLinks → Awards | written by `sync.py` |
 | layer | singleLineText | written by `sync.py` (always "1") |
+| Email | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
+| Phone | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
+| Website | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
 | fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
@@ -180,8 +189,10 @@ user's to define.
 These tables exist live in the base but nothing in this repo creates, reads,
 or writes them. (Since 2026-07-24 `SORHS` and `SRHAS` are read, and have their
 BD shortlisting fields written, by `shortlist_leads.py` — see above. Nothing
-else touches them.) Import into Airtable was a manual one-off for all 4 — no script
-in this repo automates it. As of 2026-07-08, the underlying source CSVs for 3
+else touches them.) Import into Airtable was a manual one-off for the 4 CSV-seeded
+tables below — no script in this repo automates it, and the 2026-08-04 field renames
+were likewise done by hand in the UI, so the CSVs no longer match the live column
+names. As of 2026-07-08, the underlying source CSVs for 3
 of them (SORHS, SORH Contacts, SRHAS) have been added to `data/` so at least the
 source data itself is version-controlled, even though the import step isn't:
 - `data/sorh_organizations copy.csv` — source for SORHS
@@ -201,21 +212,40 @@ from the official RHT Program State Project Abstracts (Dec 2025 PDF). It drives 
 fields on States.
 
 ### SORHS
-| Field | Type |
-|---|---|
-| State | multilineText |
-| Organization Name | multilineText |
-| FORHP Region | singleSelect (Region A–E) |
-| Org Type | singleSelect (State Government SORH / University Based SORH / Non-Profit SORH / Non Profit SORH) |
-| Primary Email | multilineText |
-| Phone | multilineText |
-| Address | multilineText |
-| Website | multilineText |
-| Year Founded | number |
-| Affiliation | multilineText |
-| Department | multilineText |
-| NOSORH Profile URL | multilineText |
-| Contact Count | number |
+51 rows (Michigan has two offices; every other state has one).
+
+⚠️ **The 2026-08-04 rename changed `State`'s *contents*, not just its name.** It held
+full state names ("Alaska"); `state` now holds 2-letter codes ("AK"). `score_sorhs()`
+joins on `states_by_code` because of this — a name-only fix would have joined nothing
+and silently zeroed every SORHS state signal. Two rows were mis-coded in that
+conversion; see the note below the table.
+
+| Field | Type | Notes |
+|---|---|---|
+| state | multilineText | was `State`; **now 2-letter codes, was full state names** |
+| orgName | multilineText | was `Organization Name` |
+| FORHP Region | singleSelect (Region A–E) | |
+| orgType | singleSelect (State Government SORH / University Based SORH / Non-Profit SORH / Non Profit SORH) | was `Org Type` |
+| Email | multilineText | was `Primary Email`. All 51 rows populated — `SORHS_RULES["require_email"]` gates on it |
+| Phone | multilineText | |
+| Address | multilineText | |
+| Website | multilineText | |
+| Year Founded | number | |
+| Affiliation | multilineText | |
+| Department | multilineText | |
+| NOSORH Profile URL | multilineText | |
+| Contact Count | number | |
+
+**Two bad state codes from the rename conversion** (as of 2026-08-06, unfixed):
+- *Alaska State Office of Rural Health* carries `AL` (Alabama), should be `AK`. It
+  joins to Alabama's abstract signal — scores 30 instead of 40 and shows Alabama's
+  outreach hook.
+- *Virginia State Office of Rural Health* carries `VI` (US Virgin Islands), should be
+  `VA`. `VI` is not in `States` at all, so it resolves to nothing and loses its state
+  signal entirely — it scored 40 before the rename.
+
+Neither flips `BD Shortlisted` (SORHS `MIN_SCORE` is 0, so every row with an `Email`
+is ticked regardless), so the damage is confined to scores, notes and the report.
 
 ### SORH Contacts
 | Field | Type |
@@ -227,14 +257,20 @@ fields on States.
 | Is Company Administrator | singleSelect (blank/Yes) |
 
 ### SRHAS
-| Field | Type |
-|---|---|
-| Organization Name | multilineText |
-| Abbreviation | multilineText |
-| States Covered | multipleSelects (state names) |
-| Website | multilineText |
-| Description | multilineText |
-| RHIhub Detail URL | multilineText |
+39 rows.
+
+| Field | Type | Notes |
+|---|---|---|
+| orgName | multilineText | was `Organization Name` |
+| Abbreviation | multilineText | |
+| States Covered | multipleSelects (state names) | **still full state names** — this is why `score_srhas()` keeps using `states_by_name` while `score_sorhs()` switched to codes |
+| Website | multilineText | |
+| Description | multilineText | |
+| RHIhub Detail URL | multilineText | |
+| state | multilineText | added 2026-08-04, 2-letter code of the association's home state. Not read by any script — `States Covered` is what scoring uses |
+| orgType | multilineText | added 2026-08-04 (e.g. "RHA") |
+| Email | multilineText | added 2026-08-04, **empty on all 39 rows** — no email gate is applied to SRHAS |
+| Phone | singleLineText | added 2026-08-04 |
 
 ### rhtp spotlight 50
 | Field | Type |
@@ -259,3 +295,7 @@ fields on States.
 | airotoneFitScore | number |
 | airotoneFitTier | singleSelect (Low/High/Med) |
 | airotoneFitNotes | multilineText |
+
+### regional orgz
+Created by hand, empty as of 2026-08-06 — a single `Name` (singleLineText) field and
+no rows. Nothing in this repo reads or writes it.

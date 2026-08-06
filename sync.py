@@ -257,7 +257,7 @@ def filter_opportunities(raw: list[dict]) -> tuple[list[dict], list[str]]:
     return kept, skipped
 
 
-# ── Airtable upsert ───────────────────────────────────────────────────────────
+# ── Orgs derivation ───────────────────────────────────────────────────────────
 
 def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dict]:
     """
@@ -279,7 +279,7 @@ def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dic
     for org_name, info in org_map.items():
         orgs.append({
             "orgName":       org_name,
-            "entityType":    "Subrecipient",
+            "orgType":       "Subrecipient",
             "layer":         "1",
             "state":         info["state"],
             "linkedAwards":  info["record_ids"],
@@ -288,6 +288,71 @@ def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dic
     return orgs
 
 
+# ── schema guard ──────────────────────────────────────────────────────────────
+
+# Every field name this script writes, per table — the payload keys produced by the
+# builders above. Keep this in step with them: it is what preflight_schema_check()
+# validates against the live base before the first write.
+WRITTEN_FIELDS: dict[str, list[str]] = {
+    "States":        ["code", "name", "region", "cahCount", "awardeeCount", "lastActivity"],
+    "Awards":        ["id", "state", "fiscalYear", "awardeeName", "federalAmount",
+                      "activityType", "programDescription", "stateLink"],
+    "Orgs":          ["orgName", "orgType", "layer", "state", "linkedAwards", "awardCount"],
+    "Opportunities": ["id", "title", "type", "state", "status", "summary", "budgetMax",
+                      "dueDate", "sourceUrl"],
+    "Events":        ["id", "title", "state", "eventType", "status", "startAt",
+                      "hostAgency", "registrationUrl", "topics"],
+}
+
+
+def preflight_schema_check() -> None:
+    """Fail before the first write if the base no longer has a field we write.
+
+    Renaming a field in the Airtable UI used to surface as a 422 traceback partway
+    through the run — on 2026-08-04 `Orgs.entityType` became `orgType` and the sync
+    died on the Orgs upsert having already written States and Awards, leaving
+    Opportunities and Events quietly stale for three days. Checking the whole payload
+    up front turns that into one readable line and no partial write.
+    """
+    r = requests.get(
+        f"https://api.airtable.com/v0/meta/bases/{AIRTABLE_BASE_ID}/tables",
+        headers={"Authorization": f"Bearer {AIRTABLE_TOKEN}"},
+        timeout=30,
+    )
+    r.raise_for_status()
+    live = {t["name"]: [f["name"] for f in t["fields"]] for t in r.json()["tables"]}
+
+    problems = []
+    for table_name, fields in WRITTEN_FIELDS.items():
+        if table_name not in live:
+            problems.append((table_name, f"table '{table_name}' not found in base", None))
+            continue
+        have = set(live[table_name])
+        for field in fields:
+            if field not in have:
+                problems.append((
+                    table_name,
+                    f"unknown field '{field}' — renamed in the UI?",
+                    live[table_name],
+                ))
+
+    if not problems:
+        print(f"  ✓ schema OK ({len(WRITTEN_FIELDS)} tables checked, no writes yet)")
+        return
+
+    print("Schema check failed — the base no longer matches what sync.py writes.")
+    print("Nothing has been written. Update WRITTEN_FIELDS and the record builders together.\n")
+    seen_lists = set()
+    for table_name, message, live_fields in problems:
+        print(f"  ✗ {table_name}: {message}")
+        if live_fields and table_name not in seen_lists:
+            seen_lists.add(table_name)
+            print(f"      live fields on {table_name}: {', '.join(live_fields)}")
+    sys.exit(1)
+
+
+# ── Airtable upsert ───────────────────────────────────────────────────────────
+
 def upsert_orgs(table, orgs: list[dict]) -> int:
     """Upsert Orgs keyed on orgName. linkedAwards takes Airtable record IDs directly."""
     if not orgs:
@@ -295,9 +360,10 @@ def upsert_orgs(table, orgs: list[dict]) -> int:
     wrapped = [{"fields": o} for o in orgs]
     # replace=False for the same reason as upsert_table: only touch the fields in the
     # payload. With replace=True this cleared every field sync.py doesn't write on each
-    # run — on Orgs that is fitScore, connectorValue and rhtpLane, which is why those
-    # TODO fields could never hold a value, and it would equally clear any field added
-    # to this table later by hand or by another script.
+    # run — on Orgs that is fitScore, connectorValue, rhtpLane, and the hand-added
+    # Email/Phone/Website, which is why those TODO fields could never hold a value, and
+    # it would equally clear any field added to this table later by hand or by another
+    # script.
     table.batch_upsert(wrapped, key_fields=["orgName"], replace=False)
     return len(orgs)
 
@@ -342,8 +408,13 @@ def run_sync():
     print(f"Started: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
     print("=" * 60)
 
+    # ── Schema pre-flight ─────────────────────────────────────
+    # Before anything is written, so a UI rename can't leave a half-synced base.
+    print("\n[0/5] Checking schema …")
+    preflight_schema_check()
+
     # ── States ────────────────────────────────────────────────
-    print("\n[1/4] Pulling States …")
+    print("\n[1/5] Pulling States …")
     raw_states = pull_states()
     state_records = [build_state_record(s) for s in raw_states]
     at_state_records = upsert_table(states_tbl, state_records, "code")
@@ -351,7 +422,7 @@ def run_sync():
     print(f"  ✓ {n_states} states upserted")
 
     # ── Awards ────────────────────────────────────────────────
-    print("\n[2/4] Pulling Awards …")
+    print("\n[2/5] Pulling Awards …")
     raw_awards_all = pull_awards()
     n_dupes_skipped = sum(1 for a in raw_awards_all if a.get("id") in KNOWN_DUPLICATE_AWARD_IDS)
     raw_awards = [a for a in raw_awards_all if a.get("id") not in KNOWN_DUPLICATE_AWARD_IDS]
@@ -364,13 +435,13 @@ def run_sync():
     print(f"  ✓ {n_awards} awards upserted ({n_dupes_skipped} known duplicates skipped)")
 
     # ── Orgs (derived from Awards) ────────────────────────────
-    print("\n[2.5/5] Building Orgs from Awards …")
+    print("\n[3/5] Building Orgs from Awards …")
     orgs = build_orgs(raw_awards, at_award_records)
     n_orgs = upsert_orgs(orgs_tbl, orgs)
     print(f"  ✓ {n_orgs} orgs upserted ({n_orgs} unique awardees)")
 
     # ── Opportunities ─────────────────────────────────────────
-    print("\n[3/5] Pulling Opportunities (OPEN + CLOSING_SOON) …")
+    print("\n[4/5] Pulling Opportunities (OPEN + CLOSING_SOON) …")
     raw_opps = pull_opportunities()
     filtered_opps, skipped_opps = filter_opportunities(raw_opps)
     opp_records = [build_opportunity_record(o) for o in filtered_opps]

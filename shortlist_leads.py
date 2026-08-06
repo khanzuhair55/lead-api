@@ -237,14 +237,15 @@ def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
     return out
 
 
-def score_sorhs(records, states_by_name) -> list[dict]:
+def score_sorhs(records, states_by_code) -> list[dict]:
     out = []
     for rec in records:
         f = rec["fields"]
-        sf = states_by_name.get((f.get("State") or "").strip())
+        code = (f.get("state") or "").strip()
+        sf = states_by_code.get(code)
         score, why = state_score(sf)
 
-        if SORHS_RULES["require_email"] and not (f.get("Primary Email") or "").strip():
+        if SORHS_RULES["require_email"] and not (f.get("Email") or "").strip():
             continue
 
         contacts = f.get("Contact Count") or 0
@@ -254,8 +255,8 @@ def score_sorhs(records, states_by_name) -> list[dict]:
 
         out.append({
             "id": rec["id"],
-            "name": f.get("Organization Name") or "(unnamed)",
-            "state": (sf or {}).get("code", ""),
+            "name": f.get("orgName") or "(unnamed)",
+            "state": code,
             "score": round(score, 1),
             "why": why,
             "fields": f,
@@ -285,7 +286,7 @@ def score_srhas(records, states_by_name) -> list[dict]:
 
         out.append({
             "id": rec["id"],
-            "name": f.get("Organization Name") or "(unnamed)",
+            "name": f.get("orgName") or "(unnamed)",
             "state": ",".join(sorted(s["code"] for s in sfs))[:40],
             "score": round(score, 1),
             "why": why,
@@ -392,7 +393,7 @@ def write_report(results: dict[str, dict]) -> None:
     notes = {
         "Orgs":  "Derived from RHTP awardees. **No contact details exist on this table** — "
                  "finding a named human is a manual follow-up step.",
-        "SORHS": "All rows carry `Primary Email` and `Phone`, so these are directly actionable.",
+        "SORHS": "All rows carry `Email` and `Phone`, so these are directly actionable.",
         "SRHAS": "Scored on breadth of coverage plus the best state signal they reach.",
     }
 
@@ -439,8 +440,10 @@ def main() -> None:
         "code", "name", "abstractFitTier", "mentionsRespiratory",
         "mentionsRemoteMonitoring", "abstractOutreachHook", "rhtpLane",
     ])
-    # Orgs store 2-letter codes; SORHS/SRHAS store full state names. The States
-    # table is the only place both live, so it's the join key for everything.
+    # Orgs and SORHS store 2-letter codes; SRHAS identifies states by full name in
+    # `States Covered`. The States table is the only place both live, so it's the join
+    # key for everything. (SORHS.State held full names until the 2026-08-04 rename to
+    # SORHS.state, which switched it to codes.)
     states_by_code = {f["code"]: f for f in (r["fields"] for r in states) if f.get("code")}
     states_by_name = {f["name"]: f for f in (r["fields"] for r in states) if f.get("name")}
 
@@ -453,9 +456,9 @@ def main() -> None:
     tables = {n: base.table(n) for n in SHORTLIST_TABLES}
     raw = {
         "Orgs":  tables["Orgs"].all(fields=["orgName", "state", FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]),
-        "SORHS": tables["SORHS"].all(fields=["Organization Name", "State", "Primary Email",
+        "SORHS": tables["SORHS"].all(fields=["orgName", "state", "Email",
                                              "Contact Count", FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]),
-        "SRHAS": tables["SRHAS"].all(fields=["Organization Name", "States Covered",
+        "SRHAS": tables["SRHAS"].all(fields=["orgName", "States Covered",
                                              FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]),
     }
     print(f"  states {len(states)} · orgs {len(raw['Orgs'])} · "
@@ -464,7 +467,7 @@ def main() -> None:
     print("\n[3/4] Scoring and applying …")
     cands = {
         "Orgs":  score_orgs(raw["Orgs"], states_by_code, awards_by_org),
-        "SORHS": score_sorhs(raw["SORHS"], states_by_name),
+        "SORHS": score_sorhs(raw["SORHS"], states_by_code),
         "SRHAS": score_srhas(raw["SRHAS"], states_by_name),
     }
     results = {
