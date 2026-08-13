@@ -182,6 +182,10 @@ before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
 | Zip | singleLineText | zero-padded to standard USPS width before import |
 | Phone | singleLineText | merged with `Orgs.Phone`'s casing; format inconsistent |
 | Website | multilineText | merged with `Orgs.Website`'s casing and type; 90% blank |
+| Email | multilineText | added 2026-08-13, empty on every row (source CSV has no email column). No script writes it — matches the `Orgs`/`SORHS` convention |
+| BD Shortlisted | checkbox | added 2026-08-13, empty on every row. No scoring logic exists for Facilities yet — field added ahead of that work, same as it started on Orgs before `shortlist_leads.py` existed |
+| BD Shortlist Notes | singleLineText | added 2026-08-13, empty on every row. Reserved for `shortlist_leads.py` once Facilities scoring is built |
+| Target Status | singleSelect (Candidate/Target/Passed) | added 2026-08-13, empty on every row. **Hand-owned per the field-ownership hard rule in `CLAUDE.md` — no script may ever write this field**, same as on Orgs/SORHS/SRHAS |
 
 ## BD shortlisting fields (Orgs, SORHS, SRHAS)
 

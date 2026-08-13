@@ -26,11 +26,13 @@ When a change affects any of these, update it as part of the same commit:
   failed quietly rather than erroring.
 
 ## Field ownership (hard rule)
-On `Orgs`, `SORHS` and `SRHAS`: **code owns `BD Shortlisted` and `BD Shortlist
-Notes`; the human owns `Target Status`.** No script may write `Target Status`, and
-no script may modify a record that has one set — any value, including `Candidate`.
-Breaking this can silently un-target a committed lead or resurface a rejected one.
-See `SHORTLISTING.md`.
+On `Orgs`, `SORHS`, `SRHAS` and `Facilities`: **code owns `BD Shortlisted` and `BD
+Shortlist Notes`; the human owns `Target Status`.** No script may write `Target
+Status`, and no script may modify a record that has one set — any value, including
+`Candidate`. Breaking this can silently un-target a committed lead or resurface a
+rejected one. See `SHORTLISTING.md`. (`Facilities` has these fields as of
+2026-08-13 but no scoring logic yet — the rule applies the moment the field
+exists, not just once a script writes to it.)
 
 ## Testing against the live base
 Never write sentinel or test values into live records to manufacture a
