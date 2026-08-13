@@ -161,10 +161,13 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
+- `seed_facilities.py` — one-time Facilities table creation + load from CSV
+- `data/facilities_merged.csv` — source roster for the Facilities table (RHC/CAH/FQHC, 9,804 rows)
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
 - [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
 - [`SHORTLISTING.md`](SHORTLISTING.md) — the BD lead shortlisting workflow in full
+- [`FACILITIES.md`](FACILITIES.md) — the Facilities table: column merge, transformations, data quirks
 
 ## Known gaps
 

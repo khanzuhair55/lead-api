@@ -161,6 +161,28 @@ create views, so these aren't reproducible from any script):
 
 Both arranged by state, as a recent-additions digest.
 
+### Facilities
+Created and one-time seeded by `seed_facilities.py` from `data/facilities_merged.csv`
+(9,804 rows: RHC/CAH/FQHC facility roster). Unlike every other table in this section,
+it is not touched by `sync.py` — there's no upstream API for this data, so nothing
+re-syncs it after the initial load. See [`FACILITIES.md`](FACILITIES.md) for the
+column-merge rationale against `Orgs`, the zip zero-padding transformation applied
+before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
+
+| Field | Type | Notes |
+|---|---|---|
+| orgName | singleLineText | primary field, merged with `Orgs.orgName` |
+| Legal Name | singleLineText | parent legal entity; differs from `orgName` on 6,249/9,804 rows |
+| Facility Type | singleSelect (RHC/CAH/FQHC) | |
+| NPI | singleLineText | kept as text; 298 values shared by >1 row |
+| CCN | singleLineText | free text, not just numeric — see `FACILITIES.md` for placeholder values |
+| Address | singleLineText | |
+| City | singleLineText | |
+| state | singleLineText | merged with `Orgs.state` |
+| Zip | singleLineText | zero-padded to standard USPS width before import |
+| Phone | singleLineText | merged with `Orgs.Phone`'s casing; format inconsistent |
+| Website | multilineText | merged with `Orgs.Website`'s casing and type; 90% blank |
+
 ## BD shortlisting fields (Orgs, SORHS, SRHAS)
 
 `shortlist_leads.py` adds the same three fields to **Orgs**, **SORHS** and **SRHAS**
