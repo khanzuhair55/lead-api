@@ -52,6 +52,17 @@ re-strip the padding.
 Nothing else was changed. Phone formatting, CCN placeholder values, and duplicate
 NPI/CCN values (below) are preserved exactly as they came in.
 
+## Governance fields (added 2026-08-13, not yet populated)
+
+`Email`, `BD Shortlisted` (checkbox), `BD Shortlist Notes`, and `Target Status`
+(singleSelect: Candidate/Target/Passed) were added to the table on 2026-08-13,
+matching the shape `Orgs`/`SORHS`/`SRHAS` already have — empty on every row. No
+scoring logic exists for Facilities yet (`shortlist_criteria.py`/
+`shortlist_leads.py` don't touch this table), so `BD Shortlisted`/`BD Shortlist
+Notes` are unwritten placeholders for when that's built. `Target Status` is
+hand-owned per `CLAUDE.md`'s field-ownership hard rule the moment it exists — no
+script may write it, even though none currently reads or writes it either.
+
 ## Data quality quirks
 
 - **NPI is not a reliable unique key.** 999 rows (10%) are blank, and 298 values
