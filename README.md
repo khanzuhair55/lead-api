@@ -123,11 +123,29 @@ prints a per-table delta
 [`data/leads-shortlist.md`](data/leads-shortlist.md), which is committed so
 `git diff` shows what a criteria change did.
 
-The recurring loop:
+The recurring loop — `sync.py` runs nightly via cron, and `shortlist_leads.py` runs
+weekly via cron using [`run_shortlist_weekly.sh`](run_shortlist_weekly.sh):
 ```
-python sync.py && python shortlist_leads.py
+0 2 * * *  cd "…/airo api" && python sync.py >> sync.log 2>&1
+0 3 * * 1  cd "…/airo api" && ./run_shortlist_weekly.sh >> shortlist.log 2>&1
 ```
-then work the `Shortlist Review` view in each table and set `Target Status`.
+Monday 3am, an hour after that night's sync, so shortlisting always scores the
+week's freshest data. The wrapper runs `shortlist_leads.py`, and if
+`data/leads-shortlist.md` changed, commits it (never pushes) with the per-table
+added/removed counts in the message — e.g.
+`Weekly BD shortlist refresh - 2026-08-24 (Orgs:+6/-2 SORHS:+1/-0 SRHAS:+0/-0)` —
+so `git log --oneline -- data/leads-shortlist.md` is a legible record of both
+growth and shrinkage, not just growth. Removed counts matter here: an undecided
+record's `BD Shortlisted` flag can go on *or off* as criteria/data change (see
+above), and on an unattended cron a removal would otherwise be invisible outside
+`shortlist.log`.
+
+After either run, work the `Shortlist Review` view in each table and set
+`Target Status`. To run shortlisting by hand instead of waiting for Monday:
+```
+./run_shortlist_weekly.sh          # scores + writes + commits, same as the cron
+python shortlist_leads.py --dry-run  # report only, no writes, no commit
+```
 
 Full workflow — tuning knobs, scoring, data quirks, how to verify a change — is in
 [`SHORTLISTING.md`](SHORTLISTING.md).
@@ -160,11 +178,14 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
+- `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
+  `data/leads-shortlist.md` if it changed (see "BD lead shortlisting" above)
 - `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
 - `seed_facilities.py` — one-time Facilities table creation + load from CSV
 - `data/facilities_merged.csv` — source roster for the Facilities table (RHC/CAH/FQHC, 9,804 rows)
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
+- `shortlist.log` — log output from `run_shortlist_weekly.sh` (git-ignored)
 - [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
 - [`SHORTLISTING.md`](SHORTLISTING.md) — the BD lead shortlisting workflow in full
 - [`FACILITIES.md`](FACILITIES.md) — the Facilities table: column merge, transformations, data quirks

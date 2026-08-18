@@ -36,10 +36,24 @@ python shortlist_leads.py              # score, tick, write the report
 python shortlist_leads.py --dry-run    # report only, no Airtable writes
 ```
 
-The recurring loop — sync first so new awardees are in the base:
+The recurring loop — sync first so new awardees are in the base — now runs on its own:
+`sync.py` nightly at 2am, `shortlist_leads.py` weekly at 3am Monday (an hour after that
+night's sync), via `run_shortlist_weekly.sh` and its own crontab line. See the "BD lead
+shortlisting" section of `README.md` for the exact cron entries.
+
+The wrapper commits `data/leads-shortlist.md` when it changes (never pushes), with the
+per-table added/removed counts folded into the commit message — because "removed" is the
+half of the previous paragraph's on-or-off behavior a human doesn't see happen when nobody's
+watching a terminal. So `git log --oneline -- data/leads-shortlist.md` doubles as a weekly
+audit trail: expect a new commit most Mondays even though nobody ran anything by hand, and
+read the commit message before assuming a change to the file was a manual edit.
+
+To run it by hand instead of waiting for the cron:
 
 ```bash
-python sync.py && python shortlist_leads.py
+./run_shortlist_weekly.sh              # same as the cron: score, tick, commit if changed
+python shortlist_leads.py              # score + tick, no commit
+python shortlist_leads.py --dry-run    # report only, no Airtable writes, no commit
 ```
 
 Every run prints a per-table delta, so a no-op run is visibly a no-op rather than a silent
