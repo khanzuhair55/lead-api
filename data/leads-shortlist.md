@@ -11,545 +11,345 @@ reshape these lists.
 
 Derived from RHTP awardees. **No contact details exist on this table** — finding a named human is a manual follow-up step.
 
-464 shortlisted · 1 skipped (already decided)
+320 shortlisted · 213 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
-| 1 | Oklahoma State Department of Health (OSDH) | OK | 102.5 | Med, telehealth, chronic disease self management, chronic, disease management, self manage, digital health, digital, technolog, NETWORK_DEVELOPMENT $43.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 2 | Michigan Health Improvement Alliance (MiHIA) | MI | 90.7 | High, RM, chronic disease self management, chronic, disease management, POPULATION_HEALTH $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 3 | Thumb Alliance – Sanilac County Health Department | MI | 90.5 | High, RM, chronic disease self management, chronic, disease management, POPULATION_HEALTH $1.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 4 | Chippewa Luce-Mackinac Community Action Agency | MI | 89.9 | High, RM, chronic disease self management, chronic, disease management, POPULATION_HEALTH $350k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 5 | West Virginia University Cancer Institute | WV | 86.8 | High, resp, RM, QUALITY_IMPROVEMENT $279k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
-| 6 | West Virginia Health Information Network | WV | 86.7 | High, resp, RM, HIT $235k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
-| 7 | Center for Rural Health Development, Inc. | WV | 86.3 | High, resp, RM, POPULATION_HEALTH $100k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
-| 8 | Utah Education and Telehealth Network (UETN) | UT | 80.2 | Med, telehealth, telemedicine, digital health, digital, technolog, HIT $25.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 9 | Michigan Health Information Network (MiHIN) | MI | 79.7 | High, RM, health information technology, hie, broadband, HIT $1.4M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 10 | Office of Health Strategy (OHS) | CT | 78.6 | Med, telehealth, health information technology, hie, artificial intelligence, analytics, platform, HIT $7.7M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 11 | Great Plains Health Alliance | KS | 78.5 | High, RM, telemedicine, technolog, HIT $6.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 12 | Oklahoma Health Care Authority (OHCA) | OK | 78 | Med, remote patient monitor, patient monitor, monitor, platform, NETWORK_DEVELOPMENT $15.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 13 | Access Health | MI | 76.2 | High, RM, health information technology, hie, HIT $600k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 14 | Delaware Department of Health and Social Services | DE | 72.1 | High, RM, chronic, POPULATION_HEALTH $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 15 | Delaware Division of Public Health | DE | 71.8 | High, RM, chronic, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 16 | Northern Michigan Public Health Alliance | MI | 71.1 | High, RM, chronic, POPULATION_HEALTH $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 17 | Michigan Primary Care Association (MPCA) | MI | 70.9 | High, RM, health information technology, HIT $2.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 18 | Upper Peninsula Commission for Area Progress (UPCAP) | MI | 70.7 | High, RM, chronic, POPULATION_HEALTH $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 19 | Colorado Rural Health Center (CRHC) | CO | 70.5 | Med, RM, hie, analytics, technolog, platform, HIT $6.5M | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
+| 1 | TidalHealth | MD | 115.4 | High, RM, remote patient monitor, patient monitor, monitor, telehealth, digital, QUALITY_IMPROVEMENT $4.9M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 2 | Talbot Hospice Foundation Inc | MD | 113.6 | High, RM, remote patient monitor, patient monitor, monitor, chronic, care coordinat, technolog, HIT $30k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 3 | Garrett Regional Medical Center | MD | 106.8 | High, RM, remote patient monitor, patient monitor, monitor, chronic, POPULATION_HEALTH $1.7M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 4 | Greater Baden Medical Services Inc | MD | 104.7 | High, RM, remote patient monitor, patient monitor, monitor, care coordinat, NETWORK_DEVELOPMENT $1.4M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 5 | Choptank Community Health System Inc | MD | 98.9 | High, RM, remote patient monitor, patient monitor, monitor, POPULATION_HEALTH $2.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 6 | MPhA Foundation | MD | 97 | High, RM, chronic disease self management, chronic, disease management, hie, HIT $2.4M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 7 | Carroll County Health Department | MD | 91.3 | High, RM, chronic disease self management, chronic, disease management, POPULATION_HEALTH $4.4M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 8 | Cecil County Health Department | MD | 90.9 | High, RM, chronic disease self management, chronic, disease management, POPULATION_HEALTH $2.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 9 | West Virginia University Cancer Institute | WV | 86.8 | High, resp, RM, QUALITY_IMPROVEMENT $279k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
+| 10 | University of Maryland Medical System | MD | 83.3 | High, RM, telehealth, chronic, HIT $4.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 11 | For All Seasons Inc | MD | 80.1 | High, RM, telehealth, technolog, moderniz, HIT $466k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 12 | Tru Primary Care | MD | 78.7 | High, RM, remote patient monitor, patient monitor, monitor, award $1.4M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 13 | Office of Health Strategy (OHS) | CT | 78.6 | Med, telehealth, health information technology, hie, artificial intelligence, analytics, platform, HIT $7.7M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 14 | MedStar St. Mary's Inc | MD | 75 | High, RM, telehealth, NETWORK_DEVELOPMENT $2.5M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 15 | Johns Hopkins University | MD | 72.5 | High, RM, hie, platform, HIT $6.3M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 16 | Delaware Department of Health and Social Services | DE | 72.1 | High, RM, chronic, POPULATION_HEALTH $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 17 | Delaware Division of Public Health | DE | 71.8 | High, RM, chronic, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 18 | Northern Michigan Public Health Alliance (NMPHA) | MI | 71.1 | High, RM, chronic, POPULATION_HEALTH $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 19 | Allegany County Health Department | MD | 70.8 | High, RM, ehr, moderniz, HIT $1.7M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
 | 20 | National Jewish Health (Quitlink) | MI | 70 | High, RM, tobacco, POPULATION_HEALTH $435k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 21 | Beatrice Community Hospital (BFIM) | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $304k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 22 | Beatrice Community Hospital (Virtual Nursing) | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $335k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 23 | Boone County Health Center | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 24 | Chase Community Hospital | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $339k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 25 | Encounter Telehealth | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $318k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 26 | Gothenburg Health | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $310k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 27 | Memorial Health Care System | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 28 | Morrill County Community Hospital | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 29 | Niobrara Valley Hospital | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 30 | Panhandle Public Health District | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $309k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 31 | Pawnee County Memorial Hospital | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 32 | Urban Indian Medical Center | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $339k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 33 | Winnebago Comprehensive Health System | NE | 69.9 | High, RM, chronic, POPULATION_HEALTH $340k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 34 | Antelope Memorial Hospital | NE | 69.8 | High, RM, chronic, POPULATION_HEALTH $285k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 35 | ELVPHD - Elkhorn Logan Valley Public Health District | NE | 69.8 | High, RM, chronic, POPULATION_HEALTH $257k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 36 | RxConnect CaringWire - Madison | NE | 69.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 37 | RxConnect CaringWire - North Platte | NE | 69.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 38 | Saline Medical Specialties | NE | 69.8 | High, RM, chronic, POPULATION_HEALTH $280k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 39 | Pediatric Dental Specialists of Greater Nebraska | NE | 69.7 | High, RM, chronic, POPULATION_HEALTH $238k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 40 | Southeast District Health Department | NE | 69.6 | High, RM, chronic, POPULATION_HEALTH $196k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 41 | Berrien County Health Department | MI | 69.5 | High, RM, chronic, POPULATION_HEALTH $150k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 42 | Children's Mercy Hospital | KS | 69.5 | High, RM, telemedicine, chronic, care coordinat, award $6.1M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 43 | Chippewa County Health Department | MI | 69.5 | High, RM, chronic, POPULATION_HEALTH $150k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 44 | Memorial Community Hospital and Health System | NE | 69.5 | High, RM, chronic, POPULATION_HEALTH $152k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 45 | Blue Valley Community Action Inc | NE | 69.4 | High, RM, chronic, POPULATION_HEALTH $128k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 46 | Northside Behavioral Health | NE | 69.3 | High, RM, chronic, POPULATION_HEALTH $118k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 47 | Webster County Community Hospital | NE | 69.2 | High, RM, chronic, POPULATION_HEALTH $90k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 48 | Michigan Center for Rural Health (MCRH) | MI | 69.1 | High, RM, hie, HIT $3.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 49 | Ohio University | OH | 68.8 | High, resp, RM, award $10.0M | Ohio names COPD among top rural conditions and 'embeds telehealth, remote monitoring, and interoperable ele… |
-| 50 | Center for Health & Research Transformation (CHRT) | MI | 68.2 | High, RM, hie, HIT $600k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 51 | Dignity Health - Pulmonary & Critical Care Medicine | NV | 67.6 | High, RM, respiratory, award $1.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 52 | Dignity Health Dominican Hospital Pulmonary and Critical Care Medicine Fellowship Program | NV | 67.6 | High, RM, respiratory, award $1.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 53 | Maryland Health Care Commission (MHCC) | MD | 67.5 | High, RM, monitor, QUALITY_IMPROVEMENT $6.3M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
-| 54 | University of Nevada, Reno Pulmonary Disease and Critical Care Medicine Fellowship Program | NV | 67.5 | High, RM, respiratory, award $919k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 55 | University of Nevada, Reno SOM - Pulmonary Disease and Critical Care Medicine | NV | 67.5 | High, RM, respiratory, award $919k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 56 | Rural Strong Grants for Chronic Disease | SD | 67.4 | Med, chronic disease self management, chronic, disease management, POPULATION_HEALTH $31.8M | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
-| 57 | West Virginia Statewide Independent Living Council Inc | WV | 66.9 | High, resp, RM, award $334k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
-| 58 | Chronic Disease Programming Support | SD | 66.6 | Med, chronic disease self management, chronic, disease management, POPULATION_HEALTH $7.0M | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
-| 59 | Michigan Association of Local Public Health (MALPH) | MI | 64.7 | High, RM, broadband, HIT $250k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 60 | Delaware Division of Public Health / School-Based Health Centers Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 61 | School-Based Health Centers Expansion Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 62 | Michigan Health and Hospital Association (MHA) | MI | 63.5 | High, RM, NETWORK_DEVELOPMENT $6.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 63 | Tribal Health Program (Kansas Federally Recognized Tribes) | KS | 63 | High, RM, POPULATION_HEALTH $2.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 64 | Deloitte LLP (Grants Management System Support) | TX | 62.8 | High, RM, HIT $1.8M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 65 | Superior Health Foundation | MI | 62.8 | High, RM, HIT $1.6M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 66 | Upper Peninsula Health Care Solutions, Inc. | MI | 62.7 | High, RM, NETWORK_DEVELOPMENT $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 67 | UKHS Care Collaborative Association | KS | 62.6 | High, RM, NETWORK_DEVELOPMENT $1.2M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 68 | Central Michigan University (CMU) - Rural Health Center for Excellence (Technical Assistance for Hubs) | MI | 62.3 | High, RM, NETWORK_DEVELOPMENT $750k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 69 | Northern Michigan Center for Rural Health (Technical Assistance for Hubs) | MI | 62.3 | High, RM, NETWORK_DEVELOPMENT $750k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 70 | Sunflower Foundation | KS | 62.1 | High, RM, QUALITY_IMPROVEMENT $475k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 71 | Catholic Human Services Inc. | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 72 | Family Service & Children's Aid | MI | 62 | High, RM, POPULATION_HEALTH $371k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 73 | Mariners Inn | MI | 62 | High, RM, POPULATION_HEALTH $369k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 74 | National Council on Alcoholism and Drug Dependence - Greater Detroit Area | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 75 | Department of State Health Services Community Health Workers Program (Initiative 4, Part 1 DSHS IAC) | TX | 61.9 | High, RM, POPULATION_HEALTH $304k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 76 | Bay-Saginaw County Partnership | MI | 61.8 | High, RM, HIT $300k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 77 | Child and Family Charities | MI | 61.7 | High, RM, POPULATION_HEALTH $233k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 78 | La Red Health Center, Inc. | DE | 61.7 | High, RM, QUALITY_IMPROVEMENT $250k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 79 | Arbor Circle | MI | 61.6 | High, RM, POPULATION_HEALTH $199k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 80 | Oakwood Healthcare Inc. | MI | 61.5 | High, RM, POPULATION_HEALTH $168k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 81 | Fort Hays State University Docking Institute of Public Affairs | KS | 61.4 | High, RM, POPULATION_HEALTH $138k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 82 | Piast Institute | MI | 61.4 | High, RM, POPULATION_HEALTH $125k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 83 | Recovery Unlimited | KS | 61.3 | High, RM, telehealth, technolog, platform, award $4.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 84 | Oklahoma Hospital Association (OHA) | OK | 61 | Med, lung, tobacco, POPULATION_HEALTH $2.4M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 85 | Kansas Health Science University | KS | 60.3 | High, RM, telehealth, technolog, platform, award $677k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 86 | Digital Health Modernization and Technology Grant Program | SD | 57.5 | Med, digital health, digital, technolog, moderniz, HIT $1.1M | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
-| 87 | University of Oklahoma (OU) | OK | 57.3 | Med, telemedicine, tele care, HIT $700k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 88 | Utah Health Information Network (UHIN) | UT | 55.1 | Med, care coordinat, hie, ehr, HIT $3.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 89 | InterHab (StationMD) | KS | 54.9 | High, RM, telehealth, award $2.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 90 | North Front Range Metropolitan Planning Organization (NFRMPO) and trellyz | CO | 54.8 | Med, RM, digital, NETWORK_DEVELOPMENT $47k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
-| 91 | AdventHealth Ottawa | KS | 54.7 | High, RM, telehealth, award $1.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 92 | UETN | UT | 54.2 | Med, telehealth, technolog, HIT $25.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 93 | Utah Education and Telehealth Network (UETN) - Telehealth Projects | UT | 54.2 | Med, telehealth, technolog, HIT $25.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 94 | Utah Education and Telehealth Network (UETN): Telehealth Projects | UT | 54.2 | Med, telehealth, broadband, HIT $25.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 95 | Foundation for a Healthy Oklahoma (OHA) | OK | 53.3 | Med, lung, POPULATION_HEALTH $4.6M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 96 | Delaware DHSS / Mobile Health Hubs Grantee Pool | DE | 52.1 | High, RM, chronic, award $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 97 | Gaughn's Drug Store Inc | PA | 52.1 | Med, telehealth, technolog, HIT $510k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 98 | DLP Conemaugh Memorial Medical Center LLC dba Conemaugh Memorial Medical Center | PA | 51.5 | Med, tele care, care coordinat, HIT $1000k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 99 | University of Oklahoma (OU) / Oklahoma State University (OSU) | OK | 50.5 | Med, telehealth, QUALITY_IMPROVEMENT $6.6M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 100 | OSDH: OUHSC/OSU | OK | 50.4 | Med, telehealth, HIT $5.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 101 | OU + Oklahoma State University (OSU) | OK | 50.4 | Med, telehealth, HIT $5.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 102 | Provider Recruitment and Retention | NV | 50.4 | High, RM, care coordinat, award $32.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 103 | OSU | OK | 49.9 | Med, telehealth, HIT $2.3M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 104 | InterHab (CIDDH Curriculum) | KS | 49.6 | High, RM, chronic, award $197k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 105 | StationMD | MT | 49.6 | Med, telehealth, HIT $1.2M | Montana will 'launch innovative care delivery and payment models' and deploy modern digital health technolo… |
-| 106 | Clinch County Hospital Authority | GA | 49.5 | Med, telehealth, HIT $1.1M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 107 | Lehigh Valley Hospital - Pocono | PA | 49.5 | Med, telehealth, TECH_INFRASTRUCTURE $996k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 108 | Lehigh Valley Hospital Schuylkill | PA | 49.5 | Med, telehealth, HIT $997k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 109 | Stormont Vail Health | KS | 49.4 | High, RM, care coordinat, award $5.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 110 | Miller County Hospital | GA | 49.3 | Med, telehealth, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 111 | OUHSC | OK | 49.3 | Med, telemedicine, HIT $750k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 112 | Special Olympics Kansas | KS | 49 | High, RM, care coordinat, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 113 | Miller County Hospital (second award) | GA | 48.9 | Med, telehealth, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 114 | Salina Regional Health Center | KS | 47.5 | High, RM, analytics, award $932k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 115 | New Hampshire Community Behavioral Health Association | NH | 47.2 | Med, ehr, moderniz, POPULATION_HEALTH $21.6M | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
-| 116 | Oklahoma Health Care Authority (OHCA) - RPM: Maternal | OK | 47.2 | Med, monitor, ehr, POPULATION_HEALTH $3.5M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 117 | Nulton Diagnostic and Treatment Center, P.C dba NDTC | PA | 47.1 | Med, monitor, technolog, platform, HIT $499k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 118 | Chronic Disease Management Program | OK | 47 | Med, chronic, POPULATION_HEALTH $15.0M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 119 | Hays Medical Center | KS | 47 | High, RM, monitor, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 120 | Apprenticeship and Training Investments | NV | 46.9 | High, RM, moderniz, award $14.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 121 | Arizona Department of Health Services (ADHS) | AZ | 46.8 | Med, chronic, POPULATION_HEALTH $12.0M | Arizona's 'Making Rural Healthcare Accessible' expands telehealth infrastructure alongside chronic disease … |
-| 122 | Garden City Community College | KS | 46.2 | High, RM, technolog, award $3.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 123 | Archbold Memorial Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 124 | Atrium Health Navicent Baldwin | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 125 | Coffee Regional Medical Center, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 126 | Colquitt Regional Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 127 | Crisp Regional Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 128 | Hospital Authority of Stephens County | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 129 | Memorial Hospital and Manor | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 130 | Morgan Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 131 | Piedmont Mountainside Hospital, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 132 | Piedmont Walton Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 133 | Saint Joseph’s Hospital, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 134 | Union General Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 135 | University McDuffie County Regional Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 136 | Greeley County Health Services | KS | 45.7 | High, RM, technolog, award $1.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 137 | Wayne Memorial Community Health Centers | PA | 45.5 | Med, technolog, innovat, HIT $997k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 138 | Chronic Disease Self-Assessment Advancement | SD | 45.2 | Med, chronic, POPULATION_HEALTH $600k | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
-| 139 | Mainstream Counseling | PA | 45.1 | Med, chronic, HIT $453k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 140 | Clarion Psychiatric Center | PA | 44.5 | Med, monitor, moderniz, HIT $998k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 141 | Corry Memorial Hospital dba LECOM Health Corry Memorial Hospital | PA | 44.5 | Med, monitor, technolog, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 142 | Oklahoma Health Care Authority (OHCA) - EHR expansion | OK | 44.5 | Med, ehr, HIT $38.0M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 143 | Provider Recruitment and Retention Recipients (NV) | NV | 44.4 | High, RM, award $32.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 144 | Oklahoma Health Care Authority (OHCA) – Data and analytics expansion | OK | 44.3 | Med, analytics, HIT $26.7M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 145 | Department of State Health Services (DSHS) AMBUS IAC | TX | 44.1 | High, RM, award $20.0M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 146 | Utah Health Information Network | UT | 44.1 | Med, hie, HIT $3.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 147 | Connie (Statewide HIE) | CT | 44 | Med, hie, HIT $2.5M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 148 | Anchor Recovery Community Centers, CCA, EBCAP | RI | 43.9 | High, RM, award $13.0M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
-| 149 | Apprenticeship and Training Recipients (NV) | NV | 43.9 | High, RM, award $14.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 150 | Utah Department of Health & Human Services (DHHS) | UT | 43.9 | Med, care coordinat, QUALITY_IMPROVEMENT $2.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 151 | Utah Department of Health and Human Services (DHHS) | UT | 43.9 | Med, care coordinat, NETWORK_DEVELOPMENT $2.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 152 | Delaware State Housing Authority | DE | 43.8 | High, RM, award $11.5M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 153 | Molina Healthcare of Texas | TX | 43.7 | High, RM, award $9.2M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 154 | Molina Healthcare of Texas STAR+PLUS (Bexar) | TX | 43.7 | High, RM, award $9.2M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 155 | Community First Health Plan STAR+PLUS (Bexar) | TX | 43.6 | High, RM, award $8.3M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 156 | UnitedHealthCare Community Plan | TX | 43.6 | High, RM, award $8.2M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 157 | RIDOC/CODAC | RI | 43.5 | High, RM, award $6.3M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
-| 158 | Rural Medical Residency Investments | NV | 43.4 | High, RM, award $4.8M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 159 | Rural Medical Residency Recipients (NV) | NV | 43.4 | High, RM, award $4.8M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 160 | Unspecified Rural Healthcare Providers (Initiative 6 Subawards) | TX | 43.3 | High, RM, award $4.4M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 161 | Community First Health Plan | TX | 43.2 | High, RM, award $3.4M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 162 | Superior Health Plan | TX | 43.2 | High, RM, award $4.0M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 163 | Boston Consulting Group | KS | 43.1 | High, RM, award $3.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 164 | Citizen's Foundation (Citizens Health) | KS | 43.1 | High, RM, award $2.8M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 165 | Clara Barton Medical Center | KS | 43.1 | High, RM, award $2.9M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 166 | Gove County Medical Center | KS | 43.1 | High, RM, award $3.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 167 | Hutchinson Regional Healthcare System | KS | 43.1 | High, RM, award $3.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 168 | National Opinion Research Center (NORC) | NH | 43.1 | Med, monitor, QUALITY_IMPROVEMENT $20.2M | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
-| 169 | Pratt Regional Medical Center | KS | 43.1 | High, RM, award $2.9M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 170 | Rhode Island Hospital (Lifespan)/Brown Health | RI | 43.1 | High, RM, award $2.9M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
-| 171 | University of Nevada, Las Vegas Ophthalmology Residency Program | NV | 43.1 | High, RM, award $3.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 172 | University of Nevada, Las Vegas SOM - Ophthalmology | NV | 43.1 | High, RM, award $3.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 173 | BDO Government Services | KS | 43 | High, RM, award $2.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 174 | Carson-Tahoe Health - Family Medicine | NV | 43 | High, RM, award $2.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 175 | Carson-Tahoe Health Family Medicine Residency Program | NV | 43 | High, RM, award $2.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 176 | Clay County Medical Center | KS | 43 | High, RM, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 177 | Coffeyville Regional Medical Center | KS | 43 | High, RM, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 178 | Freeman Fort Scott Hospital | KS | 43 | High, RM, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 179 | South Central Kansas Health | KS | 43 | High, RM, award $2.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 180 | Labette Health | KS | 42.9 | High, RM, award $2.1M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 181 | PrairieStar Health Center | KS | 42.9 | High, RM, award $2.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 182 | University Medical Center of Southern Nevada - Diagnostic Radiology | NV | 42.9 | High, RM, award $2.1M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 183 | University Medical Center of Southern Nevada Diagnostic Radiology Residency Program | NV | 42.9 | High, RM, award $2.1M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 184 | University of Nevada, Reno Obstetrics and Gynecology Residency Program | NV | 42.9 | High, RM, award $2.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 185 | University of Nevada, Reno SOM - Obstetrics & Gynecology | NV | 42.9 | High, RM, award $2.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 186 | Dignity Health - Internal Medicine | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 187 | Dignity Health Dominican Hospital Internal Medicine Resident Training Expansion Program | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 188 | High Plains Mental Health Center | KS | 42.8 | High, RM, award $1.7M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 189 | Iroquois Center for Human Development | KS | 42.8 | High, RM, award $1.7M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 190 | University of Nevada, Reno General Surgery Residency Program | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 191 | University of Nevada, Reno SOM - General Surgery | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 192 | Kansas Council on Developmental Disabilities | KS | 42.7 | High, RM, award $1.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 193 | Kanza Mental Health & Guidance Center | KS | 42.7 | High, RM, award $1.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 194 | Labette County Medical Center | KS | 42.7 | High, RM, award $1.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 195 | Memorial Health System | KS | 42.7 | High, RM, award $1.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 196 | Wilson Medical Center | KS | 42.7 | High, RM, award $1.6M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 197 | Superior Health Plan STAR+PLUS (Lubbock) | TX | 42.6 | High, RM, award $1.2M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 198 | Hillsboro Community Hospital | KS | 42.4 | High, RM, award $840k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 199 | Mercy Hospital Pittsburg | KS | 42.3 | High, RM, award $682k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 200 | UnitedHealthCare Community Plan STAR+PLUS (Dallas) | TX | 42.3 | High, RM, award $677k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 201 | Smith County Memorial Hospital | KS | 42.2 | High, RM, award $550k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 202 | Cornerstone Care, Inc. Mt Morris | PA | 42.1 | Med, innovat, HIT $450k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 203 | Mercy Hospital Columbus | KS | 42 | High, RM, award $380k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 204 | University of Nevada, Las Vegas Otolaryngology Residency Expansion Program | NV | 42 | High, RM, award $401k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 205 | University of Nevada, Las Vegas SOM - Otolaryngology | NV | 42 | High, RM, award $401k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 206 | Ashland District Hospital | KS | 41.9 | High, RM, award $360k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 207 | Baylor Scott & White Medical Center – Brenham | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 208 | Comanche County Consolidated Hospital District dba Comanche County EMS | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 209 | Concho County Hospital District | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 210 | Crockett Medical Center, LLC | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 211 | Dimmit Regional Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 212 | El Campo Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 213 | Electra Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 214 | Fairfield Hospital District dba Freestone Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 215 | Falls Community Hospital and Clinic, Inc. | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 216 | Frio Hospital Association | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 217 | Hansford County Hospital District | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 218 | Knox County Hospital District | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 219 | Lavaca Hospital District dba Lavaca Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 220 | Llano Regional Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 221 | Lynn County Hospital District dba Lynn County Health Care System | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 222 | Medina County Hospital District dba Medina Healthcare System | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 223 | Mid Coast Medical Center – Bellville | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 224 | Mitchell County Hospital District | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 225 | Nolan County Hospital District dba Rolling Plains Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 226 | Parmer County Community Hospital dba Parmer Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 227 | Preferred Hospital Leasing Coleman, Inc. dba Coleman County Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 228 | Preferred Hospital Leasing Eldorado, Inc. dba Schleicher County Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 229 | Preferred Hospital Leasing Hemphill, Inc. dba Sabine County Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 230 | Preferred Hospital Leasing Inc. dba Collingsworth General Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 231 | Preferred Hospital Leasing Junction, Inc. dba Kimble Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 232 | Preferred Hospital Leasing Shamrock, Inc. dba Shamrock General Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 233 | Preferred Hospital Leasing Van Horn, Inc. dba Culberson Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 234 | Scurry County Hospital District dba Cogdell Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 235 | Somervell County Hospital District dba Glen Rose Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 236 | Stephens Memorial Hospital District dba Stephens Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 237 | Stonewall County Hospital District dba Stonewall Memorial Hospital | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 238 | Titus County Hospital District dba Titus Regional Medical Center | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 239 | Northeast Community College | NE | 41.8 | High, RM, award $257k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 240 | Wellpoint | TX | 41.8 | High, RM, award $290k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 241 | Anson Hospital District, dba Anson General Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 242 | Bosque County Hospital District, dba Goodall-Witcher Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 243 | CAHRMC, dba Rice Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 244 | Castro County Hospital District, dba Plains Memorial Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 245 | Dallam Hartley Counties Hospital District, dba Coon Memorial Hospital and Home | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 246 | Dawson County Hospital District dba Medical Arts Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 247 | Executive Office of the Governor of Delaware | DE | 41.7 | High, RM, award $223k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 248 | Fairfield Hospital District, dba Freestone Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 249 | Gainesville Community Hospital, Inc., dba North Texas Medical Center (NTMC) | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 250 | Graham Regional Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 251 | Haskell County Hospital District, dba Haskell Memorial Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 252 | Hemphill County Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 253 | Jack County Hospital District, dba Faith Community Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 254 | Metro Community College | NE | 41.7 | High, RM, award $250k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 255 | Michigan Community Health Worker Alliance (MiCHWA) | MI | 41.7 | High, RM, award $250k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 256 | Muenster Hospital District | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 257 | Muleshoe Area Hospital District, dba Muleshoe Area Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 258 | North Runnels County Hospital, dba North Runnels Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 259 | Palacios Community Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 260 | Scurry County Hospital District, dba Cogdell Memorial Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 261 | Southeast Community College | NE | 41.7 | High, RM, award $243k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 262 | Swisher Memorial Healthcare System, dba Swisher Memorial Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 263 | Throckmorton County Memorial Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 264 | Val Verde Hospital Corporation, dba Val Verde Regional Medical Center | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 265 | Lutheran Family Services | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 266 | OSDH | OK | 41.6 | Med, technolog, POPULATION_HEALTH $7.8M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 267 | The Well | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 268 | United Way of Western Nebraska | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 269 | Waterfield Health LLC | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 270 | Compass Behavioral Health | KS | 41.5 | High, RM, award $170k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 271 | Grace Team | KS | 41.5 | High, RM, award $173k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 272 | York County Health Coalition | NE | 41.5 | High, RM, award $173k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 273 | Mid-Plains Community College | NE | 41.4 | High, RM, award $129k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 274 | Virginia Highlands Community College | VA | 41.4 | High, RM, award $128k | Virginia's CareIQ initiative will 'expand remote patient monitoring capacity' and invest in early-stage hea… |
-| 275 | 14 Established Professional Fellows | DE | 41.3 | High, RM, award $112k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 276 | Benzie-Leelanau District Health Department | MI | 41.3 | High, RM, award $100k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
-| 277 | Myers and Stauffer LC | IN | 41.2 | Med, monitor, QUALITY_IMPROVEMENT $564k | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 278 | Birth Care and Family Health Services, Harvest Drive Location | PA | 41.1 | Med, monitor, POPULATION_HEALTH $467k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 279 | Oklahoma State Department of Education (OSDE) | OK | 41.1 | Med, platform, POPULATION_HEALTH $3.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 280 | 12 Emerging Professional Fellows | DE | 41 | High, RM, award $60k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 281 | Agate Software, Inc. | VT | 40.9 | Med, digital, HIT $324k | Vermont will enhance its Blueprint for Health to 'improve team-based chronic disease care' and promote pati… |
-| 282 | Oklahoma Health Care Authority (OHCA) - Community care platform | OK | 40.9 | Med, platform, NETWORK_DEVELOPMENT $2.0M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 283 | Treinta Y Tres Delaware Rueda | DE | 40.9 | High, RM, award $50k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 284 | Armstrong County Memorial Hospital (ACMH) | PA | 40.5 | Med, moderniz, HIT $987k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 285 | Geisinger Medical Center | PA | 40.5 | Med, technolog, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 286 | Wellspan Chambersburg Hospital | PA | 40.5 | Med, technolog, HIT $940k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 287 | Windber Hospital, Inc. dba Chan Soon-Shiong Medical Center at Windber | PA | 40.5 | Med, moderniz, HIT $985k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 288 | Carbon Schuylkill Community Hospital dba St. Luke's Miner's Memorial Hospital, St. Luke's Hospital-Miners Campus | PA | 40.4 | Med, technolog, HIT $909k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 289 | OHCA | OK | 40.4 | Med, rtm, platform, award $830k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 290 | Wellspan Waynesboro Hospital | PA | 40.4 | Med, moderniz, HIT $882k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 291 | Terry Sammons | DE | 40.2 | High, RM, award $15k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 292 | Dennis Beach | DE | 40.1 | High, RM, award $12k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 293 | Board of Directors of the Rouse Estate dba Warren County Rouse Home | PA | 40 | Med, technolog, HIT $371k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 294 | Multiple Health Facilities/ASOs/Contractors (Community Health Network of Connecticut, Carelon Behavioral Health, BeneCare Dental, Myers & Stauffer, etc.) | CT | 39.9 | Med, NETWORK_DEVELOPMENT $85.6M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 295 | Oklahoma Health Care Authority (OHCA) - PCP clinical extension models | OK | 39.5 | Med, QUALITY_IMPROVEMENT $37.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 296 | Convergence Health | NV | 39.4 | High, RM, monitor, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 297 | Washington Tribes and Indian Health Care Providers | WA | 39.4 | Med, POPULATION_HEALTH $30.2M | Washington's plan supports 'payment transformation for rural hospitals' and technology-driven chronic disea… |
-| 298 | AmeriHealth Caritas New Hampshire Inc. | NH | 39.1 | Med, QUALITY_IMPROVEMENT $20.5M | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
-| 299 | Liberty of Indiana Corporation | IN | 39 | Med, QUALITY_IMPROVEMENT $15.9M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 300 | Oklahoma State Department of Education (OSDE) – School-based health services | OK | 39 | Med, POPULATION_HEALTH $15.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 301 | UDAF | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 302 | UDOT | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 303 | University of New England | ME | 38.8 | Med, QUALITY_IMPROVEMENT $12.0M | Maine targets a 10% improvement in rural residents with well-controlled high blood pressure through expande… |
-| 304 | Utah Department of Agriculture and Food (UDAF) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 305 | Utah Department of Transportation (UDOT) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 306 | Utah Dept. of Agriculture and Food (UDAF) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 307 | Utah Dept. of Transportation (UDOT) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 308 | Department of Mental Health and Addiction Services (DMHAS) | CT | 38.4 | Med, POPULATION_HEALTH $5.7M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 309 | Department of Mental Health and Addiction Services (DMHAS) and Crisis Stabilization Providers | CT | 38.4 | Med, POPULATION_HEALTH $5.6M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 310 | Microgrants Awardees | OK | 38.3 | Med, POPULATION_HEALTH $4.0M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 311 | Oklahoma State Department of Education (OSDE) – Presidential Fitness preparation | OK | 38.3 | Med, POPULATION_HEALTH $4.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 312 | Carelon Behavioral Health, Inc. | CT | 38.2 | Med, POPULATION_HEALTH $3.8M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 313 | Indiana Community Connect (via Indiana 211) | IN | 38.1 | Med, NETWORK_DEVELOPMENT $3.3M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 314 | USBE | UT | 38.1 | Med, POPULATION_HEALTH $3.2M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 315 | Utah State Board of Education (USBE) | UT | 38.1 | Med, POPULATION_HEALTH $3.2M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 316 | 85 Catalyst Award organizations (names in linked recipient list) | OR | 37.9 | chronic, NETWORK_DEVELOPMENT $80.1M | Oregon's Technology & Data Modernization initiative supports rural care delivery, though the plan names few… |
-| 317 | DHHS (Community Care Hub) | UT | 37.9 | Med, NETWORK_DEVELOPMENT $2.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
-| 318 | MPHI | IN | 37.7 | Med, QUALITY_IMPROVEMENT $1.3M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 319 | Oklahoma Health Care Authority (OHCA) – Maternal Health VBP | OK | 37.6 | Med, QUALITY_IMPROVEMENT $1.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 320 | Barnes-Kasson County Hospital | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 321 | Cornerstone Care, Inc. dba Cornerstone Care Greensboro Health Center | PA | 37.5 | Med, HIT $952k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 322 | Darway Rehabilitation and Healthcare LLC dba Darway Rehabilitation and Healthcare | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 323 | Epworth Rehabilitation and Healthcare LLC dba Cedarwood Rehabilitation & Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 324 | GSL Hospital dba Geisinger St. Luke's Hospital | PA | 37.5 | Med, HIT $949k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 325 | Geisinger Jersey Shore Hospital | PA | 37.5 | Med, TECH_INFRASTRUCTURE $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 326 | Geisinger Lewistown Hospital | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 327 | LaFayette Manor Inc. | PA | 37.5 | Med, HIT $1000k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 328 | Meadow View Rehabilitation and Healthcare LLC dba Meadowview Rehabilitation and Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 329 | Meadville Medical Center dba Meadville Medical Center Health Services (MMCHS) | PA | 37.5 | Med, HIT $998k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 330 | OSDE | OK | 37.5 | Med, POPULATION_HEALTH $1.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 331 | Robert Packer Hospital | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 332 | St. Luke's Hospital - Carbon Campus | PA | 37.5 | Med, HIT $997k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 333 | St. Luke's Hospital of Bethlehem, Pennsylvania dba St. Luke's Hospital - Lehighton Campus, formerly Blue Mountain Hospital | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 334 | Weatherwood Rehabilitation and Healthcare LLC dba Forrest Hills Rehabilitation & Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 335 | WellSpan Evangelical Community Hospital | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 336 | 16 Strategically Located Rural Hospitals (unnamed, subrecipient group) | CA | 37.4 | Med, RM, moderniz, award $35.0M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 337 | Fulton County Medical Center | PA | 37.4 | Med, TECH_INFRASTRUCTURE $873k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 338 | Jeffco Health Services, Inc. | PA | 37.4 | Med, HIT $907k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 339 | St. Luke's Hospital - Monroe Campus | PA | 37.4 | Med, HIT $823k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 340 | WRC Pennsylvania Memorial Home | PA | 37.4 | Med, HIT $821k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 341 | Wyoming County Healthcare Center II dba Wyoming County Healthcare Center | PA | 37.4 | Med, HIT $880k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 342 | Adventhealth Gordon | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 343 | Adventhealth Murray | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 344 | Appling Healthcare | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 345 | Archbold Brooks | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 346 | Archbold Grady | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 347 | Archbold Memorial | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 348 | Archbold Mitchell | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 349 | Atrium Health Floyd | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 350 | Atrium Health Navicent | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 351 | Atrium Health Navicent Peach | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 352 | Atrium/Advocate Health Floyd Polk Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 353 | Bacon County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 354 | Bleckley Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 355 | Blue Ridge Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 356 | Burke Health | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 357 | Candler County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 358 | Candler Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 359 | Chatuge Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 360 | Clarion Hospital | PA | 37.3 | Med, HIT $751k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 361 | Clinch Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 362 | Coffee Regional Medical Center | GA | 37.3 | Med, HIT $713k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 363 | Coffee Regional Medical Center, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 364 | Dodge County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 365 | Donalsonville Hospital Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 366 | Dorminy Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 367 | Early Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 368 | Effingham Health System | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 369 | Elbert Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 370 | Emanuel Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 371 | Evans Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 372 | Flint River Community Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 373 | Geisinger Bloomsburg Hospital | PA | 37.3 | Med, TECH_INFRASTRUCTURE $700k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 374 | Hamilton Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 375 | Higgins General Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 376 | Jasper Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 377 | Jeff Davis Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 378 | Jefferson Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 379 | Jenkins County Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 380 | Liberty Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 381 | Memorial Hospital And Manor | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 382 | Monroe County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 383 | Mountain Lakes Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 384 | Northeast Georgia Medical Center Habersham | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 385 | Northeast Georgia Medical Center Lumpkin | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 386 | Northeast Georgia Medical Center, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 387 | OSDH: OUHSC | OK | 37.3 | Med, HIT $750k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 388 | Phoebe Putney Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 389 | Phoebe Sumter Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 390 | Phoebe Worth Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 391 | Piedmont Mcduffie Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 392 | Piedmont Mountainside Hospital Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 393 | Piedmont Walton | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 394 | Putnam General Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 395 | Redmond Park Hospital, LLC d/b/a Adventhealth Redmond | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 396 | SGMC Health Berrien | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 397 | SGMC Health Lanier | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 398 | Screven County Hospital d/b/a Optim Medical Center - Screven | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 399 | South Georgia Medical Center, Inc. d/b/a SGMC Health | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 400 | Southeast Georgia Health System- Brunswick Campus | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 401 | Southeast Georgia Health System- Camden Campus | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 402 | St Joseph's Hospital - Savannah | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 403 | St Mary's Good Samaritan Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 404 | St Mary's Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 405 | St Mary's Sacred Heart Hospital, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 406 | Stephens County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 407 | Tanner Medical Center Carrollton | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 408 | Tanner Medical Center Villa Rica | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 409 | Taylor Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 410 | Tift Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 411 | Uniontown Hospital | PA | 37.3 | Med, HIT $678k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 412 | Upson Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 413 | Warm Springs Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 414 | Washington County Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 415 | Wayne Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 416 | Wellstar MCG Health Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 417 | Wellstar Spalding Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 418 | Wellstar Sylvan Grove Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 419 | Wellstar West Georgia Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 420 | Wills Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 421 | Counselling Services of Southeastern Erie County dba Corry Counseling of LECOM Health | PA | 37.2 | Med, HIT $548k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 422 | Human Services Center | PA | 37.2 | Med, POPULATION_HEALTH $588k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 423 | OSDE's ROOTS Competitive Grant (60 rural school sites) | OK | 37.2 | Med, POPULATION_HEALTH $600k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 424 | Oklahoma State Department of Education (OSDE) - ROOTS Grant Recipients (60 rural school sites) | OK | 37.2 | Med, POPULATION_HEALTH $600k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 425 | Punxsutawney Area Hospital, Inc. | PA | 37.2 | Med, HIT $606k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 426 | Cornerstone Care, Inc. Rogersville | PA | 37 | Med, HIT $385k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 427 | Irwin County Hospital | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 428 | South Georgia Medical Center, Inc. (Berrien County) | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 429 | South Georgia Medical Center, Inc. (Lanier County) | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 430 | Transitions Healthcare Allens Cove, LLC | PA | 36.6 | Med, HIT $199k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 431 | Bucktail Medical Center | PA | 36.1 | Med, HIT $79k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 432 | Hawaii State Department of Health | HI | 35.8 | Med, telehealth, innovat, award $12.0M | Hawaii's 'Pili Ola Telehealth Network' and 'Rural Value-Based Innovation' fund pair statewide telehealth wi… |
-| 433 | Beebe Healthcare – Georgetown Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 434 | Beebe Healthcare – Sussex Central Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 435 | Carlin Volunteer Fire Dept. | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 436 | City of West Wendover | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 437 | Fallon Paiute-Shoshone Tribe | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 438 | Humboldt General Hospital | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 439 | Mesa View Regional Hospital | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 440 | Mt. Grant General Hospital | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 441 | Nebraska Lawyers Foundation | NE | 35.4 | High, RM, award $1 | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 442 | Nemours Children’s Health – Seaford Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 443 | South Lyon Co Hospital District | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 444 | The Well NE | NE | 35.4 | High, RM, award $1 | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 445 | TidalHealth – Selbyville Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 446 | Tonopah Dental Center | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 447 | Washoe Barton Medical Clinic DBA Carson Valley Health | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 448 | 80 Rural Hospital Districts with a publicly owned and operated hospital | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 449 | DSHS AMBUS IAC | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 450 | DSHS Community Health Workers Program | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 451 | Oregon Rural Practice-based Research Network (ORPRN), Oregon Community Health Workers' Association (ORCHWA), Familias en Acción, Oregon Wellness Network (OWN) | OR | 34.9 | chronic, QUALITY_IMPROVEMENT $363k | Oregon's Technology & Data Modernization initiative supports rural care delivery, though the plan names few… |
-| 452 | Laurel Health Advisors LLC | IN | 33.4 | Med, telehealth, tele care, technolog, award $1 | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
-| 453 | Plumas District Hospital | CA | 33.1 | Med, RM, award $2.8M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 454 | Public Navigation Transformation | WI | 32.3 | technolog, HIT $29.0M | Wisconsin will invest in telehealth capabilities and 'closed-loop referral systems' to address fragmented r… |
-| 455 | Mad River Community Hospital | CA | 32.2 | Med, RM, award $625k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 456 | George L Mee Memorial Hospital | CA | 32.1 | Med, RM, award $500k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 457 | Mountains Community Hospital | CA | 31.9 | Med, RM, award $325k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 458 | Community Memorial Hospital Ojai | CA | 31.8 | Med, RM, award $270k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 459 | Hazel Hawkins Memorial Hospital | CA | 31.6 | Med, RM, award $185k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 460 | Kern Valley Healthcare District | CA | 31.6 | Med, RM, award $180k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 461 | Oak Valley Hospital District | CA | 31 | Med, RM, award $65k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 462 | Weisbrod Health and cliexa | CO | 30.8 | Med, RM, award $45k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
-| 463 | Lincoln Health and cliexa | CO | 30.6 | Med, RM, award $30k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
-| 464 | Trillium Health Resources | NC | 30.4 | Med, care coordinat, digital health, digital, award $1 | North Carolina will 'advance value-based payment' and scale diabetes and hypertension management through lo… |
+| 21 | Pediatric Dental Specialists of Greater Nebraska | NE | 69.7 | High, RM, chronic, POPULATION_HEALTH $238k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 22 | Community Education Group | MD | 69.4 | High, RM, care coordinat, NETWORK_DEVELOPMENT $5.7M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 23 | Northside Behavioral Health | NE | 69.3 | High, RM, chronic, POPULATION_HEALTH $118k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 24 | Worcester County Health Department | MD | 69 | High, RM, care coordinat, POPULATION_HEALTH $2.6M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 25 | Central Michigan Health Department | MI | 67.8 | High, RM, hie, HIT $300k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 26 | Rural Strong Grants for Chronic Disease | SD | 67.4 | Med, chronic disease self management, chronic, disease management, POPULATION_HEALTH $31.8M | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
+| 27 | Center for a Healthy Maryland Inc | MD | 66.9 | High, RM, monitor, QUALITY_IMPROVEMENT $1.9M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 28 | West Virginia Statewide Independent Living Council Inc | WV | 66.9 | High, resp, RM, award $334k | West Virginia explicitly targets COPD and asthma, with a 'Connected Care Grid' integrating 'telehealth, rem… |
+| 29 | Charles County Health Department | MD | 66.1 | High, RM, digital, QUALITY_IMPROVEMENT $511k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 30 | District Health Department #10 | MI | 65.8 | High, RM, broadband, QUALITY_IMPROVEMENT $1.7M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 31 | Assets Inc. | AK | 65.7 | High, RM, remote patient monitor, monitor, award $250k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 32 | Michigan 2-1-1 | MI | 65.7 | High, RM, broadband, QUALITY_IMPROVEMENT $1.5M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 33 | Community Mental Health Association of Michigan | MI | 65.5 | High, RM, broadband, HIT $1.0M | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 34 | Delaware Division of Public Health / School-Based Health Centers Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 35 | School-Based Health Centers Expansion Initiative | DE | 63.8 | High, RM, POPULATION_HEALTH $10.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 36 | Frederick Memorial Hospital | MD | 63.2 | High, RM, NETWORK_DEVELOPMENT $3.9M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 37 | Meritus Health Center | MD | 63.2 | High, RM, QUALITY_IMPROVEMENT $3.6M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 38 | St. Mary's County Health Department | MD | 63.2 | High, RM, NETWORK_DEVELOPMENT $3.5M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 39 | Deloitte LLP (Grants Management System Support) | TX | 62.8 | High, RM, HIT $1.8M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 40 | Calvert County Health Department | MD | 62.7 | High, RM, NETWORK_DEVELOPMENT $1.5M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 41 | West Cecil Health Center | MD | 62.6 | High, RM, QUALITY_IMPROVEMENT $1.2M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 42 | Frostburg Housing Authority | MD | 62.5 | High, RM, POPULATION_HEALTH $997k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 43 | Kennedy Krieger Institute | MD | 62.5 | High, RM, NETWORK_DEVELOPMENT $1.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 44 | Mountain Laurel Medical Center | MD | 62.5 | High, RM, QUALITY_IMPROVEMENT $1.1M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 45 | The Beacon Institute Inc | MD | 62.4 | High, RM, NETWORK_DEVELOPMENT $860k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 46 | Kent County Health Department | MD | 62.2 | High, RM, NETWORK_DEVELOPMENT $563k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 47 | Catholic Human Services Inc. | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 48 | Family Service & Children's Aid | MI | 62 | High, RM, POPULATION_HEALTH $371k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 49 | Mariners Inn | MI | 62 | High, RM, POPULATION_HEALTH $369k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 50 | National Council on Alcoholism and Drug Dependence - Greater Detroit Area | MI | 62 | High, RM, POPULATION_HEALTH $375k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 51 | Department of State Health Services Community Health Workers Program (Initiative 4, Part 1 DSHS IAC) | TX | 61.9 | High, RM, POPULATION_HEALTH $304k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 52 | Child and Family Charities | MI | 61.7 | High, RM, POPULATION_HEALTH $233k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 53 | La Red Health Center, Inc. | DE | 61.7 | High, RM, QUALITY_IMPROVEMENT $250k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 54 | Arbor Circle | MI | 61.6 | High, RM, POPULATION_HEALTH $199k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 55 | Washington County Community Action Council | MD | 61.5 | High, RM, POPULATION_HEALTH $150k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 56 | Girdwood Health Clinic Inc | AK | 58.3 | High, RM, monitor, chronic, innovat, award $100k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 57 | North Front Range Metropolitan Planning Organization (NFRMPO) and trellyz | CO | 54.8 | Med, RM, digital, NETWORK_DEVELOPMENT $47k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
+| 58 | Trusted Doctors | MD | 54.7 | High, RM, telehealth, award $1.5M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 59 | UETN | UT | 54.2 | Med, telehealth, technolog, HIT $25.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 60 | Delaware DHSS / Mobile Health Hubs Grantee Pool | DE | 52.1 | High, RM, chronic, award $20.0M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 61 | Sunshine Community Health Center | AK | 51.7 | High, RM, analytics, innovat, award $222k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 62 | DLP Conemaugh Memorial Medical Center LLC dba Conemaugh Memorial Medical Center | PA | 51.5 | Med, tele care, care coordinat, HIT $1000k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 63 | University of Oklahoma (OU) / Oklahoma State University (OSU) | OK | 50.5 | Med, telehealth, QUALITY_IMPROVEMENT $6.6M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 64 | OSDH: OUHSC/OSU | OK | 50.4 | Med, telehealth, HIT $5.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 65 | Provider Recruitment and Retention | NV | 50.4 | High, RM, care coordinat, award $32.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 66 | StationMD | MT | 49.6 | Med, telehealth, HIT $1.2M | Montana will 'launch innovative care delivery and payment models' and deploy modern digital health technolo… |
+| 67 | Clinch County Hospital Authority | GA | 49.5 | Med, telehealth, HIT $1.1M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 68 | Miller County Hospital | GA | 49.3 | Med, telehealth, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 69 | OUHSC | OK | 49.3 | Med, telemedicine, HIT $750k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 70 | Chugachmuit | AK | 49.2 | High, RM, digital, technolog, award $627k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 71 | Special Olympics Kansas | KS | 49 | High, RM, care coordinat, award $2.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 72 | Big Sky Care Connect | MT | 48.9 | Med, hie, analytics, HIT $2.0M | Montana will 'launch innovative care delivery and payment models' and deploy modern digital health technolo… |
+| 73 | Miller County Hospital (second award) | GA | 48.9 | Med, telehealth, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 74 | Cornerstone Southern Maryland | MD | 48.5 | High, RM, care coordinat, award $1.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 75 | New Hampshire Community Behavioral Health Association | NH | 47.2 | Med, ehr, moderniz, POPULATION_HEALTH $21.6M | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
+| 76 | Oklahoma Health Care Authority (OHCA) - RPM: Maternal | OK | 47.2 | Med, monitor, ehr, POPULATION_HEALTH $3.5M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 77 | Nulton Diagnostic and Treatment Center, P.C dba NDTC | PA | 47.1 | Med, monitor, technolog, platform, HIT $499k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 78 | Apprenticeship and Training Investments | NV | 46.9 | High, RM, moderniz, award $14.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 79 | Arizona Department of Health Services (ADHS) | AZ | 46.8 | Med, chronic, POPULATION_HEALTH $12.0M | Arizona's 'Making Rural Healthcare Accessible' expands telehealth infrastructure alongside chronic disease … |
+| 80 | Community Connections | AK | 46.1 | High, RM, ehr, award $74k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 81 | Archbold Memorial Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 82 | Atrium Health Navicent Baldwin | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 83 | Coffee Regional Medical Center, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 84 | Colquitt Regional Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 85 | Crisp Regional Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 86 | Hospital Authority of Stephens County | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 87 | Memorial Hospital and Manor | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 88 | Morgan Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 89 | Piedmont Mountainside Hospital, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 90 | Piedmont Walton Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 91 | Saint Joseph’s Hospital, Inc. | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 92 | Union General Hospital | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 93 | University McDuffie County Regional Medical Center | GA | 45.9 | Med, technolog, innovat, HIT $2.0M | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 94 | Chronic Disease Self-Assessment Advancement | SD | 45.2 | Med, chronic, POPULATION_HEALTH $600k | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
+| 95 | Mainstream Counseling | PA | 45.1 | Med, chronic, HIT $453k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 96 | Clarion Psychiatric Center | PA | 44.5 | Med, monitor, moderniz, HIT $998k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 97 | Provider Recruitment and Retention Recipients (NV) | NV | 44.4 | High, RM, award $32.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 98 | Department of State Health Services (DSHS) AMBUS IAC | TX | 44.1 | High, RM, award $20.0M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 99 | Connie (Statewide HIE) | CT | 44 | Med, hie, HIT $2.5M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 100 | Anchor Recovery Community Centers, CCA, EBCAP | RI | 43.9 | High, RM, award $13.0M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
+| 101 | Apprenticeship and Training Recipients (NV) | NV | 43.9 | High, RM, award $14.3M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 102 | Delaware State Housing Authority | DE | 43.8 | High, RM, award $11.5M | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 103 | Community First Health Plan STAR+PLUS (Bexar) | TX | 43.6 | High, RM, award $8.3M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 104 | UnitedHealthCare Community Plan | TX | 43.6 | High, RM, award $8.2M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 105 | 85 primary care practices (see linked awarded list) | RI | 43.5 | High, RM, award $6.7M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
+| 106 | RIDOC/CODAC | RI | 43.5 | High, RM, award $6.3M | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
+| 107 | Rural Medical Residency Investments | NV | 43.4 | High, RM, award $4.8M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 108 | Rural Medical Residency Recipients (NV) | NV | 43.4 | High, RM, award $4.8M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 109 | Unspecified Rural Healthcare Providers (Initiative 6 Subawards) | TX | 43.3 | High, RM, award $4.4M | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 110 | Boston Consulting Group | KS | 43.1 | High, RM, award $3.0M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 111 | National Opinion Research Center (NORC) | NH | 43.1 | Med, monitor, QUALITY_IMPROVEMENT $20.2M | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
+| 112 | University of Nevada, Las Vegas Ophthalmology Residency Program | NV | 43.1 | High, RM, award $3.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 113 | University of Nevada, Las Vegas SOM - Ophthalmology | NV | 43.1 | High, RM, award $3.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 114 | BDO Government Services | KS | 43 | High, RM, award $2.3M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 115 | Carson-Tahoe Health Family Medicine Residency Program | NV | 43 | High, RM, award $2.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 116 | University Medical Center of Southern Nevada - Diagnostic Radiology | NV | 42.9 | High, RM, award $2.1M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 117 | University Medical Center of Southern Nevada Diagnostic Radiology Residency Program | NV | 42.9 | High, RM, award $2.1M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 118 | University of Nevada, Reno Obstetrics and Gynecology Residency Program | NV | 42.9 | High, RM, award $2.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 119 | University of Nevada, Reno SOM - Obstetrics & Gynecology | NV | 42.9 | High, RM, award $2.0M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 120 | Dignity Health - Internal Medicine | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 121 | Dignity Health Dominican Hospital Internal Medicine Resident Training Expansion Program | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 122 | High Plains Mental Health Center | KS | 42.8 | High, RM, award $1.7M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 123 | Iroquois Center for Human Development | KS | 42.8 | High, RM, award $1.7M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 124 | Mid-Shore Behavioral Health Inc | MD | 42.8 | High, RM, award $1.8M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 125 | University of Nevada, Reno General Surgery Residency Program | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 126 | University of Nevada, Reno SOM - General Surgery | NV | 42.8 | High, RM, award $1.7M | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 127 | Kansas Council on Developmental Disabilities | KS | 42.7 | High, RM, award $1.5M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 128 | Kanza Mental Health & Guidance Center | KS | 42.7 | High, RM, award $1.4M | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 129 | Children's Hospital | MD | 42.6 | High, RM, award $1.1M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 130 | Miles River Primary Care | MD | 42.5 | High, RM, award $1.0M | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 131 | Alaska Primary Care Association | AK | 42.3 | High, RM, award $650k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 132 | Bay Mills Indian Community | MI | 42.3 | High, RM, award $666k | Michigan's technology catalyst fund will increase 'adoption of telehealth, remote patient monitoring and te… |
+| 133 | UnitedHealthCare Community Plan STAR+PLUS (Dallas) | TX | 42.3 | High, RM, award $677k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 134 | Alaska Behavioral Health | AK | 42.2 | High, RM, award $593k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 135 | Healthy Mind Foundation | MD | 42.2 | High, RM, award $530k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 136 | Lower Shore Clinic Inc aka HealthPort | MD | 42.2 | High, RM, award $622k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 137 | Ryan's Place Health Services | MD | 42.1 | High, RM, award $448k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 138 | Menocal Family Practice | MD | 42 | High, RM, award $399k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 139 | University of Nevada, Las Vegas Otolaryngology Residency Expansion Program | NV | 42 | High, RM, award $401k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 140 | University of Nevada, Las Vegas SOM - Otolaryngology | NV | 42 | High, RM, award $401k | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 141 | Comanche County Consolidated Hospital District dba Comanche County EMS | TX | 41.9 | High, RM, award $350k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 142 | Cornerstone Family Medicine | MD | 41.8 | High, RM, award $286k | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 143 | Northeast Community College | NE | 41.8 | High, RM, award $257k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 144 | Norton Sound Health Corporation | AK | 41.8 | High, RM, award $292k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 145 | Wellpoint | TX | 41.8 | High, RM, award $290k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 146 | Alaska Hospital & Healthcare Association | AK | 41.7 | High, RM, award $249k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 147 | Camai CHC | AK | 41.7 | High, RM, award $250k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 148 | Executive Office of the Governor of Delaware | DE | 41.7 | High, RM, award $223k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 149 | Hemphill County Hospital | TX | 41.7 | High, RM, award $250k | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 150 | Medical Park Family Care | AK | 41.7 | High, RM, award $226k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 151 | Metro Community College | NE | 41.7 | High, RM, award $250k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 152 | Southeast Community College | NE | 41.7 | High, RM, award $243k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 153 | Alaska Impact Alliance | AK | 41.6 | High, RM, award $179k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 154 | Lutheran Family Services | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 155 | OSDH | OK | 41.6 | Med, technolog, POPULATION_HEALTH $7.8M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 156 | The Well | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 157 | United Way of Western Nebraska | NE | 41.6 | High, RM, award $200k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 158 | Compass Behavioral Health | KS | 41.5 | High, RM, award $170k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 159 | Grace Team | KS | 41.5 | High, RM, award $173k | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
+| 160 | Mid-Plains Community College | NE | 41.4 | High, RM, award $129k | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 161 | Virginia Highlands Community College | VA | 41.4 | High, RM, award $128k | Virginia's CareIQ initiative will 'expand remote patient monitoring capacity' and invest in early-stage hea… |
+| 162 | 14 Established Professional Fellows | DE | 41.3 | High, RM, award $112k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 163 | Cancer Connection | AK | 41.3 | High, RM, award $110k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 164 | Denali Borough | AK | 41.3 | High, RM, award $108k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 165 | Myers and Stauffer LC | IN | 41.2 | Med, monitor, QUALITY_IMPROVEMENT $564k | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
+| 166 | Birth Care and Family Health Services, Harvest Drive Location | PA | 41.1 | Med, monitor, POPULATION_HEALTH $467k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 167 | Oklahoma State Department of Education (OSDE) | OK | 41.1 | Med, platform, POPULATION_HEALTH $3.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 168 | 12 Emerging Professional Fellows | DE | 41 | High, RM, award $60k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 169 | Nenana Volunteer Fire/EMS Department | AK | 40.9 | High, RM, award $50k | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
+| 170 | Treinta Y Tres Delaware Rueda | DE | 40.9 | High, RM, award $50k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 171 | OHCA | OK | 40.4 | Med, rtm, platform, award $830k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 172 | Terry Sammons | DE | 40.2 | High, RM, award $15k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 173 | Dennis Beach | DE | 40.1 | High, RM, award $12k | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 174 | Board of Directors of the Rouse Estate dba Warren County Rouse Home | PA | 40 | Med, technolog, HIT $371k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 175 | Multiple Health Facilities/ASOs/Contractors (Community Health Network of Connecticut, Carelon Behavioral Health, BeneCare Dental, Myers & Stauffer, etc.) | CT | 39.9 | Med, NETWORK_DEVELOPMENT $85.6M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 176 | Washington Tribes and Indian Health Care Providers | WA | 39.4 | Med, POPULATION_HEALTH $30.2M | Washington's plan supports 'payment transformation for rural hospitals' and technology-driven chronic disea… |
+| 177 | Liberty of Indiana Corporation | IN | 39 | Med, QUALITY_IMPROVEMENT $15.9M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
+| 178 | Oklahoma State Department of Education (OSDE) – School-based health services | OK | 39 | Med, POPULATION_HEALTH $15.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 179 | UDAF | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 180 | UDOT | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 181 | Utah Department of Agriculture and Food (UDAF) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 182 | Utah Department of Transportation (UDOT) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 183 | Utah Dept. of Agriculture and Food (UDAF) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 184 | Utah Dept. of Transportation (UDOT) | UT | 38.8 | Med, POPULATION_HEALTH $11.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 185 | Department of Mental Health and Addiction Services (DMHAS) | CT | 38.4 | Med, POPULATION_HEALTH $5.7M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 186 | Department of Mental Health and Addiction Services (DMHAS) and Crisis Stabilization Providers | CT | 38.4 | Med, POPULATION_HEALTH $5.6M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 187 | Microgrants Awardees | OK | 38.3 | Med, POPULATION_HEALTH $4.0M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 188 | Oklahoma State Department of Education (OSDE) – Presidential Fitness preparation | OK | 38.3 | Med, POPULATION_HEALTH $4.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 189 | Carelon Behavioral Health, Inc. | CT | 38.2 | Med, POPULATION_HEALTH $3.8M | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
+| 190 | Indiana Community Connect (via Indiana 211) | IN | 38.1 | Med, NETWORK_DEVELOPMENT $3.3M | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
+| 191 | USBE | UT | 38.1 | Med, POPULATION_HEALTH $3.2M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 192 | Utah State Board of Education (USBE) | UT | 38.1 | Med, POPULATION_HEALTH $3.2M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 193 | 85 Catalyst Award organizations (names in linked recipient list) | OR | 37.9 | chronic, NETWORK_DEVELOPMENT $80.1M | Oregon's Technology & Data Modernization initiative supports rural care delivery, though the plan names few… |
+| 194 | DHHS (Community Care Hub) | UT | 37.9 | Med, NETWORK_DEVELOPMENT $2.0M | Utah's LIFT initiative 'expands access to care through telehealth' while PATH targets chronic disease acros… |
+| 195 | Oklahoma Health Care Authority (OHCA) – Maternal Health VBP | OK | 37.6 | Med, QUALITY_IMPROVEMENT $1.2M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 196 | Darway Rehabilitation and Healthcare LLC dba Darway Rehabilitation and Healthcare | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 197 | Epworth Rehabilitation and Healthcare LLC dba Cedarwood Rehabilitation & Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 198 | LaFayette Manor Inc. | PA | 37.5 | Med, HIT $1000k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 199 | Meadow View Rehabilitation and Healthcare LLC dba Meadowview Rehabilitation and Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 200 | OSDE | OK | 37.5 | Med, POPULATION_HEALTH $1.1M | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 201 | Weatherwood Rehabilitation and Healthcare LLC dba Forrest Hills Rehabilitation & Healthcare Center | PA | 37.5 | Med, HIT $1.0M | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 202 | 16 Strategically Located Rural Hospitals (unnamed, subrecipient group) | CA | 37.4 | Med, RM, moderniz, award $35.0M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 203 | Jeffco Health Services, Inc. | PA | 37.4 | Med, HIT $907k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 204 | WRC Pennsylvania Memorial Home | PA | 37.4 | Med, HIT $821k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 205 | Adventhealth Gordon | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 206 | Adventhealth Murray | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 207 | Appling Healthcare | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 208 | Archbold Brooks | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 209 | Archbold Grady | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 210 | Archbold Memorial | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 211 | Archbold Mitchell | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 212 | Atrium Health Floyd | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 213 | Atrium Health Navicent | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 214 | Atrium Health Navicent Peach | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 215 | Atrium/Advocate Health Floyd Polk Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 216 | Bacon County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 217 | Bleckley Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 218 | Blue Ridge Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 219 | Burke Health | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 220 | Candler County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 221 | Candler Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 222 | Chatuge Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 223 | Clinch Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 224 | Coffee Regional Medical Center | GA | 37.3 | Med, HIT $713k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 225 | Coffee Regional Medical Center, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 226 | Dodge County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 227 | Donalsonville Hospital Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 228 | Dorminy Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 229 | Early Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 230 | Effingham Health System | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 231 | Elbert Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 232 | Emanuel Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 233 | Evans Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 234 | Flint River Community Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 235 | Hamilton Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 236 | Higgins General Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 237 | Jasper Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 238 | Jeff Davis Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 239 | Jefferson Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 240 | Jenkins County Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 241 | Liberty Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 242 | Memorial Hospital And Manor | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 243 | Monroe County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 244 | Mountain Lakes Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 245 | Northeast Georgia Medical Center Habersham | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 246 | Northeast Georgia Medical Center Lumpkin | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 247 | Northeast Georgia Medical Center, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 248 | OSDH: OUHSC | OK | 37.3 | Med, HIT $750k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 249 | Phoebe Putney Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 250 | Phoebe Sumter Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 251 | Phoebe Worth Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 252 | Piedmont Mcduffie Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 253 | Piedmont Mountainside Hospital Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 254 | Piedmont Walton | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 255 | Putnam General Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 256 | Redmond Park Hospital, LLC d/b/a Adventhealth Redmond | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 257 | SGMC Health Berrien | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 258 | SGMC Health Lanier | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 259 | Screven County Hospital d/b/a Optim Medical Center - Screven | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 260 | South Georgia Medical Center, Inc. d/b/a SGMC Health | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 261 | Southeast Georgia Health System- Brunswick Campus | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 262 | Southeast Georgia Health System- Camden Campus | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 263 | St Joseph's Hospital - Savannah | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 264 | St Mary's Good Samaritan Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 265 | St Mary's Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 266 | St Mary's Sacred Heart Hospital, Inc | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 267 | Stephens County Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 268 | Tanner Medical Center Carrollton | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 269 | Tanner Medical Center Villa Rica | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 270 | Taylor Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 271 | Tift Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 272 | Upson Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 273 | Warm Springs Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 274 | Washington County Regional Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 275 | Wayne Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 276 | Wellstar MCG Health Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 277 | Wellstar Spalding Regional Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 278 | Wellstar Sylvan Grove Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 279 | Wellstar West Georgia Medical Center | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 280 | Wills Memorial Hospital | GA | 37.3 | Med, QUALITY_IMPROVEMENT $750k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 281 | Counselling Services of Southeastern Erie County dba Corry Counseling of LECOM Health | PA | 37.2 | Med, HIT $548k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 282 | OSDE's ROOTS Competitive Grant (60 rural school sites) | OK | 37.2 | Med, POPULATION_HEALTH $600k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 283 | Oklahoma State Department of Education (OSDE) - ROOTS Grant Recipients (60 rural school sites) | OK | 37.2 | Med, POPULATION_HEALTH $600k | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
+| 284 | Irwin County Hospital | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 285 | South Georgia Medical Center, Inc. (Berrien County) | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 286 | South Georgia Medical Center, Inc. (Lanier County) | GA | 36.9 | Med, HIT $356k | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
+| 287 | Transitions Healthcare Allens Cove, LLC | PA | 36.6 | Med, HIT $199k | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
+| 288 | Hawaii State Department of Health | HI | 35.8 | Med, telehealth, innovat, award $12.0M | Hawaii's 'Pili Ola Telehealth Network' and 'Rural Value-Based Innovation' fund pair statewide telehealth wi… |
+| 289 | Beebe Healthcare – Georgetown Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 290 | Beebe Healthcare – Sussex Central Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 291 | City of West Wendover | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 292 | Fallon Paiute-Shoshone Tribe | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 293 | Nebraska Lawyers Foundation | NE | 35.4 | High, RM, award $1 | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 294 | Nemours Children's Health – Seaford Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 295 | Nemours Children’s Health – Seaford Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 296 | The Well NE | NE | 35.4 | High, RM, award $1 | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
+| 297 | TidalHealth – Selbyville Middle School | DE | 35.4 | High, RM, award $1 | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
+| 298 | Tonopah Dental Center | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 299 | Washoe Barton Medical Clinic DBA Carson Valley Health | NV | 35.4 | High, RM, award $1 | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
+| 300 | 80 Rural Hospital Districts with a publicly owned and operated hospital | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 301 | DSHS AMBUS IAC | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 302 | DSHS Community Health Workers Program | TX | 35 | High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
+| 303 | Kent Health Department | MD | 35 | High, RM | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
+| 304 | El Centro Regional Medical Center | CA | 33.8 | Med, RM, award $11.0M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 305 | Watsonville Community Hospital | CA | 33.8 | Med, RM, award $10.6M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 306 | Laurel Health Advisors LLC | IN | 33.4 | Med, telehealth, tele care, technolog, award $1 | Indiana's GROW plan advances 'cardiometabolic care standards' and strengthens tele-consult and telehealth c… |
+| 307 | Palo Verde Hospital | CA | 33.1 | Med, RM, award $3.0M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 308 | Plumas District Hospital | CA | 33.1 | Med, RM, award $2.8M | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 309 | Public Navigation Transformation | WI | 32.3 | technolog, HIT $29.0M | Wisconsin will invest in telehealth capabilities and 'closed-loop referral systems' to address fragmented r… |
+| 310 | Mad River Community Hospital | CA | 32.2 | Med, RM, award $625k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 311 | George L Mee Memorial Hospital | CA | 32.1 | Med, RM, award $500k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 312 | Southern Inyo Healthcare District | CA | 32 | Med, RM, award $400k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 313 | Mountains Community Hospital | CA | 31.9 | Med, RM, award $325k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 314 | Community Memorial Hospital Ojai | CA | 31.8 | Med, RM, award $270k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 315 | Hazel Hawkins Memorial Hospital | CA | 31.6 | Med, RM, award $185k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 316 | Kern Valley Healthcare District | CA | 31.6 | Med, RM, award $180k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 317 | Oak Valley Hospital District | CA | 31 | Med, RM, award $65k | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
+| 318 | Weisbrod Health and cliexa | CO | 30.8 | Med, RM, award $45k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
+| 319 | Lincoln Health and cliexa | CO | 30.6 | Med, RM, award $30k | Colorado will 'invest in telehealth, mobile health tools and monitoring' to reduce chronic disease. |
+| 320 | Trillium Health Resources | NC | 30.4 | Med, care coordinat, digital health, digital, award $1 | North Carolina will 'advance value-based payment' and scale diabetes and hypertension management through lo… |
 
 ## Connectors — State Offices of Rural Health
 
-All rows carry `Primary Email` and `Phone`, so these are directly actionable.
+All rows carry `Email` and `Phone`, so these are directly actionable.
 
-33 shortlisted · 18 skipped (already decided)
+0 shortlisted · 51 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
-| 1 | Alaska State Office of Rural Health | AK | 40 | High, RM, 6 contacts | Alaska's 'Spark Technology and Innovation' initiative funds consumer wearables and digital devices plus a s… |
-| 2 | Delaware Office of Primary Care and Rural Health | DE | 40 | High, RM, 1 contacts | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 3 | Kansas Office of Primary Care and Rural Health | KS | 40 | High, RM, 3 contacts | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 4 | Maryland Office of Rural Health | MD | 40 | High, RM, 2 contacts | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
-| 5 | Nebraska Office of Rural Health | NE | 40 | High, RM, 9 contacts | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 6 | Nevada State Office of Rural Health | NV | 40 | High, RM, 8 contacts | Nevada's outcomes accelerator rewards value-based care using 'remote and/or hybrid approaches to care, onli… |
-| 7 | New Jersey Office of Primary Care and Rural Health | NJ | 40 | High, RM, 2 contacts | New Jersey's RHT3 funds 'telehealth, remote patient monitoring, and mobile care,' partnering with SciTech S… |
-| 8 | North Dakota Center for Rural Health | ND | 40 | High, RM, 10 contacts | North Dakota's plan repeatedly funds 'telehealth hubs, mobile clinics, remote patient monitoring' with mult… |
-| 9 | Rhode Island Office of Primary Care and Rural Health | RI | 40 | High, RM, 3 contacts | Rhode Island's 'Connections to Care' funds remote patient monitoring and telehealth, with a dedicated value… |
-| 10 | South Carolina Office of Rural Health | SC | 40 | High, RM, 25 contacts | South Carolina's 'Connections to Care' implements 'remote patient monitoring, telehealth services' with a T… |
-| 11 | Texas State Office of Rural Health | TX | 40 | High, RM, 8 contacts | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 12 | Virginia State Office of Rural Health | VA | 40 | High, RM, 3 contacts | Virginia's CareIQ initiative will 'expand remote patient monitoring capacity' and invest in early-stage hea… |
-| 13 | California State Office of Rural Health | CA | 30 | Med, RM, 7 contacts | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 14 | New Mexico Office of Primary Care and Rural Health | NM | 30 | Med, RM, 7 contacts | New Mexico's 'Healthy Horizons' strengthens chronic disease management with 'remote care technologies' for … |
-| 15 | Connecticut Office of Rural Health | CT | 15 | Med, 2 contacts | Connecticut's plan promotes 'adoption of value-based models' and improved chronic disease management across… |
-| 16 | Georgia State Office of Rural Health
- | GA | 15 | Med, 8 contacts | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 17 | Hawaii State Office of Primary Care and Rural Health | HI | 15 | Med, 2 contacts | Hawaii's 'Pili Ola Telehealth Network' and 'Rural Value-Based Innovation' fund pair statewide telehealth wi… |
-| 18 | Idaho Bureau of Healthcare Access | ID | 15 | Med, 9 contacts | Idaho names chronic disease prevention a top priority and invests in telehealth and 'digital health applica… |
-| 19 | Iowa Bureau of Rural and Community Health | IA | 15 | Med, 4 contacts | Iowa's Health Hubs invest in telehealth and 'chronic disease prevention and management' through co-located … |
-| 20 | Massachusetts Office of Rural Health | MA | 15 | Med, 3 contacts | Massachusetts's 'Population Health Advancement' initiative expands value-based care payment methodologies t… |
-| 21 | Minnesota Office of Rural Health and Primary Care | MN | 15 | Med, 37 contacts | Minnesota targets rural cardiovascular disease, diabetes and chronic kidney disease through 'technology-ena… |
-| 22 | Montana Office of Rural Health | MT | 15 | Med, 4 contacts | Montana will 'launch innovative care delivery and payment models' and deploy modern digital health technolo… |
-| 23 | New Hampshire Office of Rural Health and Primary Care | NH | 15 | Med, 5 contacts | New Hampshire will 'advance value-based payment models' and modern telehealth/digital health tools to impro… |
-| 24 | New York State Office of Rural Health | NY | 15 | Med, 8 contacts | New York's 'Technology-Enhanced Primary Care' initiative expands telehealth and eConsult access to address … |
-| 25 | North Carolina Office of Rural Health | NC | 15 | Med, 49 contacts | North Carolina will 'advance value-based payment' and scale diabetes and hypertension management through lo… |
-| 26 | Oklahoma Office of Rural Health | OK | 15 | Med, 2 contacts | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 27 | Pennsylvania Office of Rural Health | PA | 15 | Med, 8 contacts | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 28 | South Dakota Office of Rural Health | SD | 15 | Med, 6 contacts | South Dakota will 'explore new Medicaid payment models' and fund telehealth platforms to strengthen rural c… |
-| 29 | Vermont State Office of Rural Health and Primary Care | VT | 15 | Med, 3 contacts | Vermont will enhance its Blueprint for Health to 'improve team-based chronic disease care' and promote pati… |
-| 30 | Washington State Office of Rural Health | WA | 15 | Med, 9 contacts | Washington's plan supports 'payment transformation for rural hospitals' and technology-driven chronic disea… |
-| 31 | Wyoming Office of Rural Health | WY | 15 | Med, 4 contacts | Wyoming's fourth goal is to 'use technology and payment models to improve chronic disease management' via c… |
-| 32 | Oregon Office of Rural Health | OR | 5 | 17 contacts | Oregon's Technology & Data Modernization initiative supports rural care delivery, though the plan names few… |
-| 33 | Wisconsin Office of Rural Health | WI | 5 | 8 contacts | Wisconsin will invest in telehealth capabilities and 'closed-loop referral systems' to address fragmented r… |
 
 ## Connectors — State Rural Health Associations
 
 Scored on breadth of coverage plus the best state signal they reach.
 
-22 shortlisted · 17 skipped (already decided)
+0 shortlisted · 39 skipped (already decided)
 
 | # | Name | State | Score | Why | Lane / hook |
 |---|---|---|---|---|---|
-| 1 | Delaware Rural Health Initiative | DE | 45 | covers 1 (DE), High, RM | Delaware will 'launch a Catalyst Fund for telehealth and remote monitoring technologies' plus value-based c… |
-| 2 | Kansas Rural Health Association | KS | 45 | covers 1 (KS), High, RM | Kansas will fund 'a comprehensive remote patient monitoring program using cutting-edge technologies' and co… |
-| 3 | Maryland Rural Health Association | MD | 45 | covers 1 (MD), High, RM | Maryland will 'deploy technology-enabled chronic disease management including remote patient monitoring' an… |
-| 4 | Nebraska Rural Health Association | NE | 45 | covers 1 (NE), High, RM | Nebraska's eHealth & Mobile initiative funds 'consumer-facing remote patient monitoring,' backed by a Rural… |
-| 5 | North Dakota Rural Health Association | ND | 45 | covers 1 (ND), High, RM | North Dakota's plan repeatedly funds 'telehealth hubs, mobile clinics, remote patient monitoring' with mult… |
-| 6 | South Carolina Office of Rural Health | SC | 45 | covers 1 (SC), High, RM | South Carolina's 'Connections to Care' implements 'remote patient monitoring, telehealth services' with a T… |
-| 7 | Texas Rural Health Association | TX | 45 | covers 1 (TX), High, RM | Texas seeks 'innovative consumer-facing technology that connects with provider systems, regardless of locat… |
-| 8 | Virginia Rural Health Association | VA | 45 | covers 1 (VA), High, RM | Virginia's CareIQ initiative will 'expand remote patient monitoring capacity' and invest in early-stage hea… |
-| 9 | California State Rural Health Association | CA | 35 | covers 1 (CA), Med, RM | California will 'deploy patient centered tools such as Remote Patient Self-Monitoring that integrate person… |
-| 10 | New Mexico Rural Health Association | NM | 35 | covers 1 (NM), Med, RM | New Mexico's 'Healthy Horizons' strengthens chronic disease management with 'remote care technologies' for … |
-| 11 | Georgia Rural Health Association | GA | 20 | covers 1 (GA), Med | Georgia's GREAT Health program is built 'to support value-based care uptake' and prepare rural providers fo… |
-| 12 | Hawaii State Rural Health Association | HI | 20 | covers 1 (HI), Med | Hawaii's 'Pili Ola Telehealth Network' and 'Rural Value-Based Innovation' fund pair statewide telehealth wi… |
-| 13 | Idaho Rural Health Association | ID | 20 | covers 1 (ID), Med | Idaho names chronic disease prevention a top priority and invests in telehealth and 'digital health applica… |
-| 14 | Iowa Rural Health Association | IA | 20 | covers 1 (IA), Med | Iowa's Health Hubs invest in telehealth and 'chronic disease prevention and management' through co-located … |
-| 15 | Minnesota Rural Health Association | MN | 20 | covers 1 (MN), Med | Minnesota targets rural cardiovascular disease, diabetes and chronic kidney disease through 'technology-ena… |
-| 16 | Montana Rural Health Association | MT | 20 | covers 1 (MT), Med | Montana will 'launch innovative care delivery and payment models' and deploy modern digital health technolo… |
-| 17 | New York State Association for Rural Health | NY | 20 | covers 1 (NY), Med | New York's 'Technology-Enhanced Primary Care' initiative expands telehealth and eConsult access to address … |
-| 18 | North Carolina Rural Health Association | NC | 20 | covers 1 (NC), Med | North Carolina will 'advance value-based payment' and scale diabetes and hypertension management through lo… |
-| 19 | Pennsylvania Rural Health Association | PA | 20 | covers 1 (PA), Med | Pennsylvania's eight Rural Care Collaboratives will 'expand telehealth and clinical integration' and test a… |
-| 20 | Rural Health Association of Oklahoma | OK | 20 | covers 1 (OK), Med | Oklahoma's 'Shifting to Value' initiative funds value-based care models alongside modernized, technology-en… |
-| 21 | Washington Rural Health Association | WA | 20 | covers 1 (WA), Med | Washington's plan supports 'payment transformation for rural hospitals' and technology-driven chronic disea… |
-| 22 | Oregon Rural Health Association | OR | 10 | covers 1 (OR) | Oregon's Technology & Data Modernization initiative supports rural care delivery, though the plan names few… |
