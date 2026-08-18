@@ -4,4 +4,5 @@ __pycache__/
 .DS_Store
 sync.log
 sync_state.json
+shortlist.log
 .claude/settings.local.json

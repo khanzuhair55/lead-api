@@ -490,6 +490,14 @@ def main() -> None:
     print("=" * 64)
     print(f"\nNext: work the 'Shortlist Review' view in each table and set '{OWNER_FIELD}'.")
 
+    # Stable, machine-parseable line for automation (e.g. run_shortlist_weekly.sh
+    # folding added/removed counts into its git commit message). Kept separate
+    # from the human-readable summary above so a formatting change up there
+    # can't silently break anything parsing this.
+    print("MACHINE_SUMMARY " + " ".join(
+        f"{n}:+{results[n]['added']}/-{results[n]['removed']}" for n in SHORTLIST_TABLES
+    ))
+
 
 if __name__ == "__main__":
     main()
