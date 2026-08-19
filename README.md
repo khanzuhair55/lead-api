@@ -15,6 +15,9 @@ the base with supplementary state-level data.
    ```
    - `AIRTABLE_TOKEN` / `AIRTABLE_BASE_ID` — from your Airtable account
    - `RCJ_API_KEY` — from rhtp.amemobile.net
+   - `SF_CLIENT_ID` / `SF_CLIENT_SECRET` / `SF_LOGIN_URL` — from the Salesforce
+     External Client App (Client Credentials Flow); `SF_LOGIN_URL` must be the
+     org's My Domain URL, e.g. `https://airotoneinc.my.salesforce.com`
 
 ## Usage
 
@@ -91,6 +94,16 @@ entirely (curl sends its own UA):
 ```
 curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RCJ_API_KEY" \
   https://rhtp.amemobile.net/api/v1/states
+```
+
+### Salesforce handshake test
+
+Phase 1 of the Airtable → Salesforce lead sync (still separate from `sync.py`,
+which this doesn't touch): authenticates to Salesforce (OAuth2 Client
+Credentials Flow) and to Airtable, makes one trivial authenticated call to
+each, and prints PASS/FAIL. No sync logic yet.
+```
+python sf_auth_test.py
 ```
 
 ### BD lead shortlisting
@@ -176,6 +189,7 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
 - `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
+- `sf_auth_test.py` — Salesforce + Airtable auth handshake test (phase 1 of the lead sync, auth only)
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
