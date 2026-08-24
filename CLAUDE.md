@@ -22,6 +22,10 @@ When a change affects any of these, update it as part of the same commit:
   trusting it.
 - `SHORTLISTING.md` — the BD lead shortlisting workflow: field ownership, tuning
   knobs, data quirks, and how to verify a change.
+- `RURAL_PIPELINE.md` — the `Rural Pipeline` Airtable base (separate from the
+  main base `AIRTABLE_BASE_ID` points to): how its two tables are synced from
+  the main base's four target views, the Salesforce-staging role it plays, and
+  the read-only-synced-field constraint on contact enrichment.
 - `FIXES.md` — log of silent-failure bugs. Add an entry when fixing a bug that
   failed quietly rather than erroring.
 

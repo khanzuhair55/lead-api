@@ -14,6 +14,10 @@ the base with supplementary state-level data.
    cp .env.example .env
    ```
    - `AIRTABLE_TOKEN` / `AIRTABLE_BASE_ID` — from your Airtable account
+   - `AIRTABLE_TARGETS_BASE_ID` — the separate "targets" base
+     (`Rural Market Segs` + `Rural Facility Targets`) that Airtable's own
+     cross-base sync populates from the big base's target-filtered views;
+     this is what feeds the Salesforce lead sync, not `AIRTABLE_BASE_ID`
    - `RCJ_API_KEY` — from rhtp.amemobile.net
    - `SF_CLIENT_ID` / `SF_CLIENT_SECRET` / `SF_LOGIN_URL` — from the Salesforce
      External Client App (Client Credentials Flow); `SF_LOGIN_URL` must be the
@@ -96,15 +100,49 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $RCJ_API_KEY"
   https://rhtp.amemobile.net/api/v1/states
 ```
 
-### Salesforce handshake test
+### Salesforce lead sync
 
-Phase 1 of the Airtable → Salesforce lead sync (still separate from `sync.py`,
-which this doesn't touch): authenticates to Salesforce (OAuth2 Client
-Credentials Flow) and to Airtable, makes one trivial authenticated call to
-each, and prints PASS/FAIL. No sync logic yet.
+Phase 1 — handshake test (still separate from `sync.py`, which neither script
+touches): authenticates to Salesforce (OAuth2 Client Credentials Flow) and to
+Airtable, makes one trivial authenticated call to each, and prints PASS/FAIL.
 ```
 python sf_auth_test.py
 ```
+
+Phase 2 — the actual sync. Reads one segment's table from the **main** base
+(`AIRTABLE_BASE_ID`) filtered to `Target Status = "Target"`, and upserts each
+row into Salesforce as a `Lead` keyed on the Airtable record ID
+(`Airtable_Record_Id__c`), so re-running updates existing Leads rather than
+duplicating them:
+```
+python sf_lead_sync.py sorhs --dry-run   # print what would be sent, no writes
+python sf_lead_sync.py sorhs             # actually create/update Leads
+```
+
+**Segments roll out one at a time**, as each one's contact data lands. Only
+`sorhs` is enabled today (51/51 rows have Email and Phone); `orgs`, `srhas`
+and `facilities` are defined but refuse to run, printing what they're blocked
+on. Enable a segment in [`sf_lead_mappings.py`](sf_lead_mappings.py) once its
+contact data is sorted — that file is the tuning surface (which table, which
+fields map to which Lead fields, what goes in `Description`), and
+`sf_lead_sync.py` holds the mechanics, the same split as
+`shortlist_criteria.py` / `shortlist_leads.py`.
+
+Two things worth knowing about the mapping. Since these are org-level leads
+with no named contact, `Lead.LastName` — required by Salesforce — is set to
+the org name, same as `Company`. And fields with no natural Lead equivalent
+(`orgType`, NOSORH profile URL, `BD Shortlist Notes`, and per-segment extras)
+are folded into the Lead's `Description`.
+
+The source is the main base, *not* the `Rural Pipeline` staging base, even
+though that base holds the same vetted records: its synced fields are
+read-only, so contact enrichment has nowhere to write. See
+[`RURAL_PIPELINE.md`](RURAL_PIPELINE.md). Created Leads are owned by the
+`Airtable Sync` integration user, so they won't appear under "My Leads" in
+the Salesforce UI — use the **All Leads** list view.
+
+This reads `Target Status` but never writes it, per the field-ownership rule
+in `CLAUDE.md`.
 
 ### BD lead shortlisting
 
@@ -190,6 +228,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
 - `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
 - `sf_auth_test.py` — Salesforce + Airtable auth handshake test (phase 1 of the lead sync, auth only)
+- `sf_lead_sync.py` — Airtable → Salesforce lead sync mechanics, one segment per run (see "Salesforce lead sync" above)
+- `sf_lead_mappings.py` — the tuning surface for the above: per-segment table, field mapping, and enabled/blocked state
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
