@@ -31,12 +31,25 @@ When a change affects any of these, update it as part of the same commit:
 
 ## Field ownership (hard rule)
 On `Orgs`, `SORHS`, `SRHAS` and `Facilities`: **code owns `BD Shortlisted` and `BD
-Shortlist Notes`; the human owns `Target Status`.** No script may write `Target
-Status`, and no script may modify a record that has one set — any value, including
-`Candidate`. Breaking this can silently un-target a committed lead or resurface a
-rejected one. See `SHORTLISTING.md`. (`Facilities` has these fields as of
-2026-08-13 but no scoring logic yet — the rule applies the moment the field
-exists, not just once a script writes to it.)
+Shortlist Notes`; the human owns `Target Status`.** No script may ever write
+`Target Status`.
+
+**The freeze on decided records is scoped to the shortlisting fields.** No script
+may change `BD Shortlisted` or `BD Shortlist Notes` on a record that has a
+`Target Status` set — any value, including `Candidate`. Breaking that can
+silently un-target a committed lead or resurface a rejected one; it's what makes
+re-running `shortlist_leads.py` safe. See `SHORTLISTING.md`.
+
+Other fields on a decided record are **not** frozen. Contact enrichment is
+expected to write `Email`/`Phone`/etc. onto `Target` records — that's the point
+of it, and it can neither un-target nor resurface anything. (Amended 2026-08-24:
+this rule previously read "no script may modify a record that has one set",
+which would have blocked enrichment outright. The intent was always to protect
+the human's decision from being overwritten by a re-run, not to make the whole
+record read-only.)
+
+(`Facilities` has these fields as of 2026-08-13 but no scoring logic yet — the
+rule applies the moment the field exists, not just once a script writes to it.)
 
 ## Testing against the live base
 Never write sentinel or test values into live records to manufacture a

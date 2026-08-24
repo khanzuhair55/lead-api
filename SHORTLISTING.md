@@ -25,6 +25,12 @@ notes not rewritten.
 This is what makes re-running safe. Without it, a rerun could silently un-target something
 you'd committed to, or resurface something you'd already passed on.
 
+**The freeze is about the shortlisting fields, not the whole record.** Other scripts may
+write other fields on a decided record — contact enrichment fills `Email`/`Phone` on
+`Target` records precisely because they're decided. What must never happen is a script
+changing `Target Status`, or changing `BD Shortlisted`/`BD Shortlist Notes` on a record
+you've ruled on. See the field-ownership rule in `CLAUDE.md`.
+
 Records still undecided *are* recomputed every run, so `BD Shortlisted` can go **on or off**
 as criteria change. The flag means "matches the criteria we currently have, and you haven't
 decided on it yet" — not "was surfaced once."
