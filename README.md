@@ -144,6 +144,10 @@ the Salesforce UI — use the **All Leads** list view.
 This reads `Target Status` but never writes it, per the field-ownership rule
 in `CLAUDE.md`.
 
+Full detail — Salesforce-side setup, per-segment status, and the open
+decisions (contact enrichment, duplicate records, cadence) — is in
+[`SALESFORCE.md`](SALESFORCE.md).
+
 ### BD lead shortlisting
 
 Scores Orgs / SORHS / SRHAS and ticks `BD Shortlisted` on everything scoring at or
@@ -243,6 +247,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
 - [`SHORTLISTING.md`](SHORTLISTING.md) — the BD lead shortlisting workflow in full
 - [`FACILITIES.md`](FACILITIES.md) — the Facilities table: column merge, transformations, data quirks
+- [`SALESFORCE.md`](SALESFORCE.md) — the Airtable → Salesforce lead sync in full, plus its open decisions
+- [`RURAL_PIPELINE.md`](RURAL_PIPELINE.md) — the `Rural Pipeline` staging base and why no code reads it
 
 ## Known gaps
 
