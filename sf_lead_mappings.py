@@ -48,6 +48,9 @@ SEGMENTS = {
         "table": "Orgs",
         "source_table_value": "Orgs",
         "enabled": False,
+        # Reading the main base also sidesteps the staging base's stale rows —
+        # 15 of its 385 Orgz rows are records already decided against. See
+        # RURAL_PIPELINE.md.
         "blocked_on": "no contact data — 0 of 370 Target rows have Email or Phone",
         "lead_fields": _CORE_LEAD_FIELDS,
         "description_parts": [

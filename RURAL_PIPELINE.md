@@ -91,12 +91,26 @@ No code reads it. The actual sync is [`sf_lead_sync.py`](sf_lead_sync.py) +
 [`sf_lead_mappings.py`](sf_lead_mappings.py), reading the main base — see
 "Salesforce lead sync" in `README.md`.
 
-### Row-count discrepancy — unresolved
+### Row-count discrepancy — resolved: this base goes stale
 
-The staging base and a plain `Target Status = "Target"` filter on the main base
-do **not** agree for Orgs (2026-08-24): `Orgz Targets` mirrors **375** rows,
-but the main base has **370** Orgs at `Target Status = "Target"`. So that view
-filters on something beyond Target Status. SORHS (51), SRHAS (39) and
-Facilities (105) match exactly. Worth pinning down before the `orgs` segment is
-enabled, since the two sources would push different record sets. (The 213 in
-the table above was this doc's 2026-08-20 snapshot — the view has grown since.)
+The `Orgz Targets` view **is** keyed on `Target Status = "Target"`, exactly as
+intended. The row counts still disagree because **this base retains rows after
+they leave the source view.** On 2026-08-24 it mirrored 385 Orgs rows against
+370 at `Target Status = "Target"` in the main base. All 15 extras are records
+that have since been decided against — 14 at `Passed`, one (`Scurry County
+Hospital District`) cleared back to unset. `370 + 15 = 385`.
+
+The set accumulates: the same count read 375 earlier the same day. It's the
+never-deletes drift already documented for Awards and Orgs in `CLAUDE.md`,
+showing up here through Airtable's sync rather than through `sync.py`.
+
+**This is why no code reads this base.** Pushing Salesforce leads from here —
+the original plan — would have sent 15 rejected orgs into Salesforce, which is
+precisely the "resurface a rejected one" failure the field-ownership rule in
+`CLAUDE.md` exists to prevent. Reading the main base filtered on `Target
+Status` can't drift that way.
+
+Worth checking the sync's "delete records no longer in the source view" setting
+in the Airtable UI if this base is ever meant to be trustworthy on its own. As
+a human review surface it's mostly harmless, but the stale rows are rejected
+leads sitting in a list that reads as vetted.
