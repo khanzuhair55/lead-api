@@ -22,6 +22,10 @@ When a change affects any of these, update it as part of the same commit:
   trusting it.
 - `SHORTLISTING.md` — the BD lead shortlisting workflow: field ownership, tuning
   knobs, data quirks, and how to verify a change.
+- `SALESFORCE.md` — the Airtable → Salesforce lead sync: Salesforce-side setup
+  (External Client App, FLS, custom fields), the per-segment rollout and what
+  each blocked segment is waiting on, and the open decisions (enrichment
+  precedence, duplicate records, cadence).
 - `RURAL_PIPELINE.md` — the `Rural Pipeline` Airtable base (separate from the
   main base `AIRTABLE_BASE_ID` points to): how its two tables are synced from
   the main base's four target views, the Salesforce-staging role it plays, and
