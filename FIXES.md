@@ -1,8 +1,60 @@
 # Fixes log
 
-Silent-failure bugs found and fixed. Logged here because neither of these threw an
-error — they just quietly did the wrong thing, which is the dangerous kind in a sync
-pipeline. Newest first.
+Silent-failure bugs found and fixed. Logged here because none of these threw an error
+where it mattered — they just quietly did the wrong thing, which is the dangerous kind
+in a sync pipeline. Newest first.
+
+---
+
+## 2026-08-24 — every UI rename of an Org silently created a duplicate
+
+**Commit:** this one. Field `Orgs.orgKeys` added the same day.
+
+**Symptom.** Two things that looked unrelated. The nightly sync died three runs running
+(2026-08-23 → 08-24) on `422 INVALID_VALUE_FOR_COLUMN: Cannot update more than one record
+for fields to merge on`. Separately, and much quieter, the same organisation kept turning
+up twice in `data/leads-shortlist.md` — once under the readable name a human had given it,
+once under the raw upstream name.
+
+**Cause.** `upsert_orgs()` merged on `orgName` — the one field on the table a human is
+*expected* to edit. The loop:
+
+1. The sync creates an Org named exactly `Awards.awardeeName`, e.g.
+   `Fairfield Hospital District dba Freestone Medical Center`.
+2. Someone renames it in the UI to `Freestone Medical Center`. Entirely reasonable.
+3. Next run, the payload key is still the long upstream name. It now matches nothing,
+   so Airtable **creates a second record**.
+4. The new record has no `Target Status`, so `shortlist_leads.py` scores it and ticks
+   `BD Shortlisted` — the same org shortlisted twice, with no error anywhere.
+5. Rename two such records to the same string and the merge key matches two records at
+   once. That is the 422, and it is the *only* loud part of the whole bug.
+
+By the time it was found, 48 award records were linked from more than one Org, and in
+nearly every pair both copies carried `BD Shortlisted = True`. The 422 had been latent
+since 2026-06-30 and only fired when RCJ resumed returning an award for
+`Superior Health Plan`.
+
+**Fix.** A code-owned `orgKeys` field holds the upstream `awardeeName`(s) that map to a
+record, and the sync matches on that. `orgName` is written on create and never on update,
+so renaming is free and permanent. `preflight_key_uniqueness()` now checks every table's
+match key before the first write, so an ambiguous merge is one readable line instead of a
+422 partway through. `backfill_org_keys.py` seeded the field.
+
+**Why it surfaced now.** It didn't, really — only the crash did. The duplicate-generation
+half had been running since June and was invisible because nothing compared Orgs records
+by their award links rather than by name.
+
+**How it was verified.** Ran `sync.py` twice back to back: first run
+`931 matched on orgKeys, 87 new`, second `1018 matched, 0 new`. The three merged clusters
+stayed merged (2 awards each) instead of collapsing back to one — the payload emits one
+entry per `awardeeName`, so `upsert_orgs()` has to union entries that resolve to the same
+record, and this is what proves it does. All remaining duplicate groups involve a record
+with empty `orgKeys`, which the sync no longer touches.
+
+**Watch for.** `orgKeys` is invisible identity — a record whose `orgKeys` is emptied goes
+silently inert: no error, it just stops receiving updates forever. And when merging orgs by
+hand, move the `orgKeys` lines onto the keeper before deleting the loser, or the sync will
+recreate the loser on the next run.
 
 ---
 

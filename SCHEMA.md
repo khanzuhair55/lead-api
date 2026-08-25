@@ -125,7 +125,19 @@ any script). Data is populated by `sync.py`'s `build_orgs()`/`upsert_orgs()`,
 which re-derives Orgs from the full Awards table on every sync run, so new
 unique awardees are picked up automatically.
 
-`upsert_orgs()` upserts with `replace=False`, matching every other table's
+`upsert_orgs()` matches on **`orgKeys`**, not on `orgName`. `orgKeys` is a
+code-owned list of the upstream `Awards.awardeeName` values that map to the record,
+one per line. `orgName` was the match key until 2026-08-24, which made every UI
+rename spawn a duplicate on the next sync and, when two records were renamed to the
+same string, killed the sync outright with a 422 (`FIXES.md`). Because identity now
+lives in `orgKeys`, `orgName` is free for the human to rename — the sync writes it
+only when it creates the record, never on update.
+
+Merging two Orgs by hand means moving the loser's `orgKeys` lines onto the keeper and
+deleting the loser; the sync then honours that merge permanently. A record with an
+empty `orgKeys` is invisible to the sync — it is never updated and never deleted.
+
+`upsert_orgs()` updates with `batch_update`, matching every other table's
 `upsert_table()` path: a sync only writes the fields it manages (`orgName`,
 `state`, `orgType`, `awardCount`, `linkedAwards`, `layer`) and leaves
 everything else on the record untouched. It used `replace=True` until
@@ -136,7 +148,8 @@ or by another script are now safe across syncs.
 
 | Field | Type | Notes |
 |---|---|---|
-| orgName | singleLineText | primary field, written by `sync.py` |
+| orgName | singleLineText | primary field. Written by `sync.py` **on create only** — rename it freely in the UI |
+| orgKeys | multilineText | **code-owned identity.** Upstream `awardeeName` values mapping here, one per line. The sync's match key — never edit by hand. Added 2026-08-24 |
 | state | singleLineText | written by `sync.py` |
 | orgType | singleLineText | written by `sync.py` (always "Subrecipient"). Named `entityType` until the 2026-08-04 rename |
 | awardCount | number | written by `sync.py` |
