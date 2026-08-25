@@ -84,6 +84,27 @@ written only after the summary block, so its mtime and counts can only come from
 that got all the way through.
 
 ## Known open items
+- **Staged, not built: duplicate guard in `shortlist_leads.py`.** It loads every Orgs
+  record and scores per record id with no name dedupe, so two records for one org are
+  both ticked `BD Shortlisted` and both land in `data/leads-shortlist.md`. Since
+  2026-08-24 the sync can no longer *create* such duplicates, but the 55 legacy ones
+  are still double-counted. Intended shape: warn and score only one of any group of
+  records sharing a name (or sharing a linked award, which is the more reliable
+  signal — that is how the 49 groups were found). Agreed 2026-08-24, deliberately
+  deferred.
+- **Staged, not built: value-level base health checks.** `preflight_schema_check()`
+  catches renamed fields and `preflight_key_uniqueness()` catches ambiguous match
+  keys, but nothing checks field *contents*. The 2026-08-04 `SORHS.State` rename
+  turned full state names into 2-letter codes and would have silently zeroed every
+  SORHS state signal. Intended shape: a small `check_base_health.py` asserting state
+  codes are 2 letters, keys are non-blank, and row counts sit within an expected
+  band — called from both cron wrappers. Agreed 2026-08-24, deliberately deferred.
+- **RCJ published Oregon and Alaska rosters on 2026-08-24/25**: 143 OR and 142 AK
+  awards, all FY2026, $252M combined. Verified genuinely new — zero of them match an
+  existing (awardeeName, federalAmount) pair, so this is not the regenerated-id
+  duplication seen with Utah. Two consequences: the next shortlist run will show a
+  large `+N new`, and the "Oregon fell from 235 orgs to 2" item below predates this
+  data and should be re-checked against it rather than trusted as written.
 - **55 Orgs records with empty `orgKeys` are still outstanding** (49 shared-award
   groups). Legacy of the orgName-keyed
   upsert (`FIXES.md`, 2026-08-24). They are inert — `orgKeys` is empty, so `sync.py`
