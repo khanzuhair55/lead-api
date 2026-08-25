@@ -7,6 +7,7 @@ import os
 import sys
 import json
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
@@ -259,6 +260,16 @@ def filter_opportunities(raw: list[dict]) -> tuple[list[dict], list[str]]:
 
 # ── Orgs derivation ───────────────────────────────────────────────────────────
 
+# Code-owned identity field on Orgs. Newline-separated upstream awardeeName values
+# that map to the record. Never edited by hand — see upsert_orgs() for why.
+ORG_KEYS_FIELD = "orgKeys"
+
+
+def parse_org_keys(raw: str | None) -> list[str]:
+    """Split an orgKeys cell into aliases, ignoring blank lines and stray whitespace."""
+    return [line.strip() for line in (raw or "").splitlines() if line.strip()]
+
+
 def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dict]:
     """
     Derive one Org per unique awardeeName.
@@ -276,6 +287,9 @@ def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dic
         org_map[name]["record_ids"].append(at_rec["id"])
 
     orgs = []
+    # NB: org_name here is the raw upstream awardeeName. On a record the sync creates
+    # it seeds both orgName and orgKeys; on an existing record it is matched against
+    # orgKeys only — see upsert_orgs().
     for org_name, info in org_map.items():
         orgs.append({
             "orgName":       org_name,
@@ -297,7 +311,8 @@ WRITTEN_FIELDS: dict[str, list[str]] = {
     "States":        ["code", "name", "region", "cahCount", "awardeeCount", "lastActivity"],
     "Awards":        ["id", "state", "fiscalYear", "awardeeName", "federalAmount",
                       "activityType", "programDescription", "stateLink"],
-    "Orgs":          ["orgName", "orgType", "layer", "state", "linkedAwards", "awardCount"],
+    "Orgs":          ["orgName", "orgType", "layer", "state", "linkedAwards", "awardCount",
+                      ORG_KEYS_FIELD],
     "Opportunities": ["id", "title", "type", "state", "status", "summary", "budgetMax",
                       "dueDate", "sourceUrl"],
     "Events":        ["id", "title", "state", "eventType", "status", "startAt",
@@ -351,21 +366,112 @@ def preflight_schema_check() -> None:
     sys.exit(1)
 
 
+def preflight_key_uniqueness(base) -> None:
+    """Fail before the first write if any table's match key is ambiguous.
+
+    Airtable refuses a merge whose key matches more than one record, and it does so
+    with an opaque 422 partway through the run — `INVALID_VALUE_FOR_COLUMN: Cannot
+    update more than one record for fields to merge on`. That is what killed the sync
+    on 2026-08-23 and 2026-08-24: three Orgs names had a duplicate each, sitting in
+    the base since June and harmless right up until RCJ returned an award for one of
+    them. Checking every key up front turns a silent time bomb into one readable line.
+
+    Duplicates here are data to fix by hand, not something to auto-merge: which record
+    survives is a BD decision, and the losers may carry a human's Target Status.
+    """
+    problems: list[str] = []
+
+    claimed: dict[str, list[str]] = {}
+    for rec in base.table("Orgs").all(fields=["orgName", ORG_KEYS_FIELD]):
+        for alias in parse_org_keys(rec["fields"].get(ORG_KEYS_FIELD)):
+            claimed.setdefault(alias, []).append(rec["id"])
+    for alias, ids in sorted(claimed.items()):
+        if len(ids) > 1:
+            problems.append(f"Orgs.{ORG_KEYS_FIELD}: {alias!r} claimed by {len(ids)} "
+                            f"records ({', '.join(ids)})")
+
+    for table_name, key in [("States", "code"), ("Awards", "id"),
+                            ("Opportunities", "id"), ("Events", "id")]:
+        counts = Counter((r["fields"].get(key) or "").strip()
+                         for r in base.table(table_name).all(fields=[key]))
+        for value, n in sorted(counts.items()):
+            if value and n > 1:
+                problems.append(f"{table_name}.{key}: {value!r} on {n} records")
+        if counts.get("", 0):
+            problems.append(f"{table_name}.{key}: {counts['']} record(s) with a blank key")
+
+    if not problems:
+        print("  ✓ match keys unique (no ambiguous merges)")
+        return
+
+    print("Match-key check failed — a merge key points at more than one record.")
+    print("Nothing has been written. Merge or remove the duplicates, then re-run.\n")
+    for p in problems:
+        print(f"  ✗ {p}")
+    sys.exit(1)
+
+
 # ── Airtable upsert ───────────────────────────────────────────────────────────
 
-def upsert_orgs(table, orgs: list[dict]) -> int:
-    """Upsert Orgs keyed on orgName. linkedAwards takes Airtable record IDs directly."""
+def upsert_orgs(table, orgs: list[dict]) -> tuple[int, int]:
+    """Match Orgs on `orgKeys`, not on `orgName`. Returns (updated, created).
+
+    orgName used to be the upsert key, which quietly made every UI rename a
+    duplicate-generating event: the sync creates a record named exactly
+    `awardeeName`, the human renames it to something readable, and the next run's
+    payload key matches nothing and creates a *second* record. The new one carries no
+    `Target Status`, so shortlist_leads.py scores and ticks it — the same org
+    shortlisted twice. Rename two of those to match and the upsert dies outright with
+    "Cannot update more than one record for fields to merge on" (2026-08-23, three
+    nights of no sync).
+
+    `orgKeys` is the fix: a code-owned, newline-separated list of the upstream
+    `awardeeName` values that map to this record. The human owns `orgName` and may
+    rename it freely; identity lives in orgKeys, which nothing in the UI touches.
+    Merging two orgs by hand means moving the loser's keys onto the keeper — the sync
+    then honours that merge forever instead of undoing it.
+
+    Note the grouping below: build_orgs() emits one entry per distinct awardeeName, so
+    after a merge several payload entries resolve to the same record. They must be
+    unioned, or each would overwrite the previous one's linkedAwards and the merge
+    would silently collapse back to a single award.
+    """
     if not orgs:
-        return 0
-    wrapped = [{"fields": o} for o in orgs]
-    # replace=False for the same reason as upsert_table: only touch the fields in the
-    # payload. With replace=True this cleared every field sync.py doesn't write on each
-    # run — on Orgs that is fitScore, connectorValue, rhtpLane, and the hand-added
-    # Email/Phone/Website, which is why those TODO fields could never hold a value, and
-    # it would equally clear any field added to this table later by hand or by another
-    # script.
-    table.batch_upsert(wrapped, key_fields=["orgName"], replace=False)
-    return len(orgs)
+        return (0, 0)
+
+    alias_to_id: dict[str, str] = {}
+    for rec in table.all(fields=["orgName", ORG_KEYS_FIELD]):
+        for alias in parse_org_keys(rec["fields"].get(ORG_KEYS_FIELD)):
+            alias_to_id[alias] = rec["id"]
+
+    merged: dict[str, dict] = {}
+    creates: list[dict] = []
+    for org in orgs:
+        record_id = alias_to_id.get(org["orgName"])
+        if record_id is None:
+            # New awardee: seed orgKeys with the name that produced it.
+            creates.append({**org, ORG_KEYS_FIELD: org["orgName"]})
+            continue
+        acc = merged.setdefault(record_id, {"awards": [], "state": org.get("state", "")})
+        acc["awards"].extend(org.get("linkedAwards", []))
+
+    updates = []
+    for record_id, acc in merged.items():
+        awards = sorted(set(acc["awards"]))
+        # orgName is deliberately absent: the human owns the label after creation.
+        updates.append({"id": record_id, "fields": {
+            "linkedAwards": awards,
+            "awardCount":   len(awards),
+            "state":        acc["state"],
+            "orgType":      "Subrecipient",
+            "layer":        "1",
+        }})
+
+    if updates:
+        table.batch_update(updates)
+    if creates:
+        table.batch_create(creates, typecast=True)
+    return (len(updates), len(creates))
 
 
 def upsert_table(
@@ -412,6 +518,7 @@ def run_sync():
     # Before anything is written, so a UI rename can't leave a half-synced base.
     print("\n[0/5] Checking schema …")
     preflight_schema_check()
+    preflight_key_uniqueness(base)
 
     # ── States ────────────────────────────────────────────────
     print("\n[1/5] Pulling States …")
@@ -437,8 +544,10 @@ def run_sync():
     # ── Orgs (derived from Awards) ────────────────────────────
     print("\n[3/5] Building Orgs from Awards …")
     orgs = build_orgs(raw_awards, at_award_records)
-    n_orgs = upsert_orgs(orgs_tbl, orgs)
-    print(f"  ✓ {n_orgs} orgs upserted ({n_orgs} unique awardees)")
+    n_updated, n_created = upsert_orgs(orgs_tbl, orgs)
+    n_orgs = n_updated + n_created
+    print(f"  ✓ {n_orgs} orgs upserted — {n_updated} matched on {ORG_KEYS_FIELD}, "
+          f"{n_created} new ({len(orgs)} unique awardees)")
 
     # ── Opportunities ─────────────────────────────────────────
     print("\n[4/5] Pulling Opportunities (OPEN + CLOSING_SOON) …")

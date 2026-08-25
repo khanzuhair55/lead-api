@@ -74,6 +74,38 @@ Nothing has been written. Update WRITTEN_FIELDS and the record builders together
 The live field list is printed so the new name is right there. Fix both the record
 builder and `WRITTEN_FIELDS` — they must stay in step — then re-run.
 
+#### If the sync stops at `Match-key check failed`
+
+The second preflight, `preflight_key_uniqueness()`, checks that every table's match key
+points at exactly one record before anything is written:
+
+```
+Match-key check failed — a merge key points at more than one record.
+Nothing has been written. Merge or remove the duplicates, then re-run.
+
+  ✗ Orgs.orgKeys: 'Superior Health Plan' claimed by 2 records (recGEc…, recUdz…)
+```
+
+Airtable refuses a merge whose key matches two records, and without this check it does
+so as an opaque 422 partway through the run. Fix the data, not the code: decide which
+record survives, move the other's `orgKeys` lines onto it, and delete the loser. Which
+record wins is a BD decision — the losing copy may carry a human's `Target Status` — so
+nothing here merges automatically.
+
+#### Renaming an org in the Airtable UI
+
+Safe, and it stays. `sync.py` identifies Orgs by `orgKeys` (the upstream
+`Awards.awardeeName` values), not by `orgName`, and writes `orgName` only when it first
+creates the record. Rename freely.
+
+This was not always true: until 2026-08-24 the sync merged on `orgName`, so every rename
+orphaned the record and the next run recreated it under the upstream name — giving two
+records for one org, both of which `shortlist_leads.py` would then shortlist. See
+`FIXES.md`.
+
+To **merge** two orgs by hand, move the loser's `orgKeys` lines onto the keeper before
+deleting it. Skip that and the sync recreates the loser on the next run.
+
 This exists because a UI rename on 2026-08-04 (`Orgs.entityType` → `orgType`) killed
 the nightly sync at step 3 of 5 *after* States and Awards had been written, leaving
 Opportunities and Events silently stale for three days. The traceback was in
@@ -227,6 +259,7 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 
 - `sync.py` — main RCJ → Airtable sync pipeline
 - `setup_airtable.py` — Airtable table/field setup (idempotent)
+- `backfill_org_keys.py` — one-time `Orgs.orgKeys` seeding (idempotent; `--apply` to write)
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts

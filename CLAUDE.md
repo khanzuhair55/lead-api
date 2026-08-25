@@ -38,6 +38,15 @@ On `Orgs`, `SORHS`, `SRHAS` and `Facilities`: **code owns `BD Shortlisted` and `
 Shortlist Notes`; the human owns `Target Status`.** No script may ever write
 `Target Status`.
 
+On `Orgs` specifically: **code owns `orgKeys`; the human owns `orgName`.** `orgKeys`
+holds the upstream `Awards.awardeeName` values that identify the record and is what
+`sync.py` matches on — never edit it in the UI. `orgName` is a display label the sync
+writes only on create, so renaming it is safe and permanent. Merging two orgs by hand
+means moving the loser's `orgKeys` lines onto the keeper *before* deleting it,
+otherwise the next sync recreates the loser. A record with empty `orgKeys` is inert:
+the sync will never update it again. (Before 2026-08-24 the sync merged on `orgName`,
+which turned every UI rename into a duplicate — see `FIXES.md`.)
+
 **The freeze on decided records is scoped to the shortlisting fields.** No script
 may change `BD Shortlisted` or `BD Shortlist Notes` on a record that has a
 `Target Status` set — any value, including `Candidate`. Breaking that can
@@ -75,13 +84,25 @@ written only after the summary block, so its mtime and counts can only come from
 that got all the way through.
 
 ## Known open items
+- **55 Orgs records with empty `orgKeys` are still outstanding** (49 shared-award
+  groups). Legacy of the orgName-keyed
+  upsert (`FIXES.md`, 2026-08-24). They are inert — `orgKeys` is empty, so `sync.py`
+  ignores them and no new ones can form — but both copies still carry
+  `BD Shortlisted`, so they can still be worked twice. Find them with: awards linked
+  from more than one Orgs record. **Not all are duplicates** — `Kent Health Department`
+  / `Calvert County Health Department` and the four ORCHWA partners are distinct orgs
+  sharing one award, and are correct as they stand. Needs a human triage pass; don't
+  auto-merge. Seven records from the Freestone/Cogdell/Superior clusters are already
+  merged onto their keepers and are awaiting deletion — backup in
+  `data/org-merge-backup-2026-08-24.json`.
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
   sync for three days, and the same pass renamed SORHS/SRHAS out from under
   `shortlist_leads.py`. `sync.py` now runs `preflight_schema_check()` against
   `WRITTEN_FIELDS` before its first write — **keep that map in step with the record
   builders**. `shortlist_leads.py` has no such guard; it 422s on load instead, which is
-  loud enough. After any UI rename, run both.
+  loud enough. After any UI rename, run both. Renaming `Orgs.orgName` is the one
+  exception — that is now explicitly safe (see "Field ownership").
   **A rename can also change a column's contents, not just its name** — the same pass
   turned `SORHS.State` from full state names into 2-letter codes, which a name-only fix
   would have joined against nothing, silently zeroing every SORHS state signal. It also

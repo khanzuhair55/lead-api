@@ -1,0 +1,197 @@
+{
+  "created": "2026-08-24T18:59:00.438825",
+  "reason": "Phase 1 duplicate-org merge: awards consolidated onto keeper; listed records to be removed",
+  "clusters": [
+    {
+      "label": "Freestone Medical Center",
+      "keep": {
+        "id": "rec3RvKJT4xKnSuEW",
+        "createdTime": "2026-06-30T18:39:05.000Z",
+        "fields": {
+          "state": "TX",
+          "orgType": "Subrecipient",
+          "linkedAwards": [
+            "rectfKyqv0F0zto3I"
+          ],
+          "orgName": "Freestone Medical Center",
+          "dateAdded": "2026-06-30T18:39:05.000Z",
+          "BD Shortlisted": true,
+          "awardCount": 1,
+          "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $350k \u00b7 score 41.9",
+          "layer": "1",
+          "Target Status": "Target"
+        }
+      },
+      "to_delete": [
+        {
+          "id": "recGGO9NhCrhtvSzc",
+          "createdTime": "2026-08-23T07:01:09.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "rectfKyqv0F0zto3I"
+            ],
+            "orgName": "Fairfield Hospital District dba Freestone Medical Center",
+            "dateAdded": "2026-08-23T07:01:09.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $350k \u00b7 score 41.9",
+            "layer": "1"
+          }
+        },
+        {
+          "id": "recw1Zl3Pohr6iRQL",
+          "createdTime": "2026-06-30T18:39:06.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recuOwVURzKv6h3U6"
+            ],
+            "orgName": "Freestone Medical Center",
+            "dateAdded": "2026-06-30T18:39:06.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $250k \u00b7 score 41.7",
+            "layer": "1",
+            "Target Status": "Target"
+          }
+        },
+        {
+          "id": "recwRLw83pkx6irGS",
+          "createdTime": "2026-08-23T07:01:09.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recuOwVURzKv6h3U6"
+            ],
+            "orgName": "Fairfield Hospital District, dba Freestone Medical Center",
+            "dateAdded": "2026-08-23T07:01:09.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $250k \u00b7 score 41.7",
+            "layer": "1"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Cogdell Memorial Hospital",
+      "keep": {
+        "id": "recr0rRgeI944IaSH",
+        "createdTime": "2026-06-30T18:39:01.000Z",
+        "fields": {
+          "state": "TX",
+          "orgType": "Subrecipient",
+          "linkedAwards": [
+            "recLNIFyEKEyvRQio"
+          ],
+          "orgName": "Cogdell Memorial Hospital",
+          "dateAdded": "2026-06-30T18:39:01.000Z",
+          "BD Shortlisted": true,
+          "awardCount": 1,
+          "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $350k \u00b7 score 41.9",
+          "layer": "1",
+          "Target Status": "Target"
+        }
+      },
+      "to_delete": [
+        {
+          "id": "recCqB6YbILpT1DNU",
+          "createdTime": "2026-08-23T07:01:10.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recLNIFyEKEyvRQio"
+            ],
+            "orgName": "Scurry County Hospital District dba Cogdell Memorial Hospital",
+            "dateAdded": "2026-08-23T07:01:10.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $350k \u00b7 score 41.9",
+            "layer": "1"
+          }
+        },
+        {
+          "id": "recHc749h2EVwiyh4",
+          "createdTime": "2026-08-23T07:01:10.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recOb5NPyQoI09CFr"
+            ],
+            "orgName": "Scurry County Hospital District, dba Cogdell Memorial Hospital",
+            "dateAdded": "2026-08-23T07:01:10.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $250k \u00b7 score 41.7",
+            "layer": "1"
+          }
+        },
+        {
+          "id": "recrcsLHTR1aVbfwl",
+          "createdTime": "2026-06-30T18:39:01.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recOb5NPyQoI09CFr"
+            ],
+            "orgName": "Cogdell Memorial Hospital",
+            "dateAdded": "2026-06-30T18:39:01.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $250k \u00b7 score 41.7",
+            "layer": "1",
+            "Target Status": "Passed"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Superior Health Plan",
+      "keep": {
+        "id": "recGEcF9HDFAWbJ8D",
+        "createdTime": "2026-06-30T18:38:59.000Z",
+        "fields": {
+          "state": "TX",
+          "orgType": "Subrecipient",
+          "linkedAwards": [
+            "rec8XzkECpjPyIJuo"
+          ],
+          "orgName": "Superior Health Plan",
+          "dateAdded": "2026-06-30T18:38:59.000Z",
+          "BD Shortlisted": true,
+          "awardCount": 1,
+          "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $4.0M \u00b7 score 43.2",
+          "layer": "1",
+          "Target Status": "Target"
+        }
+      },
+      "to_delete": [
+        {
+          "id": "recUdzcC0F1kiMEXn",
+          "createdTime": "2026-06-30T18:39:05.000Z",
+          "fields": {
+            "state": "TX",
+            "orgType": "Subrecipient",
+            "linkedAwards": [
+              "recsT3NRBYHHH68tw"
+            ],
+            "orgName": "Superior Health Plan",
+            "dateAdded": "2026-06-30T18:39:05.000Z",
+            "BD Shortlisted": true,
+            "awardCount": 1,
+            "BD Shortlist Notes": "TX \u00b7 High \u00b7 RM \u00b7 award $1.2M \u00b7 score 42.6",
+            "layer": "1",
+            "Target Status": "Target"
+          }
+        }
+      ]
+    }
+  ]
+}
