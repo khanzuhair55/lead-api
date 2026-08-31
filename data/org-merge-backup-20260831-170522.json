@@ -1,0 +1,66 @@
+{
+  "created": "2026-08-31T17:05:22.675366",
+  "plan": "org-merge-plan-2026-08-31b.json",
+  "deleted": [
+    {
+      "id": "recUdzcC0F1kiMEXn",
+      "createdTime": "2026-06-30T18:39:05.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recsT3NRBYHHH68tw"
+        ],
+        "orgName": "Superior Health Plan",
+        "awardCount": 1,
+        "Target Status": "Target"
+      }
+    },
+    {
+      "id": "recrcsLHTR1aVbfwl",
+      "createdTime": "2026-06-30T18:39:01.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recOb5NPyQoI09CFr"
+        ],
+        "orgName": "Cogdell Memorial Hospital",
+        "awardCount": 1,
+        "Target Status": "Passed"
+      }
+    },
+    {
+      "id": "recw1Zl3Pohr6iRQL",
+      "createdTime": "2026-06-30T18:39:06.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recuOwVURzKv6h3U6"
+        ],
+        "orgName": "Freestone Medical Center",
+        "awardCount": 1,
+        "Target Status": "Target"
+      }
+    },
+    {
+      "id": "recuKprhbrNpEG7eQ",
+      "createdTime": "2026-06-30T18:38:59.000Z",
+      "fields": {
+        "orgKeys": "OSDH: OSU",
+        "linkedAwards": [
+          "rec9NFv3NO6XpppVR"
+        ],
+        "orgName": "OSDH: OSU",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "reca5e3yzbFmNjGYd",
+      "createdTime": "2026-06-30T18:38:59.000Z",
+      "fields": {
+        "orgKeys": "OSDH: OUHSC",
+        "linkedAwards": [
+          "recBjY2PlqFfcu3XL"
+        ],
+        "orgName": "OSDH: OUHSC",
+        "awardCount": 1
+      }
+    }
+  ]
+}
