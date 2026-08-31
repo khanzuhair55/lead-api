@@ -142,8 +142,13 @@ that got all the way through.
   something the drift cleanup will trip over. Same never-deletes cause as below.
 - **Stale-record drift (Awards) — measured 2026-08-31, and now actively harmful.**
   `sync.py` only upserts, never deletes, so records RCJ stops returning stay forever.
-  Current: Airtable 1780 awards, RCJ returns 1509 (after skiplist). **479 are stale**
-  and **208 that RCJ returns are not in the base yet**.
+  Current: Airtable 1780 awards. **479 are stale** and **208 that RCJ returns are not
+  in the base yet**.
+  **RCJ's own count is volatile — do not treat any single pull as truth.** On
+  2026-08-31 the 07:00 UTC sync saw 1308 awards; a pull the same afternoon returned
+  1517 (+209, 185 of them Alaska). An earlier run logged `Δ (-124)`: the dataset
+  shrinks as well as grows. RCJ's pagination is sound (`total` agrees, no overlapping
+  pages), so this is real upstream churn, not a paging artefact.
   The important part is *why*: **RCJ regenerated Alaska's award ids.** 148
   (awardeeName, federalAmount) pairs appear on both sides under different ids — 152
   records — which is the same regenerated-id churn logged for Utah in
@@ -154,11 +159,14 @@ that got all the way through.
   amounts per org, so duplicated awards inflate the amount signal and the shortlist
   ranking — Alaska is exactly where the 2026-08-25 intake landed.
   The skiplist cannot fix this: it filters the RCJ *payload*, and the superseded ids
-  are no longer in it. The fix is pruning the 152 superseded records from Airtable,
-  identified precisely as "an Airtable award whose id RCJ no longer returns, whose
-  (awardeeName, federalAmount) matches an id RCJ now does return". Deletion is
-  irreversible, so **ask before pruning anything** — same rule as the Orgs merge, and
-  `merge_orgs.py` is the model to copy: reviewed plan file, dry run, backup, then apply.
+  are no longer in it. The fix is pruning the 152 superseded records from Airtable.
+  **Prune only on positive supersession**, never on absence: "an Airtable award whose
+  id RCJ no longer returns, whose (awardeeName, federalAmount) matches an id RCJ now
+  *does* return". Given the volatility above, absence from one pull means nothing — an
+  award missing at 07:00 can be back by 18:00, and pruning on a single snapshot would
+  delete live records that the next sync then recreates. Deletion is irreversible, so
+  **ask before pruning anything** — `merge_orgs.py` is the model: reviewed plan file,
+  dry run, backup, then apply.
 - `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO and now
   arguably dead: the BD scoring logic they were meant to hold ended up in
   `shortlist_criteria.py` / `shortlist_leads.py` instead. Decide whether to
