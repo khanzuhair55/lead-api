@@ -260,6 +260,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `sync.py` — main RCJ → Airtable sync pipeline
 - `setup_airtable.py` — Airtable table/field setup (idempotent)
 - `backfill_org_keys.py` — one-time `Orgs.orgKeys` seeding (idempotent; `--apply` to write)
+- `merge_orgs.py` — applies a reviewed Orgs merge plan, then deletes the absorbed
+  records (dry run by default; `--apply` to write, backing up every deletion first)
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
