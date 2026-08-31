@@ -156,13 +156,21 @@ the first instinct — but **four already carry a `Passed`** and one carries `Ta
 Those are per-program BD decisions, and merging would erase them. They are distinct
 opportunities within one agency, which is genuinely useful granularity. Left as is.
 
-Unresolved: `reczLJh2FyDcFlRuZ` Foundation for a Healthy Oklahoma (OHA) `Target` and
-`recmLwTn7LYdlhX0I` Oklahoma Hospital Association (OHA) `Target`. The Foundation is
-OHA's charitable arm — related, arguably distinct. One buyer or two?
+**Resolved 2026-08-31: OHA stays two records.** `reczLJh2FyDcFlRuZ` Foundation for a
+Healthy Oklahoma and `recmLwTn7LYdlhX0I` Oklahoma Hospital Association are treated as
+separate buyers. No action — they share no award and neither is stranded.
 
-Also unresolved: `OSDH: OSU`, `OSDH: OUHSC`, `OSDH: OUHSC/OSU` — reads as OSDH money
-flowing to a university performer. Whether the buyer is OSDH or the university is a BD
-call, not a data one.
+**Resolved 2026-08-31: the OSDH-prefixed rows go to the performing university.** OSDH
+is the funder; the university does the work. Confirmed against award amounts, not
+names — `OSDH: OSU` is the same $1,843,358 community paramedicine award already on OSU,
+and `OSDH: OUHSC` the same $749,555 telestroke award already on OUHSC. Applied in
+`org-merge-plan-2026-08-31b.json`.
+
+`OSDH: OUHSC/OSU` ($5,193,379, MFM telehealth) is **not** merged. It is a joint
+OU/OSU program, and two records for that same work — `OU + Oklahoma State University
+(OSU)` and `University of Oklahoma (OU) / Oklahoma State University (OSU)` — are
+already marked `Passed`. Folding a joint program wholly into OSU would misattribute
+it. Left for a later call.
 
 ### 4c. Two duplicate awards to skiplist, one that is NOT a duplicate
 

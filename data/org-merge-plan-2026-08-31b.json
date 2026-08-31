@@ -1,0 +1,63 @@
+{
+  "created": "2026-08-31",
+  "source": "follow-up to org-merge-plan-2026-08-31.json",
+  "note": "Round two: three decided duplicates the first generator skipped (it excluded anything carrying a Target Status, right in general but wrong for these, whose awards and keys were already on their keepers), plus the two OSDH-prefixed university rows. 'OSDH: OUHSC/OSU' is deliberately absent — it is a joint OU/OSU maternal-fetal telehealth program and there are already two Passed records for that work; assigning it wholly to OSU would be wrong.",
+  "groups": [
+    {
+      "keep": "recGEcF9HDFAWbJ8D",
+      "keep_name": "Superior Health Plan",
+      "absorb": [
+        "recUdzcC0F1kiMEXn"
+      ],
+      "absorb_names": [
+        "Superior Health Plan"
+      ],
+      "note": "Leftover from the 2026-08-24 cluster merge; awards and keys already on the keeper"
+    },
+    {
+      "keep": "recr0rRgeI944IaSH",
+      "keep_name": "Cogdell Memorial Hospital",
+      "absorb": [
+        "recrcsLHTR1aVbfwl"
+      ],
+      "absorb_names": [
+        "Cogdell Memorial Hospital (Passed)"
+      ],
+      "note": "Leftover from 2026-08-24. Keeper's Target stands; the Passed copy was the duplicate"
+    },
+    {
+      "keep": "rec3RvKJT4xKnSuEW",
+      "keep_name": "Freestone Medical Center",
+      "absorb": [
+        "recw1Zl3Pohr6iRQL"
+      ],
+      "absorb_names": [
+        "Freestone Medical Center"
+      ],
+      "note": "Leftover from the 2026-08-24 cluster merge; awards and keys already on the keeper"
+    },
+    {
+      "keep": "recZCLtiYwyaQkHCN",
+      "keep_name": "Oklahoma State University (OSU)",
+      "absorb": [
+        "recuKprhbrNpEG7eQ"
+      ],
+      "absorb_names": [
+        "OSDH: OSU"
+      ],
+      "note": "Same award: $1,843,358 community paramedicine already on OSU. OSDH is the funder, OSU the performer"
+    },
+    {
+      "keep": "rec9mdlgEZrj1ffqK",
+      "keep_name": "OUHSC",
+      "absorb": [
+        "reca5e3yzbFmNjGYd"
+      ],
+      "absorb_names": [
+        "OSDH: OUHSC"
+      ],
+      "note": "Same award: $749,555 telestroke already on OUHSC. NOT merged into OSU — OUHSC is University of Oklahoma, a different institution"
+    }
+  ],
+  "delete_only": []
+}
