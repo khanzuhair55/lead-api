@@ -140,12 +140,25 @@ that got all the way through.
   so it supplies only 49 real states, and Airtable's 51 is 50 real states plus `US`. That
   `US` row is a non-state sitting in `States` — harmless today (no SORHS row joins it) but
   something the drift cleanup will trip over. Same never-deletes cause as below.
-- **Stale-record drift (Awards, Orgs).** `sync.py` only upserts, never deletes, so
-  records RCJ stops returning stay in the base forever. As of 2026-08-06: Awards
-  1097 in Airtable vs 917 returned by RCJ (gap 180); Orgs 895 vs 830 (gap 65). The
-  gap grows every sync. Consequence: BD shortlisting can score orgs whose awards no
-  longer exist upstream. Undecided whether to flag or prune these — pruning is
-  irreversible, so **ask before deleting anything**.
+- **Stale-record drift (Awards) — measured 2026-08-31, and now actively harmful.**
+  `sync.py` only upserts, never deletes, so records RCJ stops returning stay forever.
+  Current: Airtable 1780 awards, RCJ returns 1509 (after skiplist). **479 are stale**
+  and **208 that RCJ returns are not in the base yet**.
+  The important part is *why*: **RCJ regenerated Alaska's award ids.** 148
+  (awardeeName, federalAmount) pairs appear on both sides under different ids — 152
+  records — which is the same regenerated-id churn logged for Utah in
+  `KNOWN_DUPLICATE_AWARD_IDS`. Stale by state: AK 167, DE 120, UT 65, MI 45, OK 18,
+  KS 18. Missing-but-returned by state: AK 185, SD 13, NJ 10.
+  Consequence, and this is new: every night the sync adds the new ids and keeps the
+  old, so Alaska accumulates **two records for one award**. `score_orgs()` sums award
+  amounts per org, so duplicated awards inflate the amount signal and the shortlist
+  ranking — Alaska is exactly where the 2026-08-25 intake landed.
+  The skiplist cannot fix this: it filters the RCJ *payload*, and the superseded ids
+  are no longer in it. The fix is pruning the 152 superseded records from Airtable,
+  identified precisely as "an Airtable award whose id RCJ no longer returns, whose
+  (awardeeName, federalAmount) matches an id RCJ now does return". Deletion is
+  irreversible, so **ask before pruning anything** — same rule as the Orgs merge, and
+  `merge_orgs.py` is the model to copy: reviewed plan file, dry run, backup, then apply.
 - `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO and now
   arguably dead: the BD scoring logic they were meant to hold ended up in
   `shortlist_criteria.py` / `shortlist_leads.py` instead. Decide whether to

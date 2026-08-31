@@ -1,0 +1,19 @@
+{
+  "created": "2026-08-31T18:15:17.419070",
+  "plan": "org-merge-plan-2026-08-31c.json",
+  "deleted": [
+    {
+      "id": "rec8WdZLM4P9NYnja",
+      "createdTime": "2026-07-13T07:00:55.000Z",
+      "fields": {
+        "orgKeys": "Molina Healthcare of Texas STAR+PLUS (Bexar)",
+        "linkedAwards": [
+          "recvDqIV2QYC5bvst"
+        ],
+        "orgName": "Molina Healthcare of Texas ",
+        "awardCount": 1,
+        "Target Status": "Target"
+      }
+    }
+  ]
+}
