@@ -1,0 +1,538 @@
+{
+  "created": "2026-08-31",
+  "source": "data/org-triage-2026-08-31.md",
+  "groups": [
+    {
+      "keep": "recrtzpFAp1YayygT",
+      "keep_name": "Anson General Hospital",
+      "absorb": [
+        "recEpyWhI2klNaDyD"
+      ],
+      "absorb_names": [
+        "Anson Hospital District, dba Anson General Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recDsk8A7KpheRbXd",
+      "keep_name": "Central Michigan University (CMU) - Rural Health Center for Excellence",
+      "absorb": [
+        "recsxT5xAlwiTfrDx"
+      ],
+      "absorb_names": [
+        "Central Michigan University (CMU) - Rural Health Center for Excellence (Technical Assistance for Hubs)"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec8HhyeqrqMqPT6I",
+      "keep_name": "Chan Soon-Shiong Medical Center at Windber",
+      "absorb": [
+        "rects6prlsWgdLkNi"
+      ],
+      "absorb_names": [
+        "Windber Hospital, Inc. dba Chan Soon-Shiong Medical Center at Windber"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recr0rRgeI944IaSH",
+      "keep_name": "Cogdell Memorial Hospital",
+      "absorb": [
+        "recCqB6YbILpT1DNU",
+        "recHc749h2EVwiyh4"
+      ],
+      "absorb_names": [
+        "Scurry County Hospital District dba Cogdell Memorial Hospital",
+        "Scurry County Hospital District, dba Cogdell Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recSDQzIMJy36RskE",
+      "keep_name": "Coleman County Medical Center",
+      "absorb": [
+        "recVVMF91OFbI12Bn"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Coleman, Inc. dba Coleman County Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "reclpcWGN8y2ohY7Q",
+      "keep_name": "Collingsworth General Hospital",
+      "absorb": [
+        "recS3UCF1LtF1QB5W"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Inc. dba Collingsworth General Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recaoaQVCojren3jY",
+      "keep_name": "Coon Memorial Hospital and Home",
+      "absorb": [
+        "recFyr2ThmQBAS92a"
+      ],
+      "absorb_names": [
+        "Dallam Hartley Counties Hospital District, dba Coon Memorial Hospital and Home"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recarSUJeZ9zjEGZP",
+      "keep_name": "Cornerstone Care Greensboro Health Center",
+      "absorb": [
+        "rec3EomEo0hZeiwnk"
+      ],
+      "absorb_names": [
+        "Cornerstone Care, Inc. dba Cornerstone Care Greensboro Health Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recQ1hHj4BIaXAIkZ",
+      "keep_name": "Culberson Hospital",
+      "absorb": [
+        "recwPPAp9S1t5DUWA"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Van Horn, Inc. dba Culberson Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recyspzLXOjbu2upt",
+      "keep_name": "Delaware DHSS",
+      "absorb": [
+        "recNPXxeTzCHQSnjo"
+      ],
+      "absorb_names": [
+        "Delaware DHSS / Mobile Health Hubs Grantee Pool"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recm0linFKJ15T875",
+      "keep_name": "Elkhorn Logan Valley Public Health District",
+      "absorb": [
+        "recEHuYTBimEBTcbE"
+      ],
+      "absorb_names": [
+        "ELVPHD - Elkhorn Logan Valley Public Health District"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recnH0HdBs6zkpOV2",
+      "keep_name": "Faith Community Hospital",
+      "absorb": [
+        "recrqWE3PNMgyYccb"
+      ],
+      "absorb_names": [
+        "Jack County Hospital District, dba Faith Community Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec3RvKJT4xKnSuEW",
+      "keep_name": "Freestone Medical Center",
+      "absorb": [
+        "recGGO9NhCrhtvSzc",
+        "recwRLw83pkx6irGS"
+      ],
+      "absorb_names": [
+        "Fairfield Hospital District dba Freestone Medical Center",
+        "Fairfield Hospital District, dba Freestone Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recuxQn1kKO8p31Qx",
+      "keep_name": "Geisinger St. Luke's Hospital",
+      "absorb": [
+        "recwBXF3dr1c9ovAU"
+      ],
+      "absorb_names": [
+        "GSL Hospital dba Geisinger St. Luke's Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recklYBjLPbrj4itK",
+      "keep_name": "Glen Rose Medical Center",
+      "absorb": [
+        "recGxy68T3hLZnhok"
+      ],
+      "absorb_names": [
+        "Somervell County Hospital District dba Glen Rose Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec9vOixfsnPaL8XF",
+      "keep_name": "Goodall-Witcher Hospital",
+      "absorb": [
+        "rec8PbRX8ivvjiiVs"
+      ],
+      "absorb_names": [
+        "Bosque County Hospital District, dba Goodall-Witcher Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec7h5PYxfS9wfLRi",
+      "keep_name": "Haskell Memorial Hospital",
+      "absorb": [
+        "recpLCOk3XZSmlKxT"
+      ],
+      "absorb_names": [
+        "Haskell County Hospital District, dba Haskell Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recUAAd1C7NYyKKoy",
+      "keep_name": "LECOM Health Corry Memorial Hospital",
+      "absorb": [
+        "recTXfDuXCMKiBczu"
+      ],
+      "absorb_names": [
+        "Corry Memorial Hospital dba LECOM Health Corry Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recctIT9jqfXXWYoU",
+      "keep_name": "Lavaca Medical Center",
+      "absorb": [
+        "reckTmuq8KBlaqwS6"
+      ],
+      "absorb_names": [
+        "Lavaca Hospital District dba Lavaca Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recKlSMqMXeRa4HLc",
+      "keep_name": "Lynn County Health Care System",
+      "absorb": [
+        "recmXGhEiY4cIjmNC"
+      ],
+      "absorb_names": [
+        "Lynn County Hospital District dba Lynn County Health Care System"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recy6ta0olkcEsZTa",
+      "keep_name": "Meadville Medical Center Health Services (MMCHS)",
+      "absorb": [
+        "recO67J66p4t1GVx9"
+      ],
+      "absorb_names": [
+        "Meadville Medical Center dba Meadville Medical Center Health Services (MMCHS)"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec6aTs9qGOq69GqH",
+      "keep_name": "Medical Arts Hospital",
+      "absorb": [
+        "recGcyVBC1EXTOfY6"
+      ],
+      "absorb_names": [
+        "Dawson County Hospital District dba Medical Arts Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec3vbxjdQ7mFy1F5",
+      "keep_name": "Medina Healthcare System",
+      "absorb": [
+        "recva5HZdq8vnZVpD"
+      ],
+      "absorb_names": [
+        "Medina County Hospital District dba Medina Healthcare System"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec7XaQ0HKHEfAOzd",
+      "keep_name": "Muleshoe Area Medical Center",
+      "absorb": [
+        "recQGxgVT6VuECmri"
+      ],
+      "absorb_names": [
+        "Muleshoe Area Hospital District, dba Muleshoe Area Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recyv4NnRZYyAUfGZ",
+      "keep_name": "North Runnels Hospital",
+      "absorb": [
+        "rec5xqosgjbxcmSte"
+      ],
+      "absorb_names": [
+        "North Runnels County Hospital, dba North Runnels Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recPgDa28mgS7pQnb",
+      "keep_name": "North Texas Medical Center (NTMC)",
+      "absorb": [
+        "recO5mHPnFvaVqUUX"
+      ],
+      "absorb_names": [
+        "Gainesville Community Hospital, Inc., dba North Texas Medical Center (NTMC)"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recYeb4GGjuhOwfpt",
+      "keep_name": "Northern Michigan Center for Rural Health",
+      "absorb": [
+        "recOIA54SPuzlUkYE"
+      ],
+      "absorb_names": [
+        "Northern Michigan Center for Rural Health (Technical Assistance for Hubs)"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recy9nK9x2qCgyIpf",
+      "keep_name": "Parmer Medical Center",
+      "absorb": [
+        "recxdwXbKqIcLAOCw"
+      ],
+      "absorb_names": [
+        "Parmer County Community Hospital dba Parmer Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rechYZ8AKiERtU1Bz",
+      "keep_name": "Plains Memorial Hospital",
+      "absorb": [
+        "recAwvhjn8ptx7MbI"
+      ],
+      "absorb_names": [
+        "Castro County Hospital District, dba Plains Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recnekA6ZwrZFtGy7",
+      "keep_name": "Rice Medical Center",
+      "absorb": [
+        "recg70tty13yZro5B"
+      ],
+      "absorb_names": [
+        "CAHRMC, dba Rice Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recYjRPgq9QiM5i1j",
+      "keep_name": "Rolling Plains Memorial Hospital",
+      "absorb": [
+        "recqQWkjEJ0US1hgn"
+      ],
+      "absorb_names": [
+        "Nolan County Hospital District dba Rolling Plains Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "rec0nY8cmRh2jjcOS",
+      "keep_name": "Sabine County Hospital",
+      "absorb": [
+        "rec9WTanlvTuaFx5l"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Hemphill, Inc. dba Sabine County Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recSuNCFbRacoOlQx",
+      "keep_name": "Schleicher County Medical Center",
+      "absorb": [
+        "recph2xhLvyVSt4KO"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Eldorado, Inc. dba Schleicher County Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recETVG9tYTIiTHQ6",
+      "keep_name": "Shamrock General Hospital",
+      "absorb": [
+        "reczcDvnKYLcKXMtt"
+      ],
+      "absorb_names": [
+        "Preferred Hospital Leasing Shamrock, Inc. dba Shamrock General Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recH4SS57q9gwPQgd",
+      "keep_name": "St. Luke's Hospital - Lehighton Campus",
+      "absorb": [
+        "recNlKzx2LRq3Gso6"
+      ],
+      "absorb_names": [
+        "St. Luke's Hospital of Bethlehem, Pennsylvania dba St. Luke's Hospital - Lehighton Campus, formerly Blue Mountain Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recg687EYpepriYgb",
+      "keep_name": "Stephens Memorial Hospital",
+      "absorb": [
+        "recKYRbwE3vxbV0zH"
+      ],
+      "absorb_names": [
+        "Stephens Memorial Hospital District dba Stephens Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recQaSJ30uPbRUdf9",
+      "keep_name": "Stonewall Memorial Hospital",
+      "absorb": [
+        "reczQQoxOAVUwgnoM"
+      ],
+      "absorb_names": [
+        "Stonewall County Hospital District dba Stonewall Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recdMbqRx0mKgai0o",
+      "keep_name": "Swisher Memorial Hospital",
+      "absorb": [
+        "rec3kXILPJOqd00yt"
+      ],
+      "absorb_names": [
+        "Swisher Memorial Healthcare System, dba Swisher Memorial Hospital"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recCl4O7KyKafmD2q",
+      "keep_name": "Titus Regional Medical Center",
+      "absorb": [
+        "recLCTt9qTVfx0XGK"
+      ],
+      "absorb_names": [
+        "Titus County Hospital District dba Titus Regional Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recjUaR3E1twXXSGU",
+      "keep_name": "Val Verde Regional Medical Center",
+      "absorb": [
+        "recnnIqRpKFX7dmDD"
+      ],
+      "absorb_names": [
+        "Val Verde Hospital Corporation, dba Val Verde Regional Medical Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recpYeP3kXRJoaHU9",
+      "keep_name": "Wyoming County Healthcare Center",
+      "absorb": [
+        "recwF1ceXE2SA4t7h"
+      ],
+      "absorb_names": [
+        "Wyoming County Healthcare Center II dba Wyoming County Healthcare Center"
+      ],
+      "note": "sync-created duplicate of the keeper"
+    },
+    {
+      "keep": "recz3HFMu3QfY0kov",
+      "keep_name": "Carbon Schuylkill Community Hospital",
+      "absorb": [
+        "recoqhzmzUcP5s2DX",
+        "recKRRBQ4maucrKlv"
+      ],
+      "absorb_names": [
+        "St. Luke's Miner's Memorial Hospital",
+        "Carbon Schuylkill Community Hospital dba St. Luke's Miner's Memorial Hospital, St. Luke's Hospital-Miners Campus"
+      ],
+      "note": "One hospital: award reads Carbon Schuylkill dba St. Lukes Miners Memorial"
+    },
+    {
+      "keep": "rec6eLTcgtJPscqCb",
+      "keep_name": "Preferred Hospital Leasing",
+      "rename": "Kimble Hospital",
+      "absorb": [
+        "recylz54KfO5rfeA2",
+        "rect05CZhaJYL79f4"
+      ],
+      "absorb_names": [
+        "Kimble Hospital",
+        "Preferred Hospital Leasing Junction, Inc. dba Kimble Hospital"
+      ],
+      "note": "Mislabeled: holds only the Kimble award. Parent name belongs in orgKeys, not orgName"
+    },
+    {
+      "keep": "recjRntIoEVStlVwm",
+      "keep_name": "Oklahoma Health Care Authority (OHCA)",
+      "absorb": [
+        "rec1Np1INkcMxAIVG"
+      ],
+      "absorb_names": [
+        "OHCA"
+      ],
+      "note": "Bare acronym duplicate of the same agency"
+    },
+    {
+      "keep": "recvySCBZMprmEaCx",
+      "keep_name": "Oklahoma State Department of Health (OSDH)",
+      "absorb": [
+        "recfnOKaCTFp1n8py"
+      ],
+      "absorb_names": [
+        "OSDH"
+      ],
+      "note": "Bare acronym duplicate of the same agency"
+    },
+    {
+      "keep": "recip7jI71CplXNhj",
+      "keep_name": "Oklahoma State Department of Education (OSDE)",
+      "absorb": [
+        "recykemRah3IaA6Wu"
+      ],
+      "absorb_names": [
+        "OSDE"
+      ],
+      "note": "Bare acronym duplicate of the same agency"
+    },
+    {
+      "keep": "recZCLtiYwyaQkHCN",
+      "keep_name": "OSU",
+      "rename": "Oklahoma State University (OSU)",
+      "absorb": [
+        "recWCzHiI7m5sPzKF"
+      ],
+      "absorb_names": [
+        "Oklahoma State University (OSU)"
+      ],
+      "note": "Keeper carries the Target; take the fuller name from the absorbed record"
+    }
+  ],
+  "delete_only": [
+    "rec9mcTzCwRSjyjqr",
+    "recbUCKqkWxYHqKhr"
+  ],
+  "delete_only_note": "Stranded aggregate rows: '100 Rural Health Clinics in Oregon' and the long-form ORCHWA combined record. Empty orgKeys, so RCJ no longer sends these names and the sync cannot recreate them. The two KEYED aggregates — recWWW97lERj6a4KH (the 100-clinic semicolon list) and rec3SWIX5IfaKe1Eg ('ORPRN, ORCHWA, Familias en Accion, OWN') — are deliberately NOT here: the sync owns them and would just make them again. They are excluded from scoring in shortlist_criteria.py instead."
+}
