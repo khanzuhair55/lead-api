@@ -1,0 +1,600 @@
+{
+  "created": "2026-08-31T16:20:11.649581",
+  "plan": "org-merge-plan-2026-08-31.json",
+  "deleted": [
+    {
+      "id": "recEpyWhI2klNaDyD",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rec1VEXuu6ApVPgwo"
+        ],
+        "orgName": "Anson Hospital District, dba Anson General Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recsxT5xAlwiTfrDx",
+      "createdTime": "2026-08-23T07:00:44.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recTEiEcwBEnzSukH"
+        ],
+        "orgName": "Central Michigan University (CMU) - Rural Health Center for Excellence (Technical Assistance for Hubs)",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rects6prlsWgdLkNi",
+      "createdTime": "2026-08-23T07:01:15.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recrub4BxVnOZop6o"
+        ],
+        "orgName": "Windber Hospital, Inc. dba Chan Soon-Shiong Medical Center at Windber",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recCqB6YbILpT1DNU",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recLNIFyEKEyvRQio"
+        ],
+        "orgName": "Scurry County Hospital District dba Cogdell Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recHc749h2EVwiyh4",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recOb5NPyQoI09CFr"
+        ],
+        "orgName": "Scurry County Hospital District, dba Cogdell Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recVVMF91OFbI12Bn",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recSTMyeqFVz3PJYg"
+        ],
+        "orgName": "Preferred Hospital Leasing Coleman, Inc. dba Coleman County Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recS3UCF1LtF1QB5W",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recJCyZH6yVcVLVWf"
+        ],
+        "orgName": "Preferred Hospital Leasing Inc. dba Collingsworth General Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recFyr2ThmQBAS92a",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "reclMdmEHa04OiSs5"
+        ],
+        "orgName": "Dallam Hartley Counties Hospital District, dba Coon Memorial Hospital and Home",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec3EomEo0hZeiwnk",
+      "createdTime": "2026-08-23T07:01:14.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recSzLfF7bgg17YUK"
+        ],
+        "orgName": "Cornerstone Care, Inc. dba Cornerstone Care Greensboro Health Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recwPPAp9S1t5DUWA",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rec1gg3DwOSF9YDBU"
+        ],
+        "orgName": "Preferred Hospital Leasing Van Horn, Inc. dba Culberson Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recNPXxeTzCHQSnjo",
+      "createdTime": "2026-08-23T07:01:12.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recK1zFkwpEMj0MmF"
+        ],
+        "orgName": "Delaware DHSS / Mobile Health Hubs Grantee Pool",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recEHuYTBimEBTcbE",
+      "createdTime": "2026-08-23T07:00:53.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recBevBkw7JuQ9M3E"
+        ],
+        "orgName": "ELVPHD - Elkhorn Logan Valley Public Health District",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recrqWE3PNMgyYccb",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rechPlZ4HoDEtXGx2"
+        ],
+        "orgName": "Jack County Hospital District, dba Faith Community Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recGGO9NhCrhtvSzc",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rectfKyqv0F0zto3I"
+        ],
+        "orgName": "Fairfield Hospital District dba Freestone Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recwRLw83pkx6irGS",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recuOwVURzKv6h3U6"
+        ],
+        "orgName": "Fairfield Hospital District, dba Freestone Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recwBXF3dr1c9ovAU",
+      "createdTime": "2026-08-23T07:01:14.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recOh1kjC5WeJNVW8"
+        ],
+        "orgName": "GSL Hospital dba Geisinger St. Luke's Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recGxy68T3hLZnhok",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recZ8pcxbriU11BIi"
+        ],
+        "orgName": "Somervell County Hospital District dba Glen Rose Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec8PbRX8ivvjiiVs",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recQeaSjhOfUYRfL9"
+        ],
+        "orgName": "Bosque County Hospital District, dba Goodall-Witcher Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recpLCOk3XZSmlKxT",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recNIyG0r73laZOiW"
+        ],
+        "orgName": "Haskell County Hospital District, dba Haskell Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recTXfDuXCMKiBczu",
+      "createdTime": "2026-08-23T07:01:14.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rec3U1pXkb2pemEYO"
+        ],
+        "orgName": "Corry Memorial Hospital dba LECOM Health Corry Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "reckTmuq8KBlaqwS6",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recwor7oHfquWR26U"
+        ],
+        "orgName": "Lavaca Hospital District dba Lavaca Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recmXGhEiY4cIjmNC",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rec6WaP1cDpbOQPjv"
+        ],
+        "orgName": "Lynn County Hospital District dba Lynn County Health Care System",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recO67J66p4t1GVx9",
+      "createdTime": "2026-08-23T07:01:14.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recjgH4RctLGE99Er"
+        ],
+        "orgName": "Meadville Medical Center dba Meadville Medical Center Health Services (MMCHS)",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recGcyVBC1EXTOfY6",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recgC8GTxJSmHGStD"
+        ],
+        "orgName": "Dawson County Hospital District dba Medical Arts Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recva5HZdq8vnZVpD",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recgCHgXfu9MJB6hv"
+        ],
+        "orgName": "Medina County Hospital District dba Medina Healthcare System",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recQGxgVT6VuECmri",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recHBkx8F1weA4073"
+        ],
+        "orgName": "Muleshoe Area Hospital District, dba Muleshoe Area Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec5xqosgjbxcmSte",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rechUWxPzTDd2OZwZ"
+        ],
+        "orgName": "North Runnels County Hospital, dba North Runnels Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recO5mHPnFvaVqUUX",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rectbepluGKK2rJwG"
+        ],
+        "orgName": "Gainesville Community Hospital, Inc., dba North Texas Medical Center (NTMC)",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recOIA54SPuzlUkYE",
+      "createdTime": "2026-08-23T07:00:45.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recr9s0ih7U10ZXV5"
+        ],
+        "orgName": "Northern Michigan Center for Rural Health (Technical Assistance for Hubs)",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recxdwXbKqIcLAOCw",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recQFqWUzP8FyUEWF"
+        ],
+        "orgName": "Parmer County Community Hospital dba Parmer Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recAwvhjn8ptx7MbI",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recbeO0Tn4dnWBJGV"
+        ],
+        "orgName": "Castro County Hospital District, dba Plains Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recg70tty13yZro5B",
+      "createdTime": "2026-08-23T07:01:09.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recRJolu3Muca2lse"
+        ],
+        "orgName": "CAHRMC, dba Rice Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recqQWkjEJ0US1hgn",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recVvyLdyzPvl0aJ8"
+        ],
+        "orgName": "Nolan County Hospital District dba Rolling Plains Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec9WTanlvTuaFx5l",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recY2GB7XxWfW7hrR"
+        ],
+        "orgName": "Preferred Hospital Leasing Hemphill, Inc. dba Sabine County Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recph2xhLvyVSt4KO",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rec2HftRS9gIuEPwO"
+        ],
+        "orgName": "Preferred Hospital Leasing Eldorado, Inc. dba Schleicher County Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "reczcDvnKYLcKXMtt",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recuE1OW5hIAATdiy"
+        ],
+        "orgName": "Preferred Hospital Leasing Shamrock, Inc. dba Shamrock General Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recNlKzx2LRq3Gso6",
+      "createdTime": "2026-08-23T07:01:14.000Z",
+      "fields": {
+        "linkedAwards": [
+          "reciqeUXWewaR4P6p"
+        ],
+        "orgName": "St. Luke's Hospital of Bethlehem, Pennsylvania dba St. Luke's Hospital - Lehighton Campus, formerly Blue Mountain Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recKYRbwE3vxbV0zH",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recHHKY9frkrG9855"
+        ],
+        "orgName": "Stephens Memorial Hospital District dba Stephens Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "reczQQoxOAVUwgnoM",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "rectqdK8VAFMpUByp"
+        ],
+        "orgName": "Stonewall County Hospital District dba Stonewall Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec3kXILPJOqd00yt",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recEp2DHCOwwir3p9"
+        ],
+        "orgName": "Swisher Memorial Healthcare System, dba Swisher Memorial Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recLCTt9qTVfx0XGK",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "reciqYizFI7Q7h6UK"
+        ],
+        "orgName": "Titus County Hospital District dba Titus Regional Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recnnIqRpKFX7dmDD",
+      "createdTime": "2026-08-23T07:01:11.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recV0JQIZcpxe1edw"
+        ],
+        "orgName": "Val Verde Hospital Corporation, dba Val Verde Regional Medical Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recwF1ceXE2SA4t7h",
+      "createdTime": "2026-08-23T07:01:15.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recSrHRpaEVATIaUR"
+        ],
+        "orgName": "Wyoming County Healthcare Center II dba Wyoming County Healthcare Center",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recoqhzmzUcP5s2DX",
+      "createdTime": "2026-08-22T18:44:05.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recE1WB3wqDWnZdZO"
+        ],
+        "orgName": "St. Luke's Miner's Memorial Hospital",
+        "awardCount": 1,
+        "Target Status": "Target"
+      }
+    },
+    {
+      "id": "recKRRBQ4maucrKlv",
+      "createdTime": "2026-08-23T07:01:13.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recE1WB3wqDWnZdZO"
+        ],
+        "orgName": "Carbon Schuylkill Community Hospital dba St. Luke's Miner's Memorial Hospital, St. Luke's Hospital-Miners Campus",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recylz54KfO5rfeA2",
+      "createdTime": "2026-08-22T18:53:47.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recYEm28E3Z66EhHc"
+        ],
+        "orgName": "Kimble Hospital ",
+        "awardCount": 1,
+        "Target Status": "Target"
+      }
+    },
+    {
+      "id": "rect05CZhaJYL79f4",
+      "createdTime": "2026-08-23T07:01:10.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recYEm28E3Z66EhHc"
+        ],
+        "orgName": "Preferred Hospital Leasing Junction, Inc. dba Kimble Hospital",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec1Np1INkcMxAIVG",
+      "createdTime": "2026-06-30T18:39:01.000Z",
+      "fields": {
+        "orgKeys": "OHCA",
+        "linkedAwards": [
+          "recNQs0iOqYGp1Cse",
+          "recfZ17vpWREU3iog"
+        ],
+        "orgName": "OHCA",
+        "awardCount": 2
+      }
+    },
+    {
+      "id": "recfnOKaCTFp1n8py",
+      "createdTime": "2026-06-30T18:39:04.000Z",
+      "fields": {
+        "orgKeys": "OSDH",
+        "linkedAwards": [
+          "recdso9e5AUxzYr3i",
+          "reclZk8amYApa8mY2",
+          "recneiFBITCC7l3XO",
+          "recx1c5TGhljOdaaO"
+        ],
+        "orgName": "OSDH",
+        "awardCount": 4
+      }
+    },
+    {
+      "id": "recykemRah3IaA6Wu",
+      "createdTime": "2026-06-30T18:38:59.000Z",
+      "fields": {
+        "orgKeys": "OSDE",
+        "linkedAwards": [
+          "recEWsJfbJYmh3EJU",
+          "recdrIbu7v9hwxuum"
+        ],
+        "orgName": "OSDE",
+        "awardCount": 2
+      }
+    },
+    {
+      "id": "recWCzHiI7m5sPzKF",
+      "createdTime": "2026-06-30T18:38:58.000Z",
+      "fields": {
+        "orgKeys": "Oklahoma State University (OSU)",
+        "linkedAwards": [
+          "recGooZQjDu0SMMnr"
+        ],
+        "orgName": "Oklahoma State University (OSU)",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "rec9mcTzCwRSjyjqr",
+      "createdTime": "2026-07-26T07:00:50.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recvcksElHpIwo7Gg"
+        ],
+        "orgName": "100 Rural Health Clinics in Oregon",
+        "awardCount": 1
+      }
+    },
+    {
+      "id": "recbUCKqkWxYHqKhr",
+      "createdTime": "2026-08-23T07:01:06.000Z",
+      "fields": {
+        "linkedAwards": [
+          "recU6r6LxPg6rngr2"
+        ],
+        "orgName": "Oregon Rural Practice-based Research Network (ORPRN), Oregon Community Health Workers' Association (ORCHWA), Familias en Acci\u00f3n, Oregon Wellness Network (OWN)",
+        "awardCount": 1
+      }
+    }
+  ]
+}
