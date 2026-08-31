@@ -1,0 +1,19 @@
+{
+  "created": "2026-08-31",
+  "source": "found by post-merge verification, not the triage",
+  "note": "The triage only inspected stranded records; this pair is fully keyed, so it never showed up there. Same shape as Superior Health Plan: one record under the parent name, one under the STAR+PLUS sub-plan name, two genuinely different awards (capitation allocation and ATLIS incentive payment) that happen to share an amount. Both Target, so no decision is at risk. Notably this duplicate does NOT break the sync - the aliases differ - which is the orgKeys fix working.",
+  "groups": [
+    {
+      "keep": "recFQ2jxUgcrRkTel",
+      "keep_name": "Molina Healthcare of Texas",
+      "absorb": [
+        "rec8WdZLM4P9NYnja"
+      ],
+      "absorb_names": [
+        "Molina Healthcare of Texas (STAR+PLUS Bexar)"
+      ],
+      "note": "Mirrors the Superior Health Plan merge: parent record keeps, sub-plan folds in"
+    }
+  ],
+  "delete_only": []
+}

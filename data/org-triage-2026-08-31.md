@@ -1,6 +1,12 @@
 # Orgs triage — 2026-08-31
 
-Working list, not a permanent doc. Delete it once worked through.
+**Status: applied.** Both plans ran on 2026-08-31 (`org-merge-plan-2026-08-31.json`
+then `-31b.json`). Orgs 1295 → 1237, 58 records removed, shared-award groups 49 → 2,
+zero duplicate `orgKeys` aliases. The two remaining groups — ORCHWA/OWN/ORPRN and
+Kent/Calvert — are the intended keeps. One duplicate found afterwards by verification
+rather than by this triage, `Molina Healthcare of Texas`, is staged in `-31c.json`.
+
+Kept as the record of *why* each call was made; the record IDs below are spent.
 
 Context: until 2026-08-24 `sync.py` matched Orgs on `orgName`, so every UI rename
 orphaned a record and the next run recreated it under the raw upstream name. That is

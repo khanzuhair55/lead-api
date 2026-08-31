@@ -105,17 +105,23 @@ that got all the way through.
   duplication seen with Utah. Two consequences: the next shortlist run will show a
   large `+N new`, and the "Oregon fell from 235 orgs to 2" item below predates this
   data and should be re-checked against it rather than trusted as written.
-- **55 Orgs records with empty `orgKeys` are still outstanding** (49 shared-award
-  groups). Legacy of the orgName-keyed
-  upsert (`FIXES.md`, 2026-08-24). They are inert — `orgKeys` is empty, so `sync.py`
-  ignores them and no new ones can form — but both copies still carry
-  `BD Shortlisted`, so they can still be worked twice. Find them with: awards linked
-  from more than one Orgs record. **Not all are duplicates** — `Kent Health Department`
-  / `Calvert County Health Department` and the four ORCHWA partners are distinct orgs
-  sharing one award, and are correct as they stand. Needs a human triage pass; don't
-  auto-merge. Seven records from the Freestone/Cogdell/Superior clusters are already
-  merged onto their keepers and are awaiting deletion — backup in
-  `data/org-merge-backup-2026-08-24.json`.
+- **Duplicate Orgs cleanup is done (2026-08-31).** The legacy duplicates left by the
+  orgName-keyed upsert (`FIXES.md`) were triaged and merged in two passes via
+  `merge_orgs.py`: Orgs 1295 → 1237, 58 records removed, shared-award groups 49 → 2.
+  Plans and per-run backups are in `data/org-merge-plan-2026-08-31*.json` and
+  `data/org-merge-backup-*.json`; the reasoning is in `data/org-triage-2026-08-31.md`.
+  Three records remain with empty `orgKeys` **and this is correct**: `ORCHWA`,
+  `Oregon Wellness Network (OWN)` and `Kent Health Department` are real orgs that share
+  a joint award with a keyed partner. They are inert — the sync will never update them —
+  because one award naming several organisations cannot be expressed by a model that
+  derives one Org per `awardeeName`. Update them by hand if their awards ever change.
+  One duplicate is still outstanding: `Molina Healthcare of Texas` (both records keyed,
+  both `Target`), staged in `data/org-merge-plan-2026-08-31c.json`. It does not break
+  the sync — distinct aliases — it would just be worked twice.
+- **Verification found what the triage missed.** The triage inspected only stranded
+  records, so the Molina pair — fully keyed on both sides — never appeared in it. When
+  hunting duplicate Orgs, check *both* empty `orgKeys` and repeated `orgName`; neither
+  alone is sufficient.
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
   sync for three days, and the same pass renamed SORHS/SRHAS out from under
