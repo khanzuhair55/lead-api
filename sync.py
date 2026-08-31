@@ -166,6 +166,14 @@ KNOWN_DUPLICATE_AWARD_IDS = {
 
     # --- Second audit pass, 2026-07-05: stale/regenerated-id duplicates (Utah) + confirmed
     # description-matched duplicates (CT, KS) found via a broad state-by-state scan ---
+    # --- Third pass, 2026-08-31: Oklahoma. Both confirmed by reading programDescription
+    # side by side. A third OK pair — OHCA $800,000 — matches on name and amount but is
+    # NOT a duplicate (0bd312f2 is a community care referral platform, 108b004f is
+    # maternal remote patient monitoring); it is the false positive this method exists
+    # to catch, so it is deliberately absent from this list. ---
+    "07655a07-6814-4488-bc21-56573fe5aff8",  # OK: SWODA rural transportation $2,700,000, fy=2026 (dup, kept the fy=2025-2026 copy 44c941d0)
+    "7538cfc4-8b20-4d6b-aa93-d3b65a003464",  # OK: Foundation for a Healthy Oklahoma lung cancer screening $2,371,360.66 (dup, kept a1ebcfcc)
+
     "cd729125-5119-44ae-a985-ce077a31a42d",  # UT: UETN Telehealth Projects $25,000,000 (dup, kept aab1990e)
     "d32527bc-21c7-4aef-a663-bd73e498d267",  # UT: UETN Telehealth Projects $25,000,000 (dup, kept aab1990e)
     "4bfc9d37-759e-44ae-a322-b83ce47db4e4",  # UT: DPS Rural EMS/SHIFT $12,500,000 (dup, kept be48d9eb)

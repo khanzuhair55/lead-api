@@ -157,6 +157,14 @@ EXCLUDE_NAME_PATTERNS = [
     "rural hospitals in",    # "35 Rural Hospitals in Oregon" — an aggregate, not a buyer
     "rural health clinics in",
     "public health authorities in",
+    ";",                     # a semicolon means the row lists several orgs at once, not
+                             # one buyer — e.g. Oregon's 100-clinic pool, or the
+                             # AmeriHealth Caritas NH / Boston Medical Center pair. Only
+                             # 3 rows match and none was ever targeted; a real single
+                             # organisation's name does not contain one
+    "orprn, orchwa",         # the ORCHWA joint award listed as one combined row
+    "familias en acción,",   # same award, long form. The trailing comma is what keeps
+                             # this off the standalone "Familias en Acción" record
 ]
 # This list is load-bearing now. With no rank cap, junk names are no longer quietly
 # out-ranked off the bottom of the list — they get ticked. Add a pattern whenever one
