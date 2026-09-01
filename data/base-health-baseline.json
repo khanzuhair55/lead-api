@@ -1,0 +1,72 @@
+{
+  "null_rates": {
+    "Awards.activityType": {
+      "empty": 214,
+      "pct": 11.62,
+      "total": 1841
+    },
+    "Awards.federalAmount": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 1841
+    },
+    "Awards.fiscalYear": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 1841
+    },
+    "Awards.programDescription": {
+      "empty": 145,
+      "pct": 7.88,
+      "total": 1841
+    },
+    "Awards.state": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 1841
+    },
+    "SORHS.Contact Count": {
+      "empty": 1,
+      "pct": 1.96,
+      "total": 51
+    },
+    "SORHS.Email": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 51
+    },
+    "SRHAS.States Covered": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 39
+    },
+    "States.abstractFitTier": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 50
+    },
+    "States.mentionsRemoteMonitoring": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 50
+    },
+    "States.mentionsRespiratory": {
+      "empty": 0,
+      "pct": 0.0,
+      "total": 50
+    }
+  },
+  "row_counts": {
+    "Awards": 1841,
+    "Events": 328,
+    "Facilities": 9804,
+    "Opportunities": 369,
+    "Orgs": 1271,
+    "SORH Contacts": 416,
+    "SORHS": 51,
+    "SRHAS": 39,
+    "States": 51,
+    "rhtp spotlight 50": 50
+  },
+  "updated": "2026-09-01T20:35:02+00:00"
+}
