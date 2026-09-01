@@ -165,14 +165,40 @@ that got all the way through.
   *does* return". Given the volatility above, absence from one pull means nothing — an
   award missing at 07:00 can be back by 18:00, and pruning on a single snapshot would
   delete live records that the next sync then recreates. Deletion is irreversible, so
-  **ask before pruning anything**. `prune_awards.py` now implements this: 152 Alaska
-  records staged in `data/award-prune-plan-2026-08-31.json`.
+  **ask before pruning anything**. `prune_awards.py` implements this, and **the Alaska
+  prune was applied on 2026-08-31 19:00 — 152 records deleted, not staged.** Plan in
+  `data/award-prune-plan-2026-08-31.json`, recovery backup in
+  `data/award-prune-backup-20260831-190058.json` (the only way back: RCJ no longer
+  returns those ids, so the sync cannot recreate them).
+  **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
+  duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
+  do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native
+  Association 2×$500k and 2×$2M — and they are **not** duplicates: each row is a
+  distinct project with its own `programDescription`, and RCJ reissued them under new
+  ids exactly as it did the rest. Do not "clean" them. This is the same trap as the
+  OHCA pair below — the pair key is not unique, so always read the descriptions before
+  concluding anything is a duplicate.
   **Its `--states` default of `AK` is load-bearing, not a convenience.** Matching on
   balanced counts alone also flags 17 records in MI/CA/PA/KS/MO/OK — and one of them is
   the OHCA $800,000 pair that `sync.py` documents as deliberately *not* a duplicate
   (a community care referral platform and a maternal remote-monitoring award that merely
   share an amount). Pruning those would delete a live record. Read
   `data/award-prune-review-2026-08-31.md` before widening `--states`.
+- **RCJ is publishing awards with an empty `activityType` (noticed 2026-09-01).** The
+  2026-09-01 sync created 213 records and **198 of them have no `activityType`**;
+  base-wide it is now 214 of 1841 (12%), concentrated in AK (185) and SD (13). Every
+  other field — `federalAmount`, `programDescription`, `fiscalYear`, `state` — is
+  populated, so this is upstream data quality, not a sync bug, and `sync.py` already
+  coerces the missing value to `""` rather than failing.
+  It is not cosmetic: `relevant_activity` is worth 20 of ~102 points in
+  `shortlist_criteria.py`, and `shortlist_leads.py` can only award it when
+  `activityType` is in `RELEVANT_ACTIVITY`. So the newly-published Alaska orgs are
+  scored 20 points light against orgs whose awards predate the change, and the
+  weekly Monday shortlist run will rank them low for a reason that has nothing to do
+  with fit. Keyword scoring on `programDescription` still works, which softens it.
+  Decide whether to re-check RCJ for backfill before trusting the next Alaska ranking.
+  This is exactly the class of failure the value-level base health checks above were
+  meant to catch — a field that resolves fine by name and is empty in substance.
 - `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO and now
   arguably dead: the BD scoring logic they were meant to hold ended up in
   `shortlist_criteria.py` / `shortlist_leads.py` instead. Decide whether to
