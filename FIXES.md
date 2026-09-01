@@ -6,6 +6,52 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-09-01 — a stalled Airtable write would have hung the nightly run forever
+
+**Commit:** this one.
+
+**Symptom.** None yet, and that is the point — this one was found while diagnosing a
+*loud* failure rather than by being bitten. The 07:00 UTC run that day died with a
+visible `ReadTimeout` traceback: Airtable's meta API accepted the connection and then
+never answered `preflight_schema_check()` within 30s. That part was fine. The sync
+stopped before its first write, exactly as the preflight is designed to, and nothing
+was left half-synced.
+
+**Cause.** Two gaps, only one of them silent.
+
+The loud one: `preflight_schema_check()` and `rcj_get()` were the only two bare
+`requests.get` calls left in the file, and neither had any retry. Every Airtable
+*write* goes through pyairtable, whose default `retry_strategy` already retries five
+times with backoff — so a one-second upstream hiccup was survivable everywhere except
+these two calls, and a hiccup on either took down the whole run.
+
+The silent one: `AirtableApi(AIRTABLE_TOKEN)` was constructed with no `timeout`, and
+pyairtable's default is `None`, meaning *no timeout at all*. The 30s that made the
+preflight fail loudly did not exist on the write path. Had the same stall landed
+during the Awards or Orgs upsert instead of the preflight, the process would have
+blocked on a socket indefinitely — cron would never return, `sync.log` would show a
+half-finished run with no error, and the next night's cron would start a second copy
+on top of the first. `sync_state.json` would still hold the previous night's counts,
+so the usual "did a run finish?" tiebreaker would say no, with nothing to explain why.
+
+**Fix.** A shared `http_get_with_retry()` now backs both bare GETs: three attempts,
+2s then 4s backoff, retrying transport errors and 5xx only. 4xx is returned
+untouched — RCJ's edge 403s a default User-Agent, and retrying that three times in
+silence would bury the one clue that explains it. Each retry prints a line to stdout,
+so a stall that recovered still shows up in `sync.log`; an invisible auto-recovery
+would just be a new silent failure wearing a fix's clothes.
+
+`AirtableApi` now gets an explicit `timeout=(10, 30)`. `retry_strategy` is left alone
+— it was already correct, and layering our own on top would double-retry.
+
+**Verified.** The helper was exercised against unroutable and deliberately-failing
+endpoints, not the live base: read timeout exhausts all three attempts and re-raises;
+403 returns in 0.2s with no retries; 503 retries twice; 200 is unchanged. The re-run
+then completed (1509 awards, 1189 orgs) and a second run reported `(no change)` on
+every table, confirming idempotency held.
+
+---
+
 ## 2026-08-24 — every UI rename of an Org silently created a duplicate
 
 **Commit:** this one. Field `Orgs.orgKeys` added the same day.
