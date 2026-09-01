@@ -92,13 +92,36 @@ that got all the way through.
   records sharing a name (or sharing a linked award, which is the more reliable
   signal — that is how the 49 groups were found). Agreed 2026-08-24, deliberately
   deferred.
-- **Staged, not built: value-level base health checks.** `preflight_schema_check()`
-  catches renamed fields and `preflight_key_uniqueness()` catches ambiguous match
-  keys, but nothing checks field *contents*. The 2026-08-04 `SORHS.State` rename
-  turned full state names into 2-letter codes and would have silently zeroed every
-  SORHS state signal. Intended shape: a small `check_base_health.py` asserting state
-  codes are 2 letters, keys are non-blank, and row counts sit within an expected
-  band — called from both cron wrappers. Agreed 2026-08-24, deliberately deferred.
+- **Value-level base health checks are BUILT (2026-09-01).** `check_base_health.py`
+  runs after each nightly sync via `run_sync_nightly.sh`, which replaced the bare
+  `python sync.py` crontab entry. Read-only; report in `data/base-health.md`
+  (committed on change), comparison point in `data/base-health-baseline.json`
+  (refresh only via `--update-baseline`, never automatically — a self-updating
+  baseline absorbs the drift it exists to detect).
+  **Two tiers, and the split is load-bearing.** ERROR (exit 1) is structural: a state
+  code that is neither a `States.code` nor a known territory, a code disagreeing with
+  its own row's name, an unexpected blank match key, a table collapsed >25%, `States`
+  not at 51. WARN (exit 0) is drift: null rates more than 5pp above baseline,
+  counts moving >10%. `activityType` at 12% empty is upstream reality with no local
+  remedy — halting the pipeline nightly over it would be worse than the condition.
+  **The state check has three layers because one is not enough.** Shape (2 uppercase
+  letters) alone would have missed the real 2026-08-04 bug: `AL` and `VI` are both
+  shape-valid. Membership against `States.code` catches Virginia→`VI`; only
+  **name/code agreement** catches Alaska→`AL`, since `AL` is a valid member. That
+  layer derives the expected code *from the row's name*, not by looking the stored
+  code up — a lookup finds nothing for a code missing from `States` and lets the
+  miscoding through. Longest-name-first matching, or every West Virginia row
+  mis-derives as Virginia.
+  **Two allowlists that will look like bugs later.** The three keyless `Orgs` are
+  pinned by record id (two have whitespace in `orgName`); a *fourth* blank is an
+  ERROR. And `Facilities` legitimately carries 41 territory/DC codes — PR, DC, FM,
+  VI, MP, MH, GU, AS, PW — because it was seeded by hand from a wider source than the
+  RCJ feed, so territory codes there are silent and elsewhere are a WARN. Note `VI`
+  is both a legitimate Facilities value and the historical Virginia bug value; the
+  name layer is what tells them apart.
+  Not wired into `run_shortlist_weekly.sh`. Running post-sync makes exit 1 a signal,
+  not prevention — the data is already written. Gating the shortlist run on it is the
+  obvious next step and is where blocking would actually prevent something.
 - **RCJ published Oregon and Alaska rosters on 2026-08-24/25**: 143 OR and 142 AK
   awards, all FY2026, $252M combined. Verified genuinely new — zero of them match an
   existing (awardeeName, federalAmount) pair, so this is not the regenerated-id
