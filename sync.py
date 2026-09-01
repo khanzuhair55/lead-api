@@ -62,11 +62,58 @@ RCJ_HEADERS = {
     "User-Agent": "airotone-sync/1.0",
 }
 
+# ── HTTP helpers ──────────────────────────────────────────────────────────────
+
+def http_get_with_retry(
+    url: str,
+    *,
+    headers: dict,
+    params: dict | None = None,
+    timeout: int = 30,
+    attempts: int = 3,
+    label: str = "request",
+) -> requests.Response:
+    """GET with a few retries, for the two endpoints pyairtable doesn't cover.
+
+    Airtable writes go through pyairtable, which already retries (total=5,
+    backoff_factor=0.1). These two bare GETs — the RCJ pull and the Airtable meta
+    API preflight — had nothing, and on 2026-09-01 the preflight took a 30s read
+    timeout from Airtable and killed the whole nightly run before its first write.
+
+    Only transport errors and 5xx are retried. A 4xx is a real answer and must stay
+    loud — notably RCJ's edge 403 on a default User-Agent (see RCJ_HEADERS above),
+    which three silent attempts would only obscure.
+    """
+    last_exc: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            r = requests.get(url, headers=headers, params=params, timeout=timeout)
+            if r.status_code >= 500 and attempt < attempts:
+                reason = f"HTTP {r.status_code}"
+            else:
+                return r
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last_exc = exc
+            if attempt == attempts:
+                break
+            reason = type(exc).__name__
+
+        # Printed, not swallowed: a stall that recovered still needs to be visible
+        # in sync.log, or the retry becomes its own silent failure.
+        delay = 2 ** attempt
+        print(f"  … {label} failed ({reason}); retry {attempt + 1}/{attempts} in {delay}s")
+        time.sleep(delay)
+
+    if last_exc is not None:
+        raise last_exc
+    return r
+
+
 # ── RCJ fetch helpers ─────────────────────────────────────────────────────────
 
 def rcj_get(path: str, params: dict | None = None) -> dict:
     url = f"{RCJ_BASE}{path}"
-    r = requests.get(url, headers=RCJ_HEADERS, params=params, timeout=30)
+    r = http_get_with_retry(url, headers=RCJ_HEADERS, params=params, label=f"RCJ {path}")
     r.raise_for_status()
     return r.json()
 
@@ -337,10 +384,10 @@ def preflight_schema_check() -> None:
     Opportunities and Events quietly stale for three days. Checking the whole payload
     up front turns that into one readable line and no partial write.
     """
-    r = requests.get(
+    r = http_get_with_retry(
         f"https://api.airtable.com/v0/meta/bases/{AIRTABLE_BASE_ID}/tables",
         headers={"Authorization": f"Bearer {AIRTABLE_TOKEN}"},
-        timeout=30,
+        label="schema check",
     )
     r.raise_for_status()
     live = {t["name"]: [f["name"] for f in t["fields"]] for t in r.json()["tables"]}
@@ -508,7 +555,11 @@ def upsert_table(
 # ── main ──────────────────────────────────────────────────────────────────────
 
 def run_sync():
-    at = AirtableApi(AIRTABLE_TOKEN)
+    # timeout is (connect, read). pyairtable defaults to None — no timeout at all —
+    # so a stalled write would hang the cron run forever with nothing in the log.
+    # retry_strategy is left at its default (total=5, backoff 0.1, retries 429s and
+    # read errors); adding our own on top would double-retry.
+    at = AirtableApi(AIRTABLE_TOKEN, timeout=(10, 30))
     base = at.base(AIRTABLE_BASE_ID)
 
     states_tbl       = base.table("States")
