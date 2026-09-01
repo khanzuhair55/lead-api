@@ -669,6 +669,33 @@ def run_sync():
     }
 
 
+def run_health_checks() -> str:
+    """Run the value-level base health checks after a completed sync.
+
+    Called from here rather than from a cron wrapper because cron runs sync.py
+    directly, and the crontab cannot be edited from the automation environment
+    (/var/at/tabs is root-only). Hanging the checks off the end of the sync is what
+    actually gets them scheduled nightly.
+
+    Never raises: the sync has already finished and written its state by this point,
+    and a checker problem must not retroactively turn a good sync into a failed one.
+    """
+    try:
+        import check_base_health
+    except Exception as exc:                                # noqa: BLE001
+        print(f"\n! base health checks unavailable: {exc}")
+        return "SKIPPED"
+
+    try:
+        status, _ = check_base_health.run()
+        if check_base_health.commit_report():
+            print("  ✓ committed data/base-health.md")
+        return status
+    except Exception as exc:                                # noqa: BLE001
+        print(f"\n! base health checks failed to run: {exc}")
+        return "SKIPPED"
+
+
 def run_idempotency_check():
     """Run sync twice and verify row counts are identical."""
     print("\n" + "=" * 60)
@@ -705,3 +732,12 @@ if __name__ == "__main__":
         run_idempotency_check()
     else:
         run_sync()
+        # --no-health-check skips this; the checks are read-only and take ~10s, so
+        # the flag is for debugging the sync in isolation, not routine use.
+        if "--no-health-check" not in sys.argv:
+            health = run_health_checks()
+            # The sync itself succeeded — that is what this exit status reports. A
+            # structural problem in the base is surfaced loudly and in the committed
+            # report, but it does not rewrite the sync's own outcome.
+            if health == "ERROR":
+                print("\nBase health reported ERROR — see data/base-health.md.")
