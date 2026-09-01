@@ -262,6 +262,12 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `backfill_org_keys.py` — one-time `Orgs.orgKeys` seeding (idempotent; `--apply` to write)
 - `merge_orgs.py` — applies a reviewed Orgs merge plan, then deletes the absorbed
   records (dry run by default; `--apply` to write, backing up every deletion first)
+- `prune_awards.py` — deletes Award records RCJ has reissued under a new id
+  (`--generate` to derive the plan, dry run by default, `--apply` to delete). Selects
+  on *positive supersession*, never absence: RCJ's award count swings by hundreds
+  within a day, so a record missing from one pull is not evidence it is dead.
+  `--states` defaults to `AK` — the only state whose supersession has been reviewed —
+  see `data/award-prune-review-2026-08-31.md` before widening it
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
 - `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
 - `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts

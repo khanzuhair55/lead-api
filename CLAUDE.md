@@ -165,8 +165,14 @@ that got all the way through.
   *does* return". Given the volatility above, absence from one pull means nothing — an
   award missing at 07:00 can be back by 18:00, and pruning on a single snapshot would
   delete live records that the next sync then recreates. Deletion is irreversible, so
-  **ask before pruning anything** — `merge_orgs.py` is the model: reviewed plan file,
-  dry run, backup, then apply.
+  **ask before pruning anything**. `prune_awards.py` now implements this: 152 Alaska
+  records staged in `data/award-prune-plan-2026-08-31.json`.
+  **Its `--states` default of `AK` is load-bearing, not a convenience.** Matching on
+  balanced counts alone also flags 17 records in MI/CA/PA/KS/MO/OK — and one of them is
+  the OHCA $800,000 pair that `sync.py` documents as deliberately *not* a duplicate
+  (a community care referral platform and a maternal remote-monitoring award that merely
+  share an amount). Pruning those would delete a live record. Read
+  `data/award-prune-review-2026-08-31.md` before widening `--states`.
 - `fitScore`, `connectorValue`, `rhtpLane` on the Orgs table are TODO and now
   arguably dead: the BD scoring logic they were meant to hold ended up in
   `shortlist_criteria.py` / `shortlist_leads.py` instead. Decide whether to
