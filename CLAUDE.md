@@ -93,8 +93,13 @@ that got all the way through.
   signal — that is how the 49 groups were found). Agreed 2026-08-24, deliberately
   deferred.
 - **Value-level base health checks are BUILT (2026-09-01).** `check_base_health.py`
-  runs after each nightly sync via `run_sync_nightly.sh`, which replaced the bare
-  `python sync.py` crontab entry. Read-only; report in `data/base-health.md`
+  runs after each nightly sync, called from the end of `sync.py` itself. **There is no
+  cron wrapper and the crontab is unchanged** — `/var/at/tabs` is root-only, so the
+  crontab cannot be edited from the automation environment; hanging the checks off the
+  end of the sync is what actually schedules them. `--no-health-check` skips them.
+  They never change the sync's exit status: the sync has already written
+  `sync_state.json` by then, and a checker problem must not retroactively turn a good
+  sync into a failed one. Read-only; report in `data/base-health.md`
   (committed on change), comparison point in `data/base-health-baseline.json`
   (refresh only via `--update-baseline`, never automatically — a self-updating
   baseline absorbs the drift it exists to detect).
@@ -119,7 +124,7 @@ that got all the way through.
   RCJ feed, so territory codes there are silent and elsewhere are a WARN. Note `VI`
   is both a legitimate Facilities value and the historical Virginia bug value; the
   name layer is what tells them apart.
-  Not wired into `run_shortlist_weekly.sh`. Running post-sync makes exit 1 a signal,
+  Not wired into `run_shortlist_weekly.sh`. Running post-sync makes an ERROR a signal,
   not prevention — the data is already written. Gating the shortlist run on it is the
   obvious next step and is where blocking would actually prevent something.
 - **RCJ published Oregon and Alaska rosters on 2026-08-24/25**: 143 OR and 142 AK

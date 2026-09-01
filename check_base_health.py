@@ -20,6 +20,7 @@ Read-only. This script never writes to Airtable.
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -428,10 +429,14 @@ def write_report(findings: list[Finding], rates: dict, counts: dict, status: str
 
 # ── main ──────────────────────────────────────────────────────────────────────
 
-def main() -> None:
-    update_baseline = "--update-baseline" in sys.argv
-    quiet = "--quiet" in sys.argv
+def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
+    """Load, check, write the report. Returns (status, findings) — never exits.
 
+    Split out of main() so sync.py can call it at the end of the nightly run. That is
+    how the checks are actually scheduled: cron runs sync.py, sync.py runs this. The
+    caller decides what a failure means, because the sync's own exit status has to
+    stay meaningful on its own terms.
+    """
     print("=" * 60)
     print("Airotone — base health")
     print(f"Started: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
@@ -488,8 +493,48 @@ def main() -> None:
     print("=" * 60)
 
     if errors:
-        print("\nStructural problems block the run — the base can no longer be joined")
-        print("or updated correctly. Fix these by hand before the next shortlist run.")
+        print("\nStructural problems — the base can no longer be joined or updated")
+        print("correctly. Fix these by hand before the next shortlist run.")
+
+    return status, findings
+
+
+def commit_report() -> bool:
+    """Commit data/base-health.md if it changed. Commit only — never push.
+
+    `git status --porcelain`, not `git diff`: diff reports no change for a file git is
+    not yet tracking, which would silently skip the very first report.
+    """
+    rel = os.path.relpath(REPORT_PATH, HERE)
+    try:
+        changed = subprocess.run(["git", "status", "--porcelain", "--", rel],
+                                 cwd=HERE, capture_output=True, text=True, timeout=30)
+        if not changed.stdout.strip():
+            return False
+        status_line = ""
+        with open(REPORT_PATH) as f:
+            for line in f:
+                if line.startswith("**Status:**"):
+                    status_line = line.replace("**Status:**", "").strip()
+                    break
+        subprocess.run(["git", "add", rel], cwd=HERE, check=True, timeout=30)
+        subprocess.run(
+            ["git", "commit", "-m",
+             f"Base health {datetime.now().strftime('%Y-%m-%d')}: {status_line or 'updated'}"],
+            cwd=HERE, check=True, capture_output=True, timeout=30)
+        return True
+    except (subprocess.SubprocessError, OSError) as exc:
+        # Never let a git problem take down a sync that otherwise succeeded.
+        print(f"  ! could not commit {rel}: {exc}")
+        return False
+
+
+def main() -> None:
+    status, _ = run(update_baseline="--update-baseline" in sys.argv,
+                    quiet="--quiet" in sys.argv)
+    if commit_report():
+        print(f"  ✓ committed {os.path.relpath(REPORT_PATH, HERE)}")
+    if status == ERROR:
         sys.exit(1)
 
 

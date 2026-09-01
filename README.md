@@ -62,7 +62,7 @@ writes to Airtable):
 ```
 python check_base_health.py
 ```
-This is what the nightly wrapper runs after each sync. It has two tiers: **ERROR** for
+`sync.py` runs this itself at the end of each nightly sync. It has two tiers: **ERROR** for
 structural damage — a state code that is neither a `States.code` nor a known territory,
 a state code that disagrees with the row's own name, an unexpected blank match key, a
 table that has collapsed, `States` not at 51 rows — which exits 1; and **WARN** for
@@ -71,7 +71,7 @@ exits 0. The split is deliberate: 12% of awards arriving with an empty `activity
 upstream reality that cannot be fixed from here, and halting the pipeline nightly over a
 condition with no local remedy is worse than the condition.
 
-Findings go to [`data/base-health.md`](data/base-health.md), which the wrapper commits
+Findings go to [`data/base-health.md`](data/base-health.md), which is committed
 when it changes, so drift is legible in `git log` rather than buried in `sync.log`.
 
 Null rates and row counts are compared against `data/base-health-baseline.json`. Refresh
@@ -238,13 +238,18 @@ prints a per-table delta
 The recurring loop — `sync.py` runs nightly via cron, and `shortlist_leads.py` runs
 weekly via cron using [`run_shortlist_weekly.sh`](run_shortlist_weekly.sh):
 ```
-0 2 * * *  cd "…/airo api" && ./run_sync_nightly.sh >> sync.log 2>&1
+0 2 * * *  cd "…/airo api" && python sync.py >> sync.log 2>&1
 0 3 * * 1  cd "…/airo api" && ./run_shortlist_weekly.sh >> shortlist.log 2>&1
 ```
-The nightly wrapper runs `sync.py`, then `check_base_health.py`, then commits
-`data/base-health.md` if it changed. It deliberately does not use `set -e`: the health
-check must run and record the state even when the sync fails, and a sync failure still
-becomes the script's exit status, since it is the earlier and more serious signal.
+`sync.py` runs `check_base_health.py` itself once the sync finishes, then commits
+`data/base-health.md` if it changed — so the checks are scheduled by the existing
+nightly entry, with no wrapper and no crontab change. `--no-health-check` skips them
+when debugging the sync in isolation.
+
+The checks never change the sync's exit status. By the time they run the sync has
+already finished and written `sync_state.json`, so a checker problem must not
+retroactively turn a good sync into a failed one; a structural ERROR is surfaced
+loudly in the log and in the committed report instead.
 Monday 3am, an hour after that night's sync, so shortlisting always scores the
 week's freshest data. The wrapper runs `shortlist_leads.py`, and if
 `data/leads-shortlist.md` changed, commits it (never pushes) with the per-table
@@ -311,8 +316,6 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `check_base_health.py` — value-level base health checks: state-code shape/membership/
   name-agreement, blank or duplicated match keys, row-count movement, and null rates on
   scoring fields. Read-only; `--update-baseline` to re-record the comparison point
-- `run_sync_nightly.sh` — cron wrapper: runs `sync.py`, then `check_base_health.py`,
-  then commits `data/base-health.md` if it changed
 - `data/base-health.md` — generated health report, rewritten on every run
 - `data/base-health-baseline.json` — recorded null rates and row counts the checks
   compare against; updated only via `--update-baseline`
