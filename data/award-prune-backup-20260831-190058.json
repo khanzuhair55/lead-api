@@ -1,0 +1,1982 @@
+{
+  "created": "2026-08-31T19:00:58.929296",
+  "plan": "award-prune-plan-2026-08-31.json",
+  "deleted": [
+    {
+      "id": "recl26MVFdGoY426V",
+      "createdTime": "2026-08-29T07:00:31.000Z",
+      "fields": {
+        "federalAmount": 248622,
+        "awardeeName": "AK Child & Family",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2026",
+        "programDescription": "Implements integrated technology solutions to strengthen behavioral health documentation, care coordination, workforce management, and communication for children, youth, and families across rural and remote Alaska.",
+        "id": "496658e5-ed23-4241-9c28-d71668932edc",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec2QL0h5XE4Mc9NX",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 919975,
+        "awardeeName": "Alaska Academy of Family Physicians",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Rural and Frontier point-of-are ultrasound Initiative — Bethel Census Area; Dillingham Census Area; Lake and Peninsula Borough; Yukon-Koyukuk Census Area — Family medicine or primary care; Non-Profit, Social Service, or Community Based Organization",
+        "id": "66e58ca8-3d4c-4898-976b-be14cf2d3c2e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recBnl6tK76qbezPs",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 100253.18,
+        "awardeeName": "Alaska Addiction Rehabilitation Services",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Electronic Medical Record Implementation — Matanuska-Susitna Borough — Behavioral health/substance use disorder treatment; Non-Profit, Social Service, or Community Based Organization",
+        "id": "57b7c8b6-ef7f-41b7-9b6e-9a4b0532f24e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reckiH3HPSQMvUMWK",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 1570650,
+        "awardeeName": "Alaska Association on Developmental Disabilities",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "The Road Home: Intensive Care and Community Integration for Alaskans with Complex Needs — Statewide — Association",
+        "id": "49851a0e-1c7e-47ea-8d76-a64296577227",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec6D5EJj8KdgOuuo",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 2129485,
+        "awardeeName": "Alaska Association on Developmental Disabilities",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Alaska's Rural Disability Workforce and Support System — Statewide — Association",
+        "id": "784d6ed7-df73-4b5b-94e2-1b71cc3f2739",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFQ8MPEip2rkfX0",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 1000000,
+        "awardeeName": "Alaska Behavioral Health",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Fairbanks Crisis Stabilization Center Development and Implementation — Denali Borough; Fairbanks North Star Borough; Southeast Fairbanks Census Area — Behavioral health/substance use disorder treatment; Emergency Medical Services; Non-Profit, Social Service, or Community Based Organization",
+        "id": "f160ddf2-4a37-4f61-a460-73aaac7f29e6",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec6qjhlCsGqdA23c",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 219343,
+        "awardeeName": "Alaska Behavioral Health",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Patient Portal and HIE Integration — Statewide — Behavioral health/substance use disorder treatment; Family medicine or primary care; Non-Profit, Social Service, or Community Based Organization",
+        "id": "befcf2ee-9a82-4eaa-9e66-bd85f99a4370",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec42etU8Au5icEpU",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 422500,
+        "awardeeName": "Alaska Behavioral Health",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Behavioral Health Workforce Development, Clinical Internship Program — Statewide — Behavioral health/substance use disorder treatment; Emergency Medical Services; Family medicine or primary care; Non-Profit, Social Service, or Community Based Organization",
+        "id": "7f2819da-4d2a-49bb-ab5d-41926d4195d9",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recHlqe8hIzz8hrYp",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 593100,
+        "awardeeName": "Alaska Behavioral Health",
+        "activityType": "Health Care Access",
+        "fiscalYear": "FY2026",
+        "programDescription": "Alaska Seeds of Change Model Expansion for Behavioral Health Engagement — Anchorage (Municipality) — Behavioral health/SUD; Non-Profit",
+        "id": "490c345a-31ff-4db7-b0d2-3b900c6f2401",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recpdtrFlAOxWz0nO",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 296179.86,
+        "awardeeName": "Alaska Behavioral Health Association",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Behavioral Health Supervisor Academy Implementation Initiative — Statewide — Association",
+        "id": "9827d86d-844c-4315-97ad-959c3cda10f7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recusVz0fbNGaWEa5",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 510307.3,
+        "awardeeName": "Alaska Behavioral Health Association",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Rural Routine Outcome Monitoring & Measurement-Informed Care Initiative — Statewide — Association",
+        "id": "bcd685f2-1b16-41a9-bc86-3c47e9bb41ad",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recLhQ2t5EhjFVdyv",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 507909.94,
+        "awardeeName": "Alaska Center for Children and Adults",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Community Pathways — Bethel Census Area; Copper River Census Area; Denali Borough; Fairbanks North Star Borough; Hoonah-Angoon Census Area; Nome Census Area; North Slope Borough; Northwest Arctic Borough; Southeast Fairbanks Census Area — Non-Profit, Social Service, or Community Based Organization",
+        "id": "d6c23132-f9bc-4609-9af2-ae0cfc235f15",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recda9WVgqxapCBCT",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 1090860.21,
+        "awardeeName": "Alaska Coalition on Housing and Homelessness",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Update of the Alaska Homeless Management Information System for Data Sharing with the Department of Health — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "f9cdef6a-c459-41ff-b8bc-2ffba2bee376",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recT0yhDarR6FtHjs",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 317111,
+        "awardeeName": "Alaska Eating Disorders Alliance",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Eating Disorders Workforce Development and Interdisciplinary Training Infrastructure Initiative — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "aae66235-51df-43c0-81a5-b466d0fb483e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recyB9rc0pst8ijqu",
+      "createdTime": "2026-08-25T00:03:48.000Z",
+      "fields": {
+        "federalAmount": 383737,
+        "awardeeName": "Alaska Eating Disorders Alliance",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Alaska’s Eating Disorders Continuum of Care — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "b4dcc901-5601-453c-b1cf-1553e7c0a9d2",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recDkTQ1MHHLbWPN6",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 249958.4,
+        "awardeeName": "Alaska Hospital & Healthcare Association",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Development of an Alaska Nursing Workforce Center — Anchorage (Municipality); Bethel Census Area; Bristol Bay Borough; Chugach Census Area; Dillingham Census Area; Fairbanks North Star Borough; Hoonah-Angoon Census Area; Juneau (City and Borough); Kenai Peninsula Borough; Ketchikan Gateway Borough; Kodiak Island Borough; Matanuska-Susitna Borough; Nome Census Area; North Slope Borough; Northwest Arctic Borough; Petersburg Borough; Sitka (City and Borough); Wrangell (City and Borough); Yukon-Koyukuk Census Area — Association",
+        "id": "41c0cee5-c560-4276-9193-6e8dfe01d763",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reclfVy6AIODPV7nQ",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 358271.87,
+        "awardeeName": "Alaska Hospital & Healthcare Association",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Essential Obstetric Skill Sustainability: A Rural Alaska Simulation Initiative — Statewide — Association",
+        "id": "7e99f5b3-f263-47e5-896c-6bdd23f1b30d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recb6kUhN13nCClkz",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 2000000,
+        "awardeeName": "Alaska Housing Finance Corporation",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Healthcare Workforce Housing Catalyst — Aleutians East Borough; Aleutians West Census Area; Bethel Census Area; Bristol Bay Borough; Chugach Census Area; Copper River Census Area; Denali Borough; Dillingham Census Area; Haines Borough; Hoonah-Angoon Census Area; Kenai Peninsula Borough; Ketchikan Gateway Borough; Kodiak Island Borough; Kusilvak Census Area; Lake and Peninsula Borough; Nome Census Area; North Slope Borough; Northwest Arctic Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Sitka (City and Borough); Skagway (Municipality); Southeast Fairbanks Census Area; Wrangell (City and Borough); Yakutat (City and Borough); Yukon-Koyukuk Census Area — Public Corporation",
+        "id": "51f72694-1c86-4075-8b4c-d84e5b40b069",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recbfBqZyfeCZX18X",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 1557975,
+        "awardeeName": "Alaska Jewish Campus",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Friendship Circle All-Inclusive Early Childhood Play Center & Programming — Anchorage (Municipality) — Non-Profit, Social Service, or Community Based Organization",
+        "id": "faa8c947-c2e6-4d77-8223-a160f59f2eef",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recdfnTvyBAOpNeFf",
+      "createdTime": "2026-08-29T07:00:31.000Z",
+      "fields": {
+        "federalAmount": 226546.03,
+        "awardeeName": "Alaska Literacy Program Inc",
+        "activityType": "WORKFORCE",
+        "fiscalYear": "2026",
+        "programDescription": "Expands the Health Education and Supportive Services program through pre-apprenticeship healthcare training and community health education to address healthcare workforce shortages and low health literacy across rural Alaska.",
+        "id": "7322b716-5f6b-456a-bff8-be77e4e7b37f",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recWDofBuTncKgXP4",
+      "createdTime": "2026-08-29T07:00:31.000Z",
+      "fields": {
+        "federalAmount": 1603406,
+        "awardeeName": "Alaska Native Tribal Health Consortium",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2026",
+        "programDescription": "Implements a health system-wide bed capacity management initiative using Cerner’s Bed Capacity Management Module to improve patient flow and care coordination for rural and underserved populations.",
+        "id": "082e3674-a079-42ca-a48a-1cde11f9a0dd",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recvFcDEX5LXxFe0J",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 295994,
+        "awardeeName": "Alaska Native Tribal Health Consortium",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "ANTHC-UW Emergency Medicine Residency and Faculty Strengthening Program — Statewide — Behavioral health/substance use disorder treatment; Clinic; Hospital (all types); Maternal health; Pharmacy; Specialist; Tribal Health Organization",
+        "id": "7b028713-ba29-4a53-82d3-8b0f1474681c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recIrSm0iPZjUQ2KV",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 638858,
+        "awardeeName": "Alaska Native Tribal Health Consortium",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Compatibility Assessment for Wireless Wearable Technology for Continuous Vital Sign Monitoring — Statewide — Non-Profit, Social Service, or Community Based Organization; Tribal Health Organization",
+        "id": "25853dd0-4ee7-424e-940d-f11d81efab01",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recQewxyTmcAb5ZeI",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 862939,
+        "awardeeName": "Alaska Primary Care Association",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Community Health Led Medicaid Value Initiative — Anchorage (Municipality); Denali Borough; Kenai Peninsula Borough; Kodiak Island Borough; Matanuska-Susitna Borough — Association",
+        "id": "bb8d17c8-bc0e-4c4a-a7af-ea612f11b9a7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recuSoPueqN08dxuP",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 300000,
+        "awardeeName": "Alaska Psychiatric Institute, Department of Family & Community Services",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Psychiatric Institute Electronic Medical Record (EMR) Improvements — Statewide — State Agency",
+        "id": "4b85203e-89b0-4b70-ad40-aafe86942b60",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recW5aVFqB9nok9nU",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 3156626,
+        "awardeeName": "Alaska Stroke Coalition",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Statewide Deployment of Clinical AI Decision Support Network Across Alaska Hospitals — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "005e2d8a-17c7-4155-9dab-cfa443debeb3",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reclQpr7Lsyw8DSig",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 242531.68,
+        "awardeeName": "Aleutian Pribilof Islands Association",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Rural Care Coordination through Expansion of Community Health Worker and Social Work Services — Aleutians West Census Area — Clinic; Emergency Medical Services; Family medicine or primary care; Tribal Health Organization",
+        "id": "b3c3a829-645c-46b5-8226-332659939c9c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recOyINDo6m3nRMY4",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 249806.42,
+        "awardeeName": "Aleutian Pribilof Islands Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "APIA Facility Renovation and Community Wellness Enhancement (Anchorage and Unalaska) — Aleutians West Census Area — Tribal Health Organization",
+        "id": "8acde0dc-ad60-46c9-84a3-b0fb2fcceb60",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recSBy45fEvUeGbrj",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 79141,
+        "awardeeName": "Aleutian Pribilof Islands Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening APIA Rural Diagnostic Capacity through Laboratory Expansion — Aleutians West Census Area — Clinic; Family medicine or primary care; Federally qualified health center; Tribal Health Organization",
+        "id": "628b15a6-bea3-4f54-80f2-874c4be757ae",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recYzVKkaONfF28Id",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 221801.8,
+        "awardeeName": "All Alaska Pediatric Partnership",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "All Alaska Pediatric Partnership: Readiness for a Coordinated Pediatric System of Care — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "ad52cc41-f909-45dc-aa12-df4686259c7e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recKHIjjkU6NmaSOf",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 374051.38,
+        "awardeeName": "Alzheimer's Resource of Alaska",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Statewide Client Management System for ADRD, Care Coordination, and Reimbursement Infrastructure — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "36d2d1eb-e14d-4b21-ac2a-373fd81c8550",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recfCQsAzkrMDz0c1",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 2000000,
+        "awardeeName": "Arctic Slope Native Association",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Center for Supporting Healthy Families Project — North Slope Borough — Clinic; Dental; Emergency Medical Services; Family medicine or primary care; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "c2cc3b22-11d4-440e-978d-88f0b75815bb",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recnnVTjYbTGh67Ti",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 2000000,
+        "awardeeName": "Arctic Slope Native Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Surgical Suite Renovation — North Slope Borough — Emergency Medical Services; Family medicine or primary care; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "e9979043-986b-4b0f-81de-335fcb645948",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recS8b4vZ5PWIfA4L",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Arctic Slope Native Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Community Alcohol and Other Drug Abuse Health Assessment & Planning — North Slope Borough — Tribal Health Organization",
+        "id": "b04ec30b-8b22-4ea3-a96d-3844351c8191",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recbzQXSXWNXE1gD1",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Arctic Slope Native Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Virtual Intensive Care Unit Project — North Slope Borough — Clinic; Dental; Emergency Medical Services; Family medicine or primary care; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "81bbe8ee-3fc9-4aab-8635-a3872d37631f",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec4hW2mTKndMOInn",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 62625,
+        "awardeeName": "Arete Family Care",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Point of Care Ultrasound & PACS System — Anchorage (Municipality) — Family medicine or primary care",
+        "id": "4f7fb3e4-e8f0-41b6-ac6f-c17cf4d62eac",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec8L4Jx9BhcFWWL1",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 341943,
+        "awardeeName": "Bartlett Regional Hospital",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Bartlett Secure Communication Expansion — Haines Borough; Hoonah-Angoon Census Area; Juneau (City and Borough); Ketchikan Gateway Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Sitka (City and Borough); Skagway (Municipality); Wrangell (City and Borough); Yakutat (City and Borough) — Behavioral health/substance use disorder treatment; Clinic; Emergency Medical Services; Family medicine or primary care; Home-and-community-based services provider; Hospital (all types); Local government; Maternal health; Other health care provider; Pharmacy; Specialist",
+        "id": "42fc18a5-b7e7-48b0-92b9-d4cffb705348",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recUQ2P0JMwmDrvwE",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 678460,
+        "awardeeName": "Brave Heart Maternity Home",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Brave Heart Maternity Home - Strengthening Alaska’s Healthy Beginnings — Anchorage (Municipality); Matanuska-Susitna Borough — Maternal health; Non-Profit, Social Service, or Community Based Organization",
+        "id": "ba74c3ea-6545-4fb1-8ef2-6acba8d0ebcc",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recxtfsIkoWGVWhdx",
+      "createdTime": "2026-08-29T07:00:31.000Z",
+      "fields": {
+        "federalAmount": 292246.28,
+        "awardeeName": "Bristol Bay Native Association",
+        "activityType": "POPULATION_HEALTH",
+        "fiscalYear": "2026",
+        "programDescription": "Builds a coordinated, culturally grounded maternal health support system to provide outreach and perinatal support in the Bristol Bay region, focusing on Alaska Native families in rural communities.",
+        "id": "afa9886f-cb7a-43e1-9e24-27227c445576",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec69vyOhIhJ1FZ7r",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 250000,
+        "awardeeName": "Camai CHC",
+        "activityType": "Health Care Access",
+        "fiscalYear": "FY2026",
+        "programDescription": "Bristol Bay Regional Specialty Care Hub Transformation Project — Bristol Bay Borough — FQHC",
+        "id": "ef8ea311-7c2d-40ed-943a-467bc02c6bde",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rechD5djdN6sZePCB",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 109500,
+        "awardeeName": "Cancer Connection",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "FY2026",
+        "programDescription": "Southeast Alaska Cancer Care Support Network — Haines/Hoonah-Angoon/Juneau/Ketchikan Gateway/Petersburg/Prince of Wales-Hyder/Sitka/Skagway/Wrangell — Non-Profit",
+        "id": "6fd39cd9-8d6b-4d44-91b3-a2725ac653a2",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recsGuOTs6v7IJm9p",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 993347.45,
+        "awardeeName": "Cartwheel Health Services",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Project HEARTH: Health & Education Advancement through Rural Telehealth Hubs — Bristol Bay Borough; Dillingham Census Area; Fairbanks North Star Borough; Lake and Peninsula Borough — Behavioral health/substance use disorder treatment; Organizations providing health technology solutions; Other vendors partnering with an Alaska healthcare or community organization; Specialist",
+        "id": "7b5458b1-6e9c-4b2b-b5f9-97be9f59b4e7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recbCb2bK2SEwJ45a",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 820093.65,
+        "awardeeName": "Catholic Social Services Brother Francis Shelter Clare House",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Closing the Gap: Rural Health Care Transitions for Medically Fragile Alaskans — Anchorage (Municipality); Matanuska-Susitna Borough — Non-Profit, Social Service, or Community Based Organization",
+        "id": "3e91a6fb-5f53-4665-9bb4-cdad54091549",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec0sQoAXGVifEXJx",
+      "createdTime": "2026-08-29T07:00:31.000Z",
+      "fields": {
+        "federalAmount": 1950030,
+        "awardeeName": "Central Peninsula General Hospital",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2026",
+        "programDescription": "Invests in digital health infrastructure including documentation improvement, telehealth, and cybersecurity to expand access, reduce workload, and improve care coordination for the Kenai Peninsula’s rural population.",
+        "id": "e6de5f57-57cd-413d-a459-7292e152ce98",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recp0pN7B5pNm2yiD",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 246050,
+        "awardeeName": "Christian Health Associates",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding the Healthy Smiles Forever Model of On-site Oral Healthcare to Rural Long Term Care Facilities — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "c6ffcf8b-fe99-47ee-abed-fc07b4a09789",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reclPq4ZpyyPcWeNS",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 2016025,
+        "awardeeName": "Chugachmiut",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding Rural Access to Comprehensive Behavioral Health Services — Chugach Census Area; Kenai Peninsula Borough — Behavioral health/substance use disorder treatment; Tribal Health Organization",
+        "id": "a27b2b7f-a82e-4f8e-9e9f-b938521ee9ab",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recgusSvHcTUQbgtc",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 259820.8,
+        "awardeeName": "Chugachmiut",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Rural Alaska Dental Access Through In-Clinic Digital Dentistry — Chugach Census Area; Kenai Peninsula Borough — Dental; Tribal Health Organization",
+        "id": "dade5758-3e2d-46f7-92be-9324787c9c56",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recm4THwDP9YRRltn",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 67290.33,
+        "awardeeName": "Chugachmiut",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Rural Dental Care with Advanced 3D Imaging — Chugach Census Area; Kenai Peninsula Borough — Dental; Tribal Health Organization",
+        "id": "800a42f6-18bf-41de-847c-0df45ecbc081",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rece2HrFXySycY71e",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 76554,
+        "awardeeName": "City and Borough of Juneau",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Community Health Data and Billing Infrastructure — Juneau (City and Borough) — Local Government",
+        "id": "c49a1447-37b4-4e69-9fa9-82b7dadda3aa",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rectDs3KMQRNNZUsU",
+      "createdTime": "2026-08-25T00:03:49.000Z",
+      "fields": {
+        "federalAmount": 110500,
+        "awardeeName": "City of Aleknagik",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Aleknagik Rural Health Access Strategic Plan — Dillingham Census Area — Local Government",
+        "id": "87b9288c-6aa7-42b2-a6d4-9204d7bb5b83",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recwRyOwzLT9SGnrr",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 209237.62,
+        "awardeeName": "City of Bethel",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "New EKG Monitors  — Bethel Census Area — Local government",
+        "id": "62627cc6-6eb3-49b8-8c67-ec9718cf21da",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recLAlRKWnD8gJN3w",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 225852,
+        "awardeeName": "City of Togiak",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Togiak Family Resource Center Renovation: Jake's Place Satellite Facility and Community Wellness Center — Dillingham Census Area — Local government",
+        "id": "522149b9-f9b9-4b9d-8caf-4242a05b802e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec2TxXGmXgrhBazH",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 244568,
+        "awardeeName": "Community Connections",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Grow Your Own Behavioral Health Workforce and Training Supports — Ketchikan Gateway Borough; Prince of Wales-Hyder Census Area — Behavioral health/substance use disorder treatment; Non-Profit, Social Service, or Community Based Organization",
+        "id": "d35f19ef-924b-4071-a414-6455efcf749c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recb9RI3jlbYZCrNJ",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 1291355,
+        "awardeeName": "Cordova Community Medical Center",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Pharmacy Transformation: Safe Compounding, Automated Dispensing, and Infusion Care — Chugach Census Area — Hospital (all types); Pharmacy",
+        "id": "ace5e74e-9bee-4ecb-a78f-348990ff7c70",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec2XxbRAHAZCBjBa",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 370511.6,
+        "awardeeName": "Council of Athabascan Tribal Governments",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Growing Health in the Yukon Flats: SDPI Expansion for Food Security, Community Wellness, and Diabetes Prevention — Yukon-Koyukuk Census Area — Federally qualified health center; Non-Profit, Social Service, or Community Based Organization; Tribal Health Organization",
+        "id": "0adb5a9f-25cb-4a6e-bf7b-c8729085f2a5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recTRbH2EdwNPzhnz",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 43000,
+        "awardeeName": "Denali Insight LLC",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Nenana Community Health & Wellness Strategic Planning Initiative — Yukon-Koyukuk Census Area — Vendor Partnering with an Alaska Organization",
+        "id": "7e225e6b-8162-4776-918e-f8ea3a73c358",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recPhUztfCRs9houQ",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 242000,
+        "awardeeName": "Department of Corrections",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Engaging in the Health Information System to Improve Care Coordination for Rural Alaskans  — Statewide — State Agency",
+        "id": "273b230c-9c51-4af0-87f4-e146545d68e1",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recuHJFJcuaBG40Ip",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 3882015.88,
+        "awardeeName": "Department of Corrections",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Alaska’s Correctional Health System Through Virtual Care — Statewide — State Agency",
+        "id": "79b4ef5a-7e10-4bd9-80a1-ebf017eddad2",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recmhQF41qrDX3own",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 4272636,
+        "awardeeName": "Department of Education & Early Development",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska School District Healthcare Programs of Study   — Statewide — State agency",
+        "id": "d81c97ab-2b2e-4b91-aaa1-b5998978aa70",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recLevoJLRTOgsqXA",
+      "createdTime": "2026-08-25T00:03:50.000Z",
+      "fields": {
+        "federalAmount": 1150000,
+        "awardeeName": "Department of Education and Early Development",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Presidential Physical Fitness Testing (APPFT) — Statewide — State Agency",
+        "id": "d62e8229-827d-4a53-99a2-bcc740b27f51",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recsNWvqXvi90REtl",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 132300,
+        "awardeeName": "Division of Health Care Services, Department of Health",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Real-Time Digital Access for Applicants to the Alaska Background Check Program — Statewide — State agency",
+        "id": "8d171c0c-648d-4f2e-bd9c-4c80e213f755",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recxAISaoDVsBJHBN",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 180000,
+        "awardeeName": "Division of Juvenile Justice, Department of Family & Community Services",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Division of Juvenile Justice (DJJ) Electronic Health Record  — Statewide — State Agency",
+        "id": "61d1f2cd-0097-45cf-bf1c-7f6cbc94af30",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recu4UVH8sAlZK3eB",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 1374000,
+        "awardeeName": "Division of Public Health, Department of Health",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Fresh Start Expansion — Statewide — State agency",
+        "id": "0aeaef87-c362-4bc7-99e7-562ef3ffb5b5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recwTQ8FoygWam8eA",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 618916.24,
+        "awardeeName": "Division of Public Health, Department of Health",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Emergency Medical Services Modernization & Expansion — Statewide — State agency",
+        "id": "6bce0ecc-cb75-488d-8859-9a9af3971c22",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recm9SbbgzNnGZ5lZ",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 116621.59,
+        "awardeeName": "Eastern Aleutian Tribes",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Healthier Alaskan:  Portable Digital X-Ray Access for Nelson Lagoon — Aleutians East Borough — Clinic; Emergency Medical Services; Family medicine or primary care; Federally qualified health center; Tribal Health Organization",
+        "id": "07cbe901-b4e6-49e2-8bc9-cf529508157c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recVn3yfwt48R2ek4",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 3786120.84,
+        "awardeeName": "Eastern Aleutian Tribes",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Healthier Alaskans: Rural Oral Health Access and Dental Infrastructure Modernization Initiative — Aleutians East Borough; Aleutians West Census Area — Dental; Federally qualified health center; Tribal Health Organization",
+        "id": "273937af-8570-4688-b514-7e876881c54f",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recUDWIHQNIgXvFPc",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 1509019.17,
+        "awardeeName": "Envoy Integrated Health",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Medicaid Accountable Care Organization Pilot — Anchorage (Municipality); Kenai Peninsula Borough; Matanuska-Susitna Borough — Clinic; Family medicine or primary care; Other health care provider; Private practitioner; Specialist",
+        "id": "986ee45e-df51-417e-8cb3-6e74924beee3",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rectBeJ0KIQxISzj0",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 6349886.26,
+        "awardeeName": "Envoy Integrated Health",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Statewide Population Health Service Organization — Statewide — Clinic; Family medicine or primary care; Other health care provider; Private practitioner; Specialist",
+        "id": "32811da2-6a5b-43d8-97db-42c1ae31976d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recwmWpws59nez0zl",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 2617260,
+        "awardeeName": "Fond of You Inc (Somethings)",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Virtual Low-Bandwidth Certified Peer Support for Youth and Young Adults in Rural Alaska — Statewide — Behavioral health/substance use disorder treatment; Organizations providing health technology solutions; Other vendors partnering with an Alaska healthcare or community organization",
+        "id": "8fccda23-b6f3-4897-9d05-3b6c800a8982",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec142AJmmQzDwsdc",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 233922.68,
+        "awardeeName": "Frontier Community Services",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Bringing Alaska’s Children Home: Community-Based Therapeutic Care and Family Supports — Kenai Peninsula Borough — Non-Profit, Social Service, or Community Based Organization",
+        "id": "819332aa-3faf-4862-988b-9e3a56bc64a6",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rectQz1rZZpE1RA8p",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 240033.48,
+        "awardeeName": "Frontier Community Services",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Connected Independence: Advancing Rural Aging in Place — Kenai Peninsula Borough — Home-and-community-based services provider; Non-Profit, Social Service, or Community Based Organization",
+        "id": "d6f00c7a-65ab-47e1-8b91-75c26591f9e7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFc0gh3VJvc6TEs",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 249208.8,
+        "awardeeName": "Frontier Community Services",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Community Care for Medical Complexity Pilot — Kenai Peninsula Borough — Home-and-community-based services provider; Non-Profit, Social Service, or Community Based Organization",
+        "id": "859229fa-9d24-4ef4-afaa-5b48adfcbc59",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec5DlXkEYDHoavmB",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 100000,
+        "awardeeName": "Girdwood Health Clinic Inc",
+        "activityType": "Health Care Access",
+        "fiscalYear": "FY2026",
+        "programDescription": "Integrated Community Health Worker Navigation — Anchorage; Chugach Census Area; Kenai Peninsula Borough — Clinic/FQHC/Non-Profit",
+        "id": "cede40e0-536f-4b8c-8e08-1e009ffa2c81",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recizJuN56U0o6As1",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 100000,
+        "awardeeName": "Girdwood Health Clinic Inc",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "FY2026",
+        "programDescription": "Fresh Start Clinical Integration: Connecting Prevention with Rural Chronic Disease Monitoring — Anchorage; Chugach Census Area; Kenai Peninsula Borough — Clinic/FQHC/Non-Profit",
+        "id": "fc60e5b0-230f-4ab4-a0df-d6c2400c4003",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recmHJcP6u0klBiFY",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 100000,
+        "awardeeName": "Girdwood Health Clinic Inc",
+        "activityType": "Health Care Access",
+        "fiscalYear": "FY2026",
+        "programDescription": "Rural Pharmacy Innovation — Anchorage; Chugach Census Area; Kenai Peninsula Borough — Clinic/FQHC/Non-Profit",
+        "id": "05a41e1f-3715-4b2f-9633-154ba2764b4a",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recayjuoTb0YdNMcW",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 247051.27,
+        "awardeeName": "Hope Community Resources Inc",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Direct Support Professional (DSP) Mentor & Internship Program — Anchorage (Municipality); Kenai Peninsula Borough; Kodiak Island Borough; Matanuska-Susitna Borough; North Slope Borough — Behavioral health/substance use disorder treatment; Home-and-community-based services provider; Non-Profit, Social Service, or Community Based Organization",
+        "id": "7ecceca3-af08-48f4-a908-40905078b5fb",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recZhntThbI12ftYQ",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 42627,
+        "awardeeName": "Interior AIDS Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Hepatitis C Confirmation Test Machine — Fairbanks North Star Borough — Behavioral health/substance use disorder treatment; Non-Profit, Social Service, or Community Based Organization",
+        "id": "ca9acddd-6a95-4626-9e68-3bcb9ec7af39",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec7mYUyN3asKRSkC",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 128987,
+        "awardeeName": "Interior Community Health Center",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Increase access to low-cost medications for Interior Community Health Center patients who are living in poverty. — Denali Borough; Fairbanks North Star Borough — Behavioral health/substance use disorder treatment; Clinic; Dental; Family medicine or primary care; Federally qualified health center; Non-Profit, Social Service, or Community Based Organization",
+        "id": "0068dca2-7c5b-4b15-97b2-8f2bf34c1c64",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reciLz3vsWOQ7WQm7",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 88871,
+        "awardeeName": "Interior Community Health Center",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Improve blood pressure control in 50% of the 320 high needs patients who have uncontrolled hypertension by June 30, 2027. — Denali Borough; Fairbanks North Star Borough — Behavioral health/substance use disorder treatment; Clinic; Dental; Family medicine or primary care; Federally qualified health center; Non-Profit, Social Service, or Community Based Organization",
+        "id": "8d6c7638-6e9f-4e45-a832-20b4e70875f5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reckLYCbPTAHmQLsw",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 727091.29,
+        "awardeeName": "Kachemak Bay Family Planning Clinic",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Bridging the Distance: Remote Maternal and Reproductive Health Services on the Kenai Peninsula — Kenai Peninsula Borough — Clinic; Family medicine or primary care; Maternal health; Non-Profit, Social Service, or Community Based Organization; Other health care provider",
+        "id": "bf3f3912-1fcd-4265-9bc8-a24c51eeb4cc",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reckpk5tKCCfElJ0P",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 5000000,
+        "awardeeName": "Ketchikan Indian Community",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Health Through Partnerships - Salmon Falls Healing Center — Ketchikan Gateway Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Wrangell (City and Borough) — Behavioral health/substance use disorder treatment; Clinic; Non-Profit, Social Service, or Community Based Organization; Tribal Health Organization",
+        "id": "c995cced-cae9-4099-b05b-cc9efa0af985",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reclk5jkwuPDZBBUw",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 350000,
+        "awardeeName": "Ketchikan Wellness Coalition",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Malasakit Matters: Filipino Healthy Community Project — Ketchikan Gateway Borough; Prince of Wales-Hyder Census Area — Education organization (Not public university in Alaska); Home-and-community-based services provider; Non-Profit, Social Service, or Community Based Organization",
+        "id": "a19308c8-ea42-4d57-9ee3-26361b7e0db0",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recEkUWZgFAv7gfSD",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 181093.27,
+        "awardeeName": "Kodiak Community Health Center",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Bidirectional Exchange of Radiology and Laboratory Orders and Results with Providence — Kodiak Island Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Federally qualified health center; Health Information Exchange (HIE); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy",
+        "id": "c0329343-fdf8-4ed3-82f8-ede05f109b48",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recRDSch0iAjFdplE",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 203091.53,
+        "awardeeName": "Kodiak Community Health Center",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Patient Access & Capacity Optimization Initiative — Kodiak Island Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Federally qualified health center; Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy",
+        "id": "3198af12-31cb-4242-8250-514d0414aca0",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFAupm35YdDyPEw",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 241655.17,
+        "awardeeName": "Kodiak Community Health Center",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Strengthening Financial Systems to Support Sustainable Rural Healthcare Services — Kodiak Island Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Federally qualified health center; Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy",
+        "id": "57113c19-56a3-470b-b562-7d2122c7bca1",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recdswKUeg1Oas5Yr",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 25492.5,
+        "awardeeName": "Kodiak Community Health Center",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Reducing Provider Documentation Burden Through AI-Supported Clinical Documentation — Kodiak Island Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Federally qualified health center; Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy",
+        "id": "336a58c7-259b-4898-bf0d-14067ce463ef",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recLWsE5YzKpjEUpl",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 6354.5,
+        "awardeeName": "Kodiak Community Health Center",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Health IT Service Management & EHR Support Initiative — Kodiak Island Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Federally qualified health center; Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy",
+        "id": "44a2fdc6-31d4-4ccb-a910-cf65bf5871a7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recPR3KAszL4vCoIo",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 1241085.55,
+        "awardeeName": "MAPHABIT INC",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "ANCHOR: Aging & Neurodivergent Care through Health, Outreach, and Remote Support — Statewide — Home-and-community-based services provider; Organizations providing health technology solutions; Other vendors partnering with an Alaska healthcare or community organization",
+        "id": "623d3aa9-be76-4824-ba4c-c36443965ea7",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recp0Dde7go1CpfRw",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 1151900,
+        "awardeeName": "Maniilaq Association",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Maniilaq Association Modernizing of Health IT Infrastructure — North Slope Borough; Northwest Arctic Borough — Behavioral health/substance use disorder treatment; Clinic; Dental; Emergency Medical Services; Federally qualified health center; Home-and-community-based services provider; Hospital (all types); Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "8ce8015d-3d22-4c38-8db8-b1783221fb9b",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reciWeAa0WYi7xLW8",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 1172759.64,
+        "awardeeName": "Maniilaq Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Pharmacy Modernization Project — North Slope Borough; Northwest Arctic Borough — Clinic; Federally qualified health center; Hospital (all types); Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "12925ac5-e277-4dbc-8543-83275e95b083",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recsExTBlfeN2oal1",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 218964,
+        "awardeeName": "Maniilaq Association",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Portable X-Ray Units for Rural Arctic Village Clinics — North Slope Borough; Northwest Arctic Borough — Clinic; Emergency Medical Services; Federally qualified health center; Hospital (all types); Non-Profit, Social Service, or Community Based Organization; Tribal Health Organization",
+        "id": "9bbc5fa0-1952-4660-8932-33979a38839b",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recZUCGWQk1qeJab5",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 430000,
+        "awardeeName": "Maniilaq Association",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Maniilaq Association Behavioral Health AI Clinical Documentation — North Slope Borough; Northwest Arctic Borough — Behavioral health/substance use disorder treatment; Clinic; Federally qualified health center; Home-and-community-based services provider; Hospital (all types); Non-Profit, Social Service, or Community Based Organization; Tribal Health Organization",
+        "id": "45595896-868f-4ba6-b143-cddef5c18d13",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recfnyg8pMEyeVKOh",
+      "createdTime": "2026-08-25T00:03:51.000Z",
+      "fields": {
+        "federalAmount": 967641.74,
+        "awardeeName": "Mat-Su Health Services, Inc.",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Mat-Su Health Services Rural Health Transformation Project Phase I — Matanuska-Susitna Borough — Behavioral health/substance use disorder treatment; Clinic; Dental; Family medicine or primary care; Federally qualified health center; Non-Profit, Social Service, or Community Based Organization; Specialist",
+        "id": "9b65aa64-c9f5-4865-a0c4-626ff508fb52",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recMkIiR845Y0063H",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 1845863.21,
+        "awardeeName": "Matanuska-Susitna Borough School District",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Building the Mat-Su Healthcare Workforce: High School Pathways for Rural Alaska — Matanuska-Susitna Borough — Education organization (Not public university in Alaska)",
+        "id": "4c781845-af60-4334-90e8-78cd0c1c1430",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recpNrJ7DCrPC1EH2",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 272689,
+        "awardeeName": "McCarthy Emergency Services",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Frontier Clinic Completion: Primary Care Access for McCarthy-Kennecott, Alaska — Copper River Census Area — Clinic; Education organization (Not public university in Alaska); Emergency Medical Services; Family medicine or primary care; Maternal health; Non-Profit, Social Service, or Community Based Organization",
+        "id": "697b2f20-770d-486a-b4cc-0da9a077fef4",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recLMi8CeH7FfIwwI",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 1920730,
+        "awardeeName": "Mountain View Health Services",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Mountain View Community Health Transformation and Sustainability Initiative - Building a Neighborhood Health System Without Walls — Anchorage (Municipality) — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Home-and-community-based services provider; Maternal health; Non-Profit, Social Service, or Community Based Organization",
+        "id": "56b613ff-e146-4449-92c9-3769d73aadf9",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec3rPfDUnBB1kzPW",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 3015900,
+        "awardeeName": "Municipality of Anchorage",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Municipality of Anchorage: Connecting Crisis Care and Safety Net System to Rural Healthcare — Anchorage (Municipality) — Behavioral health/substance use disorder treatment; Clinic; Emergency Medical Services; Local government; Maternal health; Organizations providing health technology solutions; Other health care provider",
+        "id": "c6b12760-80aa-47dc-b5a0-39f5ec7baf3d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recAq5kQGAE9zYqyc",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 965974.17,
+        "awardeeName": "My House",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Jeffs Path Expansion — Matanuska-Susitna Borough — Non-Profit, Social Service, or Community Based Organization",
+        "id": "3642b22c-a955-46b2-819c-7fd104a13267",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recjxU4G0aMVDLi6E",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 434202,
+        "awardeeName": "Native Village of Eyak Ilanka Community Health Center",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Ilanka Community Health Center and Cordova Community Medical Center Exploratory/Planning Phases for One Healthcare System — Chugach Census Area — Behavioral health/substance use disorder treatment; Clinic; Dental; Family medicine or primary care; Federally qualified health center; Tribe; Tribal Health Organization",
+        "id": "1e3399dc-185b-45a5-b99d-ad6604d01dd3",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recTd8BYHuuAkIVUx",
+      "createdTime": "2026-08-11T07:00:26.000Z",
+      "fields": {
+        "federalAmount": 50000,
+        "awardeeName": "Nenana Volunteer Fire/EMS Department",
+        "activityType": "Health Care Access",
+        "fiscalYear": "FY2026",
+        "programDescription": "Nenana Mobile Crisis Team — Denali Borough; Yukon-Koyukuk Census Area — EMS",
+        "id": "efe21947-f411-4261-8ca3-7b2b4a522088",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recrbtmbf9vNQ3vp5",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 450000,
+        "awardeeName": "Ninilchik Traditional Council",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "ADA-Accessible Mobile Integrated Health Expansion for Frontier Communities — Kenai Peninsula Borough — Behavioral health/substance use disorder treatment; Clinic; Family medicine or primary care; Tribal Health Organization",
+        "id": "b520a21b-62e8-499b-a87b-ef0f8a0448e4",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reczDznBvyNCfFlqA",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 221824.85,
+        "awardeeName": "North Slope Borough Fire Department",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Foundations for Regional EMS Training — North Slope Borough — Emergency Medical Services; Local government",
+        "id": "2517a388-7cd4-4a67-ae26-0df2643b4fd1",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFCnIPZdqzh1VKc",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 259551,
+        "awardeeName": "Norton Sound Health Corporation",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Heart Disease Screening Technology — Nome Census Area — Clinic; Emergency Medical Services; Family medicine or primary care; Federally qualified health center; Hospital (all types); Non-Profit, Social Service, or Community Based Organization; Specialist; Tribal Health Organization",
+        "id": "4bb34ac2-850e-401c-bb38-ba76007d095a",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reczVrwWbUz9YaLZM",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 364764.4,
+        "awardeeName": "Norton Sound Health Corporation",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Behavioral Health Integration and Care — Nome Census Area — Behavioral health/substance use disorder treatment; Clinic; Education organization (Not public university in Alaska); Family medicine or primary care; Federally qualified health center; Home-and-community-based services provider; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Organizations providing health technology solutions; Tribal Health Organization",
+        "id": "8cb53e00-ceb0-4c7d-846d-e3a70c2d0915",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reclfaq7lvowJCNMZ",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 398666.23,
+        "awardeeName": "Norton Sound Health Corporation",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Population Health Based Care Model — Nome Census Area — Behavioral health/substance use disorder treatment; Clinic; Dental; Emergency Medical Services; Family medicine or primary care; Federally qualified health center; Home-and-community-based services provider; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Specialist; Tribal Health Organization",
+        "id": "839463ec-7575-4861-ae97-3783cbe573bd",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec3oxsLMvvTXkdOr",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 4978914,
+        "awardeeName": "Norton Sound Health Corporation",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "New Computers/Servers for Norton Sound Health Corporation — Nome Census Area — Behavioral health/substance use disorder treatment; Clinic; Dental; Emergency Medical Services; Family medicine or primary care; Federally qualified health center; Home-and-community-based services provider; Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Specialist; Tribal Health Organization",
+        "id": "bc73132e-367a-4c94-80a4-fa1dc888aa2b",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recfzL9O2MRDXnkFl",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 2000000,
+        "awardeeName": "Office of Children's Services, Department of Family & Community Services",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Child Welfare Referral Process Improvement Project — Statewide — State Agency",
+        "id": "ce60ed47-4876-4eac-85ef-e886d0505850",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recfwXb4GO45jbpeN",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 2985000,
+        "awardeeName": "Office of Children's Services, Department of Family & Community Services",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Comprehensive Child Welfare Information System (CCWIS) Project — Statewide — State Agency",
+        "id": "85573774-728e-4d79-b2dc-1813bc8596f6",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recF5RBZTTGBz7hBJ",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 694200,
+        "awardeeName": "Office of Health Savings, Department of Health",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Gap Analysis — Statewide — State agency",
+        "id": "d8bd72f8-0f50-4cf2-9cd9-5389f39bb479",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec4xukkyTyMYnEns",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 3700000,
+        "awardeeName": "Ophthalmic Associates",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "MyEyesAI Hub-and-Spoke Tele-Ophthalmology for Rural Alaska. — Statewide — Clinic; Other health care provider; Private practitioner; Specialist",
+        "id": "c4f9c023-e80e-41ea-8c99-4261b577b09d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec8XJisqdxVeDuLr",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 64787.11,
+        "awardeeName": "Optical Aleutians",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Construction of New Exam Room — Aleutians West Census Area — Other health care provider; Specialist",
+        "id": "d05b96a5-6869-49d2-93f1-1276edf82666",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recBBTjfezE9tHBWa",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 738619,
+        "awardeeName": "Organized Village of Kake",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Cultural Healing House: A Culturally-Centered Addiction Recovery Program for Southeast Alaska — Haines Borough; Juneau (City and Borough); Ketchikan Gateway Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Sitka (City and Borough); Skagway (Municipality); Wrangell (City and Borough); Yakutat (City and Borough) — Behavioral health/substance use disorder treatment; Tribe",
+        "id": "bb5a3b6a-4a84-4e63-b0ac-48f488468ac5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rech9oCExjhSkzSAL",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 200767.66,
+        "awardeeName": "PeaceHealth Ketchikan Medical Center",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Improving Maternal, Fetal and Neonatal Safety with Advanced Monitoring and Teladoc — Ketchikan Gateway Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Wrangell (City and Borough) — Clinic; Family medicine or primary care; Hospital (all types); Maternal health",
+        "id": "3548693f-e0e5-40b2-8beb-09910a97b64f",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recaHHy8B5wia9xcH",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 6518028.8,
+        "awardeeName": "PeaceHealth Ketchikan Medical Center",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Surgical Transformation: Expanding Access and Modernizing Care — Ketchikan Gateway Borough; Petersburg Borough; Prince of Wales-Hyder Census Area; Wrangell (City and Borough) — Hospital (all types)",
+        "id": "e568e763-27fd-4ebc-b733-4f16e49d4161",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec8GFJc3CFhSKKjE",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 159947,
+        "awardeeName": "Petersburg Medical Center",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Petersburg Medical Center Maternal Health & Early Childhood Planning Project — Petersburg Borough — Hospital (all types); Non-Profit, Social Service, or Community Based Organization",
+        "id": "8921d2a8-445d-47fb-bd47-fa2519201d7b",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recyQ0sAQN2JTKHTq",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 437542,
+        "awardeeName": "Petersburg Medical Center",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Petersburg Medical Center Behavioral Health Department Launch — Petersburg Borough — Behavioral health/substance use disorder treatment; Clinic; Emergency Medical Services; Family medicine or primary care; Home-and-community-based services provider; Hospital (all types)",
+        "id": "471db78a-a78a-4be7-bdd5-34d3e45f27f2",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recoSJY2y4gkIKHo3",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 446453,
+        "awardeeName": "Petersburg Medical Center",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Petersburg Medical Center Telehealth Integration — Petersburg Borough — Clinic; Emergency Medical Services; Family medicine or primary care; Home-and-community-based services provider; Hospital (all types)",
+        "id": "aee129c1-46cc-4875-9770-dfdcd42c01bd",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recz3sIpGDLKuRWff",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 1086793.17,
+        "awardeeName": "Providence Health & Services- Washington",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Advanced Prenatal Access - Implementing a Hybrid Obstetric Access Model in Seward and Anchorage — Kenai Peninsula Borough — Family medicine or primary care; Hospital (all types); Maternal health",
+        "id": "d4e5b73d-8f1d-4a1c-977c-0e5ddd63b4f4",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recWTnEsQtutqQzkS",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 381512.34,
+        "awardeeName": "Providence Health & Services- Washington",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Seward Social Services Hub: Advancing Health Through Coordinated Social Support Services — Kenai Peninsula Borough — Hospital (all types)",
+        "id": "61cff8c5-8e30-4956-8883-1ccc1f549c05",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recSn0YojjkIfcSms",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 4559450.53,
+        "awardeeName": "Providence Health & Services- Washington",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Coordinating to Drive Redesign and Sustainability of Alaska's Graduate Medical Education Programs — Statewide — Family medicine or primary care",
+        "id": "4deaa9a4-a314-4241-a4ba-92607cda41c3",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rectHtRSVQyiUESo7",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 871718.47,
+        "awardeeName": "Providence Health & Services- Washington",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Dual-Eligible Value-Based Care (VBC) Model Design and Readiness Initiative — Statewide — Behavioral health/substance use disorder treatment; Clinic; Emergency Medical Services; Family medicine or primary care; Hospital (all types); Maternal health; Pharmacy",
+        "id": "9781d248-f79e-4037-ae40-2f7370be6861",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recYS6iNDQv3f7KRL",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 51992.33,
+        "awardeeName": "Railbelt Mental Health & Addictions",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Technology Upgrades — Denali Borough; Yukon-Koyukuk Census Area — Behavioral health/substance use disorder treatment",
+        "id": "02f91164-3d2c-446a-a78e-ba1e704bebd4",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recZDH8LwIHARES3K",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 82691.88,
+        "awardeeName": "Railbelt Mental Health & Addictions",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Building Capacity for Certified Community Behavioral Health Clinic (CCBHC) Status — Denali Borough; Yukon-Koyukuk Census Area — Behavioral health/substance use disorder treatment; Clinic;  Non-Profit, Social Service, or Community Based Organization",
+        "id": "fc8311e8-61b0-4c35-b391-6ddfb921c716",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recBjqgwg2nsLJBHo",
+      "createdTime": "2026-08-25T00:03:52.000Z",
+      "fields": {
+        "federalAmount": 390334.08,
+        "awardeeName": "Resource Center for Parents and Children",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Pathways to Healing for Children, Parents, and Families — Denali Borough; Fairbanks North Star Borough; North Slope Borough; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Behavioral health/substance use disorder treatment; Non-Profit, Social Service, or Community Based Organization",
+        "id": "7b6c6f1f-b12f-4901-a843-8606a3c7837d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recMk6eZVLCBklUZp",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 279270,
+        "awardeeName": "Seattle Children's Alaska Track Pediatric Residency",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Pediatric Workforce Development in Alaska — Anchorage (Municipality); Bethel Census Area; Fairbanks North Star Borough; Matanuska-Susitna Borough — Education organization (Not public university in Alaska)",
+        "id": "f864f3de-3da9-45b0-a88f-e3eec4c46d8a",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recy5jkV9G8sWk1Va",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 850000,
+        "awardeeName": "Senior and Disability Services, Department of Health",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Increase telehealth services for Individuals with Intellectual and/or Developmental Disabilities on HCBS waivers — Statewide — State agency",
+        "id": "a4189869-5b3c-42d7-8dc3-6f993cc1a14c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recfFNoF2thu44XNg",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 415000,
+        "awardeeName": "Seward Prevention Coalition",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Healthy Beginnings Through Integrated Infant and Toddler Expansion in Partnership with Chugachmiut Early Head Start — Kenai Peninsula Borough — Non-Profit, Social Service, or Community Based Organization",
+        "id": "bf860d8e-67f8-4266-8e3e-13663eb6573f",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec0ivLtDVTmPzyFK",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 256985.33,
+        "awardeeName": "Sitka Counseling and Prevention Services Inc.",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Sitka Counseling Therapeutic Services Expansion and Renovation Project — Sitka (City and Borough) — Behavioral health/substance use disorder treatment; Non-Profit, Social Service, or Community Based Organization",
+        "id": "0cb06a21-e9de-4e42-9b41-c81564dc4724",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec3cLtaIUBJCTiIz",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 220481,
+        "awardeeName": "South Peninsula Hospital",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Modernize and Automate Medication Dispensing for Safety and Efficiency — Kenai Peninsula Borough — Hospital (all types)",
+        "id": "3abe4040-064f-4bb9-b6e9-26ab4e661bbf",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recIfe4CPYjDZz9cM",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 1443165,
+        "awardeeName": "Southcentral Foundation",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Traditional Healing Project — Statewide — Tribal Health Organization",
+        "id": "c7ae9b99-b1eb-4520-9625-2705557899a5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recj0tkSKtfEZLDDv",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 1547223,
+        "awardeeName": "Southcentral Foundation",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Pharmacy Upgrade — Aleutians West Census Area; Anchorage (Municipality); Copper River Census Area that; Kenai Peninsula Borough; Lake and Peninsula Borough; Matanuska-Susitna Borough; Yukon-Koyukuk Census Area — Clinic; Federally qualified health center; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Tribal Health Organization",
+        "id": "9c1b6516-cdb7-492e-b7cf-c1ff26872ce2",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recOytbcOsDShPuYb",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 281295.1,
+        "awardeeName": "Southcentral Foundation",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Chitina Community Health Clinic Expansion — Copper River Census Area  — Clinic; Tribal Health Organization",
+        "id": "5fe4b2c3-1d17-4d80-aac9-965a7e06152c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recWqx2U3HEkCLMGC",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 3635988,
+        "awardeeName": "Southcentral Foundation",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Expansion of Specialty Pediatric Services — Statewide — Tribal Health Organization",
+        "id": "0ca9c83a-a84c-4513-ad5c-8c1517a4d9d9",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFOR9SR2aSIy8YM",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 1350027,
+        "awardeeName": "Southeast Alaska Regional Health Consortium",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Mammo On the Go Southeast — Haines Borough; Hoonah-Angoon Census Area; Juneau (City and Borough); Petersburg Borough; Prince of Wales-Hyder Census Area; Sitka (City and Borough); Skagway (Municipality); Wrangell (City and Borough) — Behavioral health/substance use disorder treatment; Clinic; Dental; Family medicine or primary care; Federally qualified health center; Health Information Exchange (HIE); Hospital (all types); Maternal health; Non-Profit, Social Service, or Community Based Organization; Pharmacy; Specialist; Tribal Health Organization",
+        "id": "a7b38544-20c9-445b-ae92-3dda1089f8dc",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recsUKqtkWbhcrU5a",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 154343.5,
+        "awardeeName": "Southeast Childhood Collective",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Parents as Teachers 4th Trimester Initiative — Haines Borough; Juneau (City and Borough); Ketchikan Gateway Borough; Sitka (City and Borough); Skagway (Municipality) — Non-Profit, Social Service, or Community Based Organization",
+        "id": "dd48965c-652e-433b-b033-8b6ad66a240c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recmngHQbJ9dXDOyl",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 210115,
+        "awardeeName": "Southeast Childhood Collective",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Develop Near Site Child Care for Bartlett Regional Hospital — Haines Borough; Juneau (City and Borough); Ketchikan Gateway Borough; Sitka (City and Borough); Skagway (Municipality) — Non-Profit, Social Service, or Community Based Organization",
+        "id": "5b4c33b5-743a-4fc9-8fb4-2edad148a6d3",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec0X5MLnAPuMtotY",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 231623,
+        "awardeeName": "Southeast Childhood Collective",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Child Care Apprenticeship Program Expansion — Haines Borough; Juneau (City and Borough); Ketchikan Gateway Borough; Sitka (City and Borough); Skagway (Municipality) — Non-Profit, Social Service, or Community Based Organization",
+        "id": "4d442330-004e-4466-a0b7-6d19ed311325",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec81Tv4DLD7MOv9J",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 331115.61,
+        "awardeeName": "Special Olympics Alaska Inc",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Inclusive Healthcare for Individuals with Intellectual Disabilities - Phase 1 — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "509adf94-1de3-426e-8e0c-63e7833f0b0e",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec76mykFTRZLbVSV",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 141702.7,
+        "awardeeName": "Statewide Independent Living Council",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "AI Assistive Technology Needs Assessment Tool — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "13eeffef-adac-4fa2-b7e7-440c471cecc1",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "rec3QPestZojZRReH",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 2125312.32,
+        "awardeeName": "Statewide Independent Living Council",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Community Partners Improving Home Accessibility — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "d7163473-fbbd-4174-bc47-0b0118c89435",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recOdmzlDTEtDrOx0",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 792431,
+        "awardeeName": "Sunshine Community Health Center",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Mat-Su Rural Teaching Health Center: Denali Family Medicine Residency Program Development — Statewide — Clinic; Family medicine or primary care; Federally qualified health center; Non-Profit, Social Service, or Community Based Organization",
+        "id": "5e062b13-435a-4345-a70f-9cb5d3404150",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recFoht01qGEW220K",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 1625408,
+        "awardeeName": "Tanana Chiefs Conference",
+        "activityType": "Healthy Communities",
+        "fiscalYear": "2026",
+        "programDescription": "Strong Traditions, Healthy Communities: Lifestyle & Preventive Medicine Initiative — Denali Borough; Fairbanks North Star Borough; North Slope Borough; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Federally qualified health center; Tribal Health Organization",
+        "id": "b6228a67-c6d1-46f8-8ab1-436349586605",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recm1I0gZIX0vMJhS",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 250000,
+        "awardeeName": "Tanana Chiefs Conference",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Pharmaceutical and Medical Supplies Drone Transportation System For Interior Alaska Villages — Denali Borough; Fairbanks North Star Borough; North Slope Borough; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Non-Profit, Social Service, or Community Based Organization; Tribe and/or Tribal Health Organization",
+        "id": "765a5f0d-4dab-4d16-b785-6381c8f8039d",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recWWoajpVvPSqQuX",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 608672,
+        "awardeeName": "Tanana Chiefs Conference",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Village and Home Based Culturally Grounded End of Life Care — Denali Borough; Fairbanks North Star Borough; Nome Census Area; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Federally qualified health center; Tribal Health Organization",
+        "id": "183dd393-f4fc-49bc-aed5-2502f36e222a",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reczkWR8FO97dFJ2O",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 927247,
+        "awardeeName": "Tanana Chiefs Conference",
+        "activityType": "Healthy Beginnings",
+        "fiscalYear": "2026",
+        "programDescription": "Healthy Beginnings: Comprehensive Prenatal & Postpartum Care for Alaska Native Families — Denali Borough; Fairbanks North Star Borough; North Slope Borough; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Federally qualified health center; Tribal Health Organization",
+        "id": "5d9d004e-79b3-4c3e-ade7-e18d5b094100",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "reckLNGtbMrER2XhF",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 16009453.33,
+        "awardeeName": "The Greater Fairbanks Community Hospital Foundation",
+        "activityType": "Pay for Value",
+        "fiscalYear": "2026",
+        "programDescription": "Team-Based, Value-Driven Primary Care Transformation in Interior Alaska — Denali Borough; Fairbanks North Star Borough; Southeast Fairbanks Census Area; Yukon-Koyukuk Census Area — Family medicine or primary care; Hospital (all types)",
+        "id": "f7cd2ef1-4d70-49be-a594-dde3cd8c8661",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recDlMHtpuAYG5wpT",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 487022,
+        "awardeeName": "University of Alaska Anchorage",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Graduate Medical Education (AKGME) Council:  Building Alaska's Rural Physician Workforce Infrastructure — Statewide — University",
+        "id": "d92eb5ca-3822-4459-afc8-1122b3e12e5c",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recGyTkWBhQEIsDcK",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 987204.7,
+        "awardeeName": "University of Alaska Fairbanks - Community and Technical College",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Alaska Immersive Training Project — Statewide — University",
+        "id": "b3ba298d-8cc1-4732-92a1-b344d99d3ab5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recQBa5kVgNtvnuEa",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 341274,
+        "awardeeName": "Whale Tail Pharmacy",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "Bridging Gaps and Expanding Access Through Community Pharmacy-Based Care for Remote Patients — Prince of Wales-Hyder Census Area — Pharmacy",
+        "id": "eca2d56d-3131-4f29-8875-a63ad99013fb",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recejYKQizoWYxPSj",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 18980,
+        "awardeeName": "White's Incorporated",
+        "activityType": "Health Care Access",
+        "fiscalYear": "2026",
+        "programDescription": "After Hours Access to Pharmaceuticals — Sitka (City and Borough) — Pharmacy",
+        "id": "4dbbc20f-2b33-44b9-a9ec-9d5ac360b8b5",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recCZrlicApwudimK",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 525450,
+        "awardeeName": "Yukon-Koyukuk School District",
+        "activityType": "Strengthen Workforce",
+        "fiscalYear": "2026",
+        "programDescription": "Pathways for Alaska's Technical Healthcare Careers  — Copper River Census Area; Denali Borough; Fairbanks North Star Borough; Yukon-Koyukuk Census Area — Education organization (Not public university in Alaska)",
+        "id": "4ad96806-7a80-4eac-b423-963a48635f34",
+        "state": "AK"
+      }
+    },
+    {
+      "id": "recSh4LFDA7nqmONQ",
+      "createdTime": "2026-08-25T00:03:53.000Z",
+      "fields": {
+        "federalAmount": 4570000,
+        "awardeeName": "healthEconnect Alaska",
+        "activityType": "Spark Technology and Innovation",
+        "fiscalYear": "2026",
+        "programDescription": "Statewide Health Information Exchange Expansion — Statewide — Non-Profit, Social Service, or Community Based Organization",
+        "id": "ffc4f72f-73eb-41be-80da-8deb85c1fa73",
+        "state": "AK"
+      }
+    }
+  ]
+}
