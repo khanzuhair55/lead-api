@@ -59,6 +59,12 @@ main-base IDs (matched on `orgName`, 51/51 exact) before the source switch.
 
 - [`sf_auth_test.py`](sf_auth_test.py) — handshake test, and the de-facto auth
   module the sync imports (`sf_authenticate`, `SF_API_VERSION`).
+- [`sf_auth_dryrun.py`](sf_auth_dryrun.py) — read-only handshake that resolves
+  *which user* the token runs as (`preferred_username` from `/services/oauth2/userinfo`),
+  asserted against `EXPECTED_USERNAME`. Written when the integration user was renamed
+  `zuhair@` → `airtable@airotone.com` on 2026-09-02; Client Credentials never sends a
+  username, so the rename was a no-op, and this is how that was confirmed rather than
+  assumed. Prints the raw Salesforce body on any failure and exits 1. Writes nothing.
 - [`sf_lead_sync.py`](sf_lead_sync.py) — mechanics: fetch, map, upsert.
 - [`sf_lead_mappings.py`](sf_lead_mappings.py) — the tuning surface: per-segment
   table, field mapping, `Description` composition, enabled/blocked state. Same
@@ -66,6 +72,7 @@ main-base IDs (matched on `orgName`, 51/51 exact) before the source switch.
 
 ```bash
 python sf_auth_test.py                   # PASS/FAIL for both connections
+python sf_auth_dryrun.py                 # read-only: prove token + resolve Run As user
 python sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
 python sf_lead_sync.py sorhs             # create/update Leads
 ```
