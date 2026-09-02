@@ -132,6 +132,25 @@ NULL_RATE_TOLERANCE_PP = 5.0
 COUNT_DROP_ERROR_PCT = 25.0
 COUNT_CHANGE_WARN_PCT = 10.0
 
+# Stale drift: base rows that this run's sync did not touch. sync.py only upserts and
+# never deletes, so anything RCJ stops returning stays forever — 479 awards measured
+# on 2026-08-31, of which prune_awards.py removed 152 superseded Alaska records.
+# Row counts alone cannot see this (1841 → 1841 looks stable), so the count only
+# exists if the sync hands over the record ids it wrote.
+#
+# Only Awards and Orgs. Opportunities and Events are excluded because untouched rows
+# there are *by design* — the sync pulls only OPEN/CLOSING_SOON and UPCOMING, so every
+# closed opportunity and past event is legitimately untouched and would bury the
+# signal. States is excluded because its one untouched row is the US pseudo-row.
+STALE_TRACKED_TABLES = ["Awards", "Orgs"]
+
+# Stale drift is never an ERROR and rarely a WARN. The current level is known and
+# expected, and pruning is a deliberate, ask-first operation (prune_awards.py) gated on
+# positive supersession — never on absence, because RCJ's payload genuinely swings by
+# hundreds within a day. Firing nightly on a condition with no automatic remedy is the
+# activityType mistake again. So: report the number every run, warn only on growth.
+STALE_GROWTH_WARN_PCT = 10.0
+
 TABLES = ["States", "Awards", "Orgs", "SORHS", "SORH Contacts", "SRHAS",
           "Facilities", "rhtp spotlight 50", "Opportunities", "Events"]
 
@@ -371,6 +390,57 @@ def check_null_rates(rates: dict, baseline: dict) -> list[Finding]:
     return out
 
 
+def measure_stale(data, touched: dict) -> dict:
+    """Rows present in the base that this run's sync did not write to.
+
+    `touched` maps table name → set of Airtable record ids, handed over by sync.py.
+    Record ids, not match keys: Orgs identity lives in multi-line `orgKeys` aliases and
+    several aliases can resolve to one record after a manual merge, so re-deriving it
+    here would double-count exactly the records the merge was meant to unify.
+    """
+    out = {}
+    for table in STALE_TRACKED_TABLES:
+        rows = data.get(table)
+        ids = touched.get(table)
+        if rows is None or ids is None:
+            continue
+        stale = sum(1 for r in rows if r["id"] not in ids)
+        out[table] = {
+            "base": len(rows), "touched": len(rows) - stale, "stale": stale,
+            "pct": round(100.0 * stale / len(rows), 2) if rows else 0.0,
+        }
+    return out
+
+
+def check_stale(stale: dict, baseline: dict) -> list[Finding]:
+    out = []
+    if not stale:
+        out.append(Finding(OK, "stale drift",
+                           "not measured — run via sync.py, which supplies the set of "
+                           "records the run touched"))
+        return out
+
+    base_stale = baseline.get("stale_counts", {})
+    for table, now in sorted(stale.items()):
+        before = base_stale.get(table)
+        if before is None:
+            out.append(Finding(OK, "stale drift",
+                               f"{table}: {now['stale']} of {now['base']} rows "
+                               f"({now['pct']}%) not in this run's payload — no "
+                               f"baseline recorded"))
+            continue
+        was = before.get("stale", 0)
+        # Growth relative to baseline, not an absolute ceiling: the level itself is a
+        # standing condition, the movement is the news.
+        grew = was and (100.0 * (now["stale"] - was) / was) > STALE_GROWTH_WARN_PCT
+        out.append(Finding(
+            WARN if grew else OK, "stale drift",
+            f"{table}: {now['stale']} of {now['base']} rows ({now['pct']}%) not in "
+            f"this run's payload (baseline {was})"
+            + (" — growing; consider prune_awards.py" if grew else "")))
+    return out
+
+
 # ── io ────────────────────────────────────────────────────────────────────────
 
 def load_json(path: str) -> dict:
@@ -392,7 +462,8 @@ def load_base() -> dict:
     return data
 
 
-def write_report(findings: list[Finding], rates: dict, counts: dict, status: str) -> None:
+def write_report(findings: list[Finding], rates: dict, counts: dict, stale: dict,
+                 status: str) -> None:
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         "# Base health",
@@ -416,6 +487,17 @@ def write_report(findings: list[Finding], rates: dict, counts: dict, status: str
     for t, n in sorted(counts.items()):
         lines.append(f"| {t} | {n} |")
 
+    if stale:
+        lines += ["", "## Stale records", "",
+                  "Rows in the base that the last sync did not write to. `sync.py` only",
+                  "upserts, so anything RCJ stops returning stays. Not an error — see",
+                  "`prune_awards.py`, and prune only on positive supersession.",
+                  "",
+                  "| table | in base | touched by sync | stale | rate |",
+                  "| --- | --- | --- | --- | --- |"]
+        for t, v in sorted(stale.items()):
+            lines.append(f"| {t} | {v['base']} | {v['touched']} | {v['stale']} | {v['pct']}% |")
+
     lines += ["", "## Null rates on scoring fields", "",
               "| field | empty | total | rate |", "| --- | --- | --- | --- |"]
     for k, v in sorted(rates.items()):
@@ -429,7 +511,8 @@ def write_report(findings: list[Finding], rates: dict, counts: dict, status: str
 
 # ── main ──────────────────────────────────────────────────────────────────────
 
-def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
+def run(update_baseline: bool = False, quiet: bool = False,
+        touched: dict | None = None) -> tuple[str, list]:
     """Load, check, write the report. Returns (status, findings) — never exits.
 
     Split out of main() so sync.py can call it at the end of the nightly run. That is
@@ -450,6 +533,8 @@ def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
     print("\n[2/3] Checking …")
     baseline = load_json(BASELINE_PATH)
     rates = measure_null_rates(data)
+    # Empty when the checker is run standalone: only sync.py knows what it touched.
+    stale = measure_stale(data, touched or {})
 
     # Written before the comparison, so a --update-baseline run reports against what it
     # just recorded rather than against the state it is replacing. Never automatic: an
@@ -459,6 +544,9 @@ def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
             "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "row_counts": counts,
             "null_rates": rates,
+            # Carried forward when this run could not measure it, so a standalone
+            # --update-baseline does not silently wipe the reference point.
+            "stale_counts": stale or baseline.get("stale_counts", {}),
         }
         os.makedirs(os.path.dirname(BASELINE_PATH), exist_ok=True)
         with open(BASELINE_PATH, "w") as f:
@@ -473,7 +561,8 @@ def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
     findings = (check_state_codes(data)
                 + check_match_keys(data)
                 + check_row_counts(data, previous_counts)
-                + check_null_rates(rates, baseline))
+                + check_null_rates(rates, baseline)
+                + check_stale(stale, baseline))
 
     errors = [f for f in findings if f.severity == ERROR]
     warns = [f for f in findings if f.severity == WARN]
@@ -485,7 +574,7 @@ def run(update_baseline: bool = False, quiet: bool = False) -> tuple[str, list]:
             print(f"  {mark} [{f.group}] {f.message}")
 
     print("\n[3/3] Writing report …")
-    write_report(findings, rates, counts, status)
+    write_report(findings, rates, counts, stale, status)
     print(f"  ✓ {os.path.relpath(REPORT_PATH, HERE)}")
 
     print("\n" + "=" * 60)
