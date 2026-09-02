@@ -4,7 +4,7 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-09-01 22:42 UTC  
+**Last run:** 2026-09-02 07:02 UTC  
 **Status:** OK
 
 ## Checks
