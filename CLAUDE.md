@@ -109,6 +109,16 @@ that got all the way through.
   not at 51. WARN (exit 0) is drift: null rates more than 5pp above baseline,
   counts moving >10%. `activityType` at 12% empty is upstream reality with no local
   remedy — halting the pipeline nightly over it would be worse than the condition.
+  **Stale drift is measured here too, and only here (added 2026-09-02).** `sync.py`
+  passes `run()` the set of Airtable record ids it wrote; the checker subtracts that
+  from the base and reports the remainder per table. Row counts cannot see this —
+  Awards 1841 → 1841 reads as stable whether or not a third of it is stale. Awards and
+  Orgs only: untouched Opportunities/Events are the deliberate OPEN/CLOSING_SOON and
+  UPCOMING filters, and States' one untouched row is the `US` pseudo-row, so counting
+  those would bury the signal. Never ERROR, and WARN only on >10% growth over
+  baseline — the level is a standing condition, the movement is the news. Run
+  standalone the checker has no touched set and says "not measured"; do not "fix" that
+  by treating a missing set as everything-stale.
   **The state check has three layers because one is not enough.** Shape (2 uppercase
   letters) alone would have missed the real 2026-08-04 bug: `AL` and `VI` are both
   shape-valid. Membership against `States.code` catches Virginia→`VI`; only
@@ -198,6 +208,9 @@ that got all the way through.
   `data/award-prune-plan-2026-08-31.json`, recovery backup in
   `data/award-prune-backup-20260831-190058.json` (the only way back: RCJ no longer
   returns those ids, so the sync cannot recreate them).
+  **Now measured nightly** — see the `## Stale records` section of
+  `data/base-health.md` and its git history for the trend (334 Awards / 84 Orgs on
+  2026-09-02). The numbers no longer require an ad-hoc script.
   **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
   duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
   do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native

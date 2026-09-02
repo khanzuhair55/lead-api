@@ -57,6 +57,13 @@ long after the sync is fine. If the log and the base ever disagree, check
 `sync_state.json`: it's written only after the summary block, so its mtime and counts can
 only have come from a run that finished.
 
+The summary's `rows synced` figures are **payload counts — rows in this run's RCJ pull —
+not rows in the table.** They are normally smaller, and it is not a fault: the sync only
+upserts and never deletes, so anything RCJ has stopped returning stays in the base; and
+Opportunities and Events are pulled filtered (OPEN/CLOSING_SOON, UPCOMING), so every
+closed opportunity and past event is legitimately left untouched. Table counts and the
+stale gap are in [`data/base-health.md`](data/base-health.md).
+
 Run to check the *contents* of the base, not just that its fields exist (read-only, no
 writes to Airtable):
 ```
@@ -70,6 +77,14 @@ drift, such as a null rate climbing more than 5 points above baseline, which rep
 exits 0. The split is deliberate: 12% of awards arriving with an empty `activityType` is
 upstream reality that cannot be fixed from here, and halting the pipeline nightly over a
 condition with no local remedy is worse than the condition.
+
+When it is run by `sync.py`, the sync hands it the set of Airtable record ids the run
+wrote to, and it reports **stale drift**: rows in the base that were not in the payload.
+Row counts alone cannot see this — Awards going 1841 → 1841 looks stable whether or not
+a third of those rows are stale. Run standalone, the checker has no such set and reports
+the drift as not measured. Stale drift never errors and only warns when it grows more
+than 10% above baseline: the level itself is a standing condition, and pruning is a
+deliberate, ask-first operation (`prune_awards.py`, and only on positive supersession).
 
 Findings go to [`data/base-health.md`](data/base-health.md), which is committed
 when it changes, so drift is legible in `git log` rather than buried in `sync.log`.
@@ -314,11 +329,12 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
   `data/leads-shortlist.md` if it changed (see "BD lead shortlisting" above)
 - `check_base_health.py` — value-level base health checks: state-code shape/membership/
-  name-agreement, blank or duplicated match keys, row-count movement, and null rates on
-  scoring fields. Read-only; `--update-baseline` to re-record the comparison point
+  name-agreement, blank or duplicated match keys, row-count movement, null rates on
+  scoring fields, and stale drift (base rows the sync did not touch). Read-only;
+  `--update-baseline` to re-record the comparison point
 - `data/base-health.md` — generated health report, rewritten on every run
-- `data/base-health-baseline.json` — recorded null rates and row counts the checks
-  compare against; updated only via `--update-baseline`
+- `data/base-health-baseline.json` — recorded null rates, row counts and stale counts
+  the checks compare against; updated only via `--update-baseline`
 - `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
 - `seed_facilities.py` — one-time Facilities table creation + load from CSV
 - `data/facilities_merged.csv` — source roster for the Facilities table (RHC/CAH/FQHC, 9,804 rows)

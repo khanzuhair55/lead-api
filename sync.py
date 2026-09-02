@@ -468,8 +468,14 @@ def preflight_key_uniqueness(base) -> None:
 
 # ── Airtable upsert ───────────────────────────────────────────────────────────
 
-def upsert_orgs(table, orgs: list[dict]) -> tuple[int, int]:
-    """Match Orgs on `orgKeys`, not on `orgName`. Returns (updated, created).
+def upsert_orgs(table, orgs: list[dict]) -> tuple[int, int, set[str]]:
+    """Match Orgs on `orgKeys`, not on `orgName`. Returns (updated, created, touched).
+
+    `touched` is the set of Airtable record ids this run wrote to. It is what lets
+    check_base_health.py measure stale drift: base rows minus touched rows. Record ids
+    rather than orgKeys aliases, so the checker needs no alias parsing of its own —
+    and because several aliases can resolve to one record after a manual merge, which
+    is why the touched count is smaller than the unique-awardee count.
 
     orgName used to be the upsert key, which quietly made every UI rename a
     duplicate-generating event: the sync creates a record named exactly
@@ -492,7 +498,7 @@ def upsert_orgs(table, orgs: list[dict]) -> tuple[int, int]:
     would silently collapse back to a single award.
     """
     if not orgs:
-        return (0, 0)
+        return (0, 0, set())
 
     alias_to_id: dict[str, str] = {}
     for rec in table.all(fields=["orgName", ORG_KEYS_FIELD]):
@@ -522,11 +528,12 @@ def upsert_orgs(table, orgs: list[dict]) -> tuple[int, int]:
             "layer":        "1",
         }})
 
+    touched = set(merged)
     if updates:
         table.batch_update(updates)
     if creates:
-        table.batch_create(creates, typecast=True)
-    return (len(updates), len(creates))
+        touched.update(r["id"] for r in table.batch_create(creates, typecast=True))
+    return (len(updates), len(creates), touched)
 
 
 def upsert_table(
@@ -603,7 +610,7 @@ def run_sync():
     # ── Orgs (derived from Awards) ────────────────────────────
     print("\n[3/5] Building Orgs from Awards …")
     orgs = build_orgs(raw_awards, at_award_records)
-    n_updated, n_created = upsert_orgs(orgs_tbl, orgs)
+    n_updated, n_created, org_touched_ids = upsert_orgs(orgs_tbl, orgs)
     n_orgs = n_updated + n_created
     print(f"  ✓ {n_orgs} orgs upserted — {n_updated} matched on {ORG_KEYS_FIELD}, "
           f"{n_created} new ({len(orgs)} unique awardees)")
@@ -646,6 +653,8 @@ def run_sync():
     if previous_counts and all(k in previous_counts for k in ("states", "awards", "orgs", "opportunities", "events")):
         total_previous = sum(previous_counts[k] for k in ("states", "awards", "orgs", "opportunities", "events"))
     print(f"  Total         : {total_current:>4} rows   Δ vs last sync: {format_delta(total_current, total_previous)}")
+    print("  (rows synced = rows in this run's RCJ payload, not rows in the table —")
+    print("   table counts and stale drift are in data/base-health.md)")
 
     save_current_counts(current_counts)
 
@@ -660,16 +669,18 @@ def run_sync():
         print(f"\nKnown duplicate awards skipped ({n_dupes_skipped}): see KNOWN_DUPLICATE_AWARD_IDS in sync.py")
 
     print("=" * 60)
-    return {
-        "states": n_states,
-        "awards": n_awards,
-        "orgs": n_orgs,
-        "opportunities": n_opps,
-        "events": n_events,
+
+    # Airtable record ids written this run, per table. Only sync.py knows this: the
+    # health check can see Awards go 1841 → 1841 and call it stable without ever
+    # noticing that a third of those rows were not in today's payload.
+    touched = {
+        "Awards": {r["id"] for r in at_award_records},
+        "Orgs":   org_touched_ids,
     }
+    return current_counts, touched
 
 
-def run_health_checks() -> str:
+def run_health_checks(touched: dict[str, set[str]] | None = None) -> str:
     """Run the value-level base health checks after a completed sync.
 
     Called from here rather than from a cron wrapper because cron runs sync.py
@@ -687,7 +698,7 @@ def run_health_checks() -> str:
         return "SKIPPED"
 
     try:
-        status, _ = check_base_health.run()
+        status, _ = check_base_health.run(touched=touched)
         if check_base_health.commit_report():
             print("  ✓ committed data/base-health.md")
         return status
@@ -703,10 +714,10 @@ def run_idempotency_check():
     print("=" * 60)
 
     print("\n>>> Run 1 <<<")
-    counts1 = run_sync()
+    counts1, _ = run_sync()
 
     print("\n>>> Run 2 <<<")
-    counts2 = run_sync()
+    counts2, _ = run_sync()
 
     print("\n" + "=" * 60)
     print("IDEMPOTENCY RESULT")
@@ -731,11 +742,11 @@ if __name__ == "__main__":
     if "--check-idempotency" in sys.argv:
         run_idempotency_check()
     else:
-        run_sync()
+        _, touched = run_sync()
         # --no-health-check skips this; the checks are read-only and take ~10s, so
         # the flag is for debugging the sync in isolation, not routine use.
         if "--no-health-check" not in sys.argv:
-            health = run_health_checks()
+            health = run_health_checks(touched)
             # The sync itself succeeded — that is what this exit status reports. A
             # structural problem in the base is surfaced loudly and in the committed
             # report, but it does not rewrite the sync's own outcome.
