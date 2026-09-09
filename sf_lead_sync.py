@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 from pyairtable import Api as AirtableApi
 
 from sf_auth_test import SF_API_VERSION, sf_authenticate
-from sf_lead_mappings import SEGMENTS, TARGET_FILTER
+from sf_lead_mappings import FIELD_FALLBACKS, SEGMENTS, TARGET_FILTER
 
 load_dotenv()
 
@@ -45,10 +45,30 @@ def fetch_records(segment):
     return table.all(formula=TARGET_FILTER)
 
 
+def resolve_field(fields, sf_field, at_field):
+    """The Airtable value for one Lead field, honouring FIELD_FALLBACKS.
+
+    Preferred field, then the fallback field, then the literal default. Returns
+    None when nothing resolves, which the caller drops from the payload — an
+    empty Airtable field should leave the existing Salesforce value alone, not
+    blank it.
+    """
+    value = fields.get(at_field)
+    if value:
+        return value
+
+    fallback_field, default = FIELD_FALLBACKS.get(sf_field, (None, None))
+    if fallback_field:
+        value = fields.get(fallback_field)
+        if value:
+            return value
+    return default
+
+
 def build_lead_payload(fields, segment):
     payload = {}
     for sf_field, at_field in segment["lead_fields"].items():
-        value = fields.get(at_field)
+        value = resolve_field(fields, sf_field, at_field)
         if value:
             payload[sf_field] = value
 

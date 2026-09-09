@@ -319,6 +319,11 @@ def filter_opportunities(raw: list[dict]) -> tuple[list[dict], list[str]]:
 # that map to the record. Never edited by hand — see upsert_orgs() for why.
 ORG_KEYS_FIELD = "orgKeys"
 
+# Spelled-out state name, derived from States.name by fill_full_state.py. Written
+# here only so preflight_schema_check() covers it: a UI rename of this column would
+# otherwise fail silently at the end of the run rather than before the first write.
+FULL_STATE_FIELD = "fullState"
+
 
 def parse_org_keys(raw: str | None) -> list[str]:
     """Split an orgKeys cell into aliases, ignoring blank lines and stray whitespace."""
@@ -367,7 +372,7 @@ WRITTEN_FIELDS: dict[str, list[str]] = {
     "Awards":        ["id", "state", "fiscalYear", "awardeeName", "federalAmount",
                       "activityType", "programDescription", "stateLink"],
     "Orgs":          ["orgName", "orgType", "layer", "state", "linkedAwards", "awardCount",
-                      ORG_KEYS_FIELD],
+                      ORG_KEYS_FIELD, FULL_STATE_FIELD],
     "Opportunities": ["id", "title", "type", "state", "status", "summary", "budgetMax",
                       "dueDate", "sourceUrl"],
     "Events":        ["id", "title", "state", "eventType", "status", "startAt",
@@ -680,6 +685,34 @@ def run_sync():
     return current_counts, touched
 
 
+def run_full_state_fill() -> str:
+    """Fill `fullState` from States.name after the Orgs upsert.
+
+    Hung off the end of the sync for the same reason the health checks are: cron
+    runs sync.py directly and the crontab cannot be edited from here, so this is
+    what actually gets new Orgs a spelled-out state name the night they appear.
+
+    Never raises and never changes the sync's exit status. `fullState` is a
+    display field for Salesforce merge tags; failing to fill it must not
+    retroactively turn a completed sync into a failed one — sync_state.json has
+    already been written by this point.
+    """
+    try:
+        import fill_full_state
+    except Exception as exc:                                # noqa: BLE001
+        print(f"\n! fullState fill unavailable: {exc}")
+        return "SKIPPED"
+
+    try:
+        summary = fill_full_state.run(fill_full_state.connect())
+        print("\nfullState fill:")
+        print(fill_full_state.format_summary(summary))
+        return "OK"
+    except Exception as exc:                                # noqa: BLE001
+        print(f"\n! fullState fill failed to run: {exc}")
+        return "SKIPPED"
+
+
 def run_health_checks(touched: dict[str, set[str]] | None = None) -> str:
     """Run the value-level base health checks after a completed sync.
 
@@ -743,6 +776,10 @@ if __name__ == "__main__":
         run_idempotency_check()
     else:
         _, touched = run_sync()
+        # --no-full-state skips this. Derived display field only, so like the
+        # health checks it never affects the sync's exit status.
+        if "--no-full-state" not in sys.argv:
+            run_full_state_fill()
         # --no-health-check skips this; the checks are read-only and take ~10s, so
         # the flag is for debugging the sync in isolation, not routine use.
         if "--no-health-check" not in sys.argv:

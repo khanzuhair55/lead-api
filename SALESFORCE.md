@@ -77,11 +77,56 @@ python sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
 python sf_lead_sync.py sorhs             # create/update Leads
 ```
 
-Mapping notes: these are org-level leads with no named contact, so the org name
-goes into **both** `Company` and `LastName` (Salesforce requires `LastName`).
+### Field mapping
+
+| Lead field | Airtable field | Fallback |
+|---|---|---|
+| `Company` | `orgName` | — |
+| `FirstName` | `firstName` | — (optional on Lead) |
+| `LastName` | `lastName` | literal `"Unknown"` |
+| `Email` | `Email` | — |
+| `Phone` | `Phone` | — |
+| `Website` | `Website` | — |
+| `State` | `fullState` | `state` (the 2-letter code) |
+
+Fallbacks live in `FIELD_FALLBACKS` in `sf_lead_mappings.py` and are applied by
+`resolve_field()` in `sf_lead_sync.py`: preferred field, then fallback field,
+then literal. An unresolved field is omitted from the payload rather than sent
+empty, so a blank Airtable cell leaves the existing Salesforce value alone.
+
+**`State` is the spelled-out name** (`fullState`, written by
+`fill_full_state.py` from `States.name`), so email-template merge fields render
+"Alaska" rather than "AK". Verified 2026-09-09 that State/Country picklists are
+**not** enabled on this org — `Lead.State` describes as a plain string(80) with
+zero picklist values and there is no `StateCode` field — so full names are free
+text and need no picklist label matching. **Re-check this with a describe if
+picklists are ever turned on**; with them on, an unaccepted value is rejected or
+silently dropped, the same failure mode as missing FLS.
+
+**`LastName` falls back to the literal `"Unknown"`, never to `orgName`.** Until
+2026-09-09 the org name went into *both* `Company` and `LastName`, because
+Salesforce requires `LastName` and no person name existed. That rendered the
+organization in `{{Lead.FirstName}}`/`{{Lead.LastName}}` salutations, produced a
+Contact named after the org on Lead conversion, and made "researched, nobody
+found" indistinguishable from "not yet researched".
+
+`"Unknown"` is a deliberate, greppable placeholder — do not rename it to
+something cleverer, and **do not write it back into Airtable**. A blank
+`lastName` in Airtable is the research queue; a placeholder there destroys the
+only signal. In Salesforce, a Lead list view filtered on `LastName = "Unknown"`
+*is* that queue. Currently 4 SORHS rows: Colorado Rural Health Center, Well
+Ahead Louisiana, Northern Michigan University Center for Rural Health, and
+Pennsylvania Office of Rural Health — all role or opaque email addresses
+(`mm@`, `wellahead@`, `ruralhealth@`, `lad3@`) with no derivable person.
+
 Fields with no natural Lead equivalent — `orgType`, NOSORH profile URL,
 `BD Shortlist Notes`, and per-segment extras like NPI/CCN — are folded into
 `Description`.
+
+`Facilities` inherits this mapping but has no `fullState`/`firstName`/`lastName`
+columns, so it degrades cleanly to the old behaviour: the 2-letter code via the
+`State` fallback, and `Unknown`. That segment is disabled, so it is theoretical
+until it ships.
 
 The sync reads `Target Status` and never writes it, per the field-ownership
 rule in `CLAUDE.md`.
@@ -93,13 +138,20 @@ deliberate pacing, not a limitation to fix by enabling everything.
 
 | Segment | Enabled | Target rows | Email | Phone | Notes |
 |---------|---------|-------------|-------|-------|-------|
-| `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce |
+| `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce — 51 Leads, 47 with a real person name |
 | `orgs` | no | 370 | 0 | 0 | needs enrichment |
 | `srhas` | no | 39 | 0 | 0 | needs enrichment |
 | `facilities` | no | 105 | 0 | 75 | deferred by choice despite phone coverage |
 
 Counts as of 2026-08-24. Enable a segment by flipping `enabled` in
 `sf_lead_mappings.py`.
+
+**The Lead count reconciles at 51, not 53.** The org holds 54 Leads; 51 carry
+`Airtable_Source_Table__c = "SORHS"` and match the 51 Airtable Target rows
+one-for-one. The other three have a null `Airtable_Record_Id__c` and predate or
+sit outside this sync — two 2025 leads (Oscar Health, ChenMed) and one 2026-09-04
+test row. Anything quoting "53 SORH Leads" is counting some of those; query on
+`Airtable_Source_Table__c` rather than the raw Lead total.
 
 ---
 

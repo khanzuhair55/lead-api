@@ -38,6 +38,16 @@ On `Orgs`, `SORHS`, `SRHAS` and `Facilities`: **code owns `BD Shortlisted` and `
 Shortlist Notes`; the human owns `Target Status`.** No script may ever write
 `Target Status`.
 
+On `Orgs`, `SORHS` and `SRHAS`: **code owns `fullState`; the human owns
+`firstName` and `lastName`.** `fullState` is derived — `fill_full_state.py` joins
+`state` against `States.code` and writes `States.name`, correcting a wrong value in
+place, so never hand-edit it. `firstName`/`lastName` are yours: `derive_sorhs_names.py`
+only ever fills a *blank* cell and never overwrites a name you typed. It also never
+writes the literal `Unknown` — an empty `lastName` is the research queue, and the
+`Unknown` placeholder is substituted at Salesforce payload time only
+(`FIELD_FALLBACKS` in `sf_lead_mappings.py`). Writing it back into Airtable would
+erase the only thing separating "researched, nobody found" from "not yet researched".
+
 On `Orgs` specifically: **code owns `orgKeys`; the human owns `orgName`.** `orgKeys`
 holds the upstream `Awards.awardeeName` values that identify the record and is what
 `sync.py` matches on — never edit it in the UI. `orgName` is a display label the sync
