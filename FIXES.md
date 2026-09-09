@@ -6,6 +6,65 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-09-09 — every Salesforce Lead was named after its own organization
+
+**Commit:** `67c81c9`.
+
+**Symptom.** None visible in Salesforce, which is the whole problem. All 51 SORH
+Leads had a populated `Name`, a populated `Company`, and a populated `State`. Every
+row looked complete. `Name` was identical to `Company` on all 51 — "Colorado Rural
+Health Center" as a person's surname — and `State` was `CO` rather than "Colorado".
+The failure only becomes visible at the point where it costs something: a rendered
+`{{Lead.LastName}}` in an outreach email, or a Contact created by Lead conversion
+carrying the organization's name as a human name.
+
+Corroborating evidence that nobody had looked closely: `SALESFORCE.md` and the
+handoff both stated "53 SORH Leads" for months. The real figure is 51. The org holds
+54 Leads, three of which have a null `Airtable_Record_Id__c` and belong to no
+segment — two 2025 leads and a test row. Anyone counting the raw Lead total got 53 or
+54 and never reconciled it against the 51 Airtable Target rows.
+
+**Cause.** `Lead.LastName` is non-nillable — Salesforce rejects the insert without
+it. At build time the only value available per row was the org name, so
+`_CORE_LEAD_FIELDS` mapped `orgName` into both `Company` and `LastName`. That was a
+deliberate, documented decision, not an accident; what made it a silent failure is
+that satisfying a required field and satisfying it *correctly* are indistinguishable
+from anywhere in the pipeline. Nothing downstream can tell a surname from a company
+name, so nothing could ever complain.
+
+The same shape applied to `State`: the mapping read the `state` column, which holds
+a 2-letter code, and Salesforce accepted it happily because State/Country picklists
+are off on this org and `Lead.State` is a plain `string(80)`.
+
+**Fix.** `LastName` now resolves `lastName` → the literal `"Unknown"`, with **no
+fallback to `orgName`** — chaining it back is the bug, not a safety net. `State`
+resolves `fullState` → `state`. Both go through `FIELD_FALLBACKS` in
+`sf_lead_mappings.py`, applied by `resolve_field()` in `sf_lead_sync.py`.
+
+The greppable `"Unknown"` is what converts this from an invisible failure into a
+queryable one: `LastName = "Unknown"` is a Lead list view listing exactly the rows
+where no person has been identified. That report could not be built before, because
+every row looked identically "done". For the same reason `"Unknown"` is **never**
+written back into Airtable — a blank `lastName` there is the queue, and filling it
+with a placeholder would restore the original condition of everything looking alike.
+
+**The new design has its own quiet surface, deliberately traded for.**
+`build_lead_payload()` omits any field that resolves to nothing rather than sending
+an empty value, so an unfilled `fullState` does not blank the Lead's State — it
+leaves whatever is already there. Combined with the fallback, a broken
+`fill_full_state.py` degrades to the *old* behaviour (2-letter codes) rather than to
+a visible error, and `run_full_state_fill()` is wrapped so it can never fail the
+nightly sync. That is the right trade — a display field must not turn a good sync
+into a failed one — but it means **State silently going back to codes is a possible
+outcome that no exit status will report**. The check is
+`python fill_full_state.py --dry-run`: on a healthy base it writes 0 and reports
+every row already correct. Note too that a *missing* field and an *empty* field are
+identical to `fields.get()`, so pointing the sync at a base without these columns
+(the `Rural Pipeline` staging base, for instance) would lose all enrichment silently
+— see `RURAL_PIPELINE.md`.
+
+---
+
 ## 2026-09-01 — a stalled Airtable write would have hung the nightly run forever
 
 **Commit:** this one.
