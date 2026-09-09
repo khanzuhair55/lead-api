@@ -49,6 +49,31 @@ Not yet confirmed against a live write — worth testing on a single record befo
 building the enrichment script (per the "no test writes without permission" rule
 in `CLAUDE.md`).
 
+### New columns on the main base do NOT appear here
+
+The sync mirrors the fields **named when it was set up**, not "whatever the source
+table has". A column added to `Orgs`/`SORHS`/`SRHAS` later is simply absent from the
+destination until someone edits the sync configuration in the Airtable UI and adds
+it.
+
+Verified 2026-09-09: `fullState`, `firstName` and `lastName` were added to all three
+source tables and filled (1431 rows of `fullState`, 47 SORHS names), and **neither
+Rural Pipeline table gained a single one of them** — `Rural Market Segs` still has 9
+fields, `Rural Facility Targets` still has 13.
+
+This is not a bug, but it is a trap for anyone using this base as the human review
+surface: **the person names and spelled-out states that Salesforce is now being fed
+are invisible here.** A reviewer looking at `Rural Market Segs` sees the 2-letter
+code and no contact name, and would reasonably conclude the enrichment never
+happened. Check the main base, or add the fields to the sync configuration.
+
+It is also one more reason the Salesforce sync reads the main base directly (see
+`SALESFORCE.md`): had it read this one, `sf_lead_mappings.py` would resolve
+`fullState`/`lastName` to nothing on every row and every Lead would silently fall
+back to the 2-letter code and `Unknown` — a total enrichment loss that throws no
+error, because a missing field and an empty field are indistinguishable to
+`fields.get()`.
+
 ## Current contact-data state
 
 As of 2026-08-20, measured on this base:
