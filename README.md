@@ -200,11 +200,53 @@ fields map to which Lead fields, what goes in `Description`), and
 `sf_lead_sync.py` holds the mechanics, the same split as
 `shortlist_criteria.py` / `shortlist_leads.py`.
 
-Two things worth knowing about the mapping. Since these are org-level leads
-with no named contact, `Lead.LastName` — required by Salesforce — is set to
-the org name, same as `Company`. And fields with no natural Lead equivalent
-(`orgType`, NOSORH profile URL, `BD Shortlist Notes`, and per-segment extras)
-are folded into the Lead's `Description`.
+Three things worth knowing about the mapping. `Lead.State` gets the spelled-out
+state name from `fullState` (see "Full state names" below), falling back to the
+2-letter code, so email-template merge fields read "Alaska" not "AK".
+`Lead.LastName` — required by Salesforce — gets `lastName`, falling back to the
+literal `"Unknown"`; it is deliberately *not* the org name any more, since that
+put the organization in the salutation and named the Contact after the org on
+Lead conversion. A Lead view filtered on `LastName = "Unknown"` is the research
+queue. And fields with no natural Lead equivalent (`orgType`, NOSORH profile
+URL, `BD Shortlist Notes`, and per-segment extras) are folded into the Lead's
+`Description`.
+
+#### Full state names
+
+`Orgs`, `SORHS` and `SRHAS` store the state as a 2-letter code. `fullState` on
+each holds the spelled-out name, joined from `States.name` — the base's own
+source of truth for the pair, so nothing hardcodes a state list:
+```
+python fill_full_state.py --dry-run   # report only
+python fill_full_state.py             # write
+```
+`sync.py` runs this itself after the Orgs upsert, so orgs created overnight get
+a `fullState` the same night; `--no-full-state` skips it. Like the health
+checks it never changes the sync's exit status. Rows already holding the right
+value are skipped, so a re-run writes nothing. A code `States` has no row for
+is reported as unresolved rather than guessed at — only `Facilities` carries
+those (territory codes), and it has no `fullState` column.
+
+#### Person names on SORHS
+
+`SORHS` carries the email but no name; `SORH Contacts` carries names but no
+email. Crossing them recovers the person:
+```
+python derive_sorhs_names.py            # report only (default)
+python derive_sorhs_names.py --apply    # write the blanks
+```
+Two tiers, written to `data/sorhs-name-derivation.md` for review before you
+apply. **Tier 1** (40 rows): the email local part matches exactly one person in
+`SORH Contacts` for that org — `dderksen@arizona.edu` → Daniel Derksen. An
+ambiguous match is rejected rather than broken by a tiebreak, and the name
+written is the string a human typed, so no capitalisation is guessed.
+**Tier 2** (7 rows): no contacts match but the local part parses cleanly as
+`first.last` / `first.m.last`. The remaining 4 are role or opaque addresses and
+stay blank.
+
+It only ever fills a blank cell — a name you typed is never overwritten — and
+it never writes `Unknown` into Airtable. That placeholder belongs in Salesforce
+only; a blank `lastName` here is what makes the research queue meaningful.
 
 The source is the main base, *not* the `Rural Pipeline` staging base, even
 though that base holds the same vetted records: its synced fields are
@@ -324,6 +366,9 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `sf_auth_test.py` — Salesforce + Airtable auth handshake test (phase 1 of the lead sync, auth only)
 - `sf_lead_sync.py` — Airtable → Salesforce lead sync mechanics, one segment per run (see "Salesforce lead sync" above)
 - `sf_lead_mappings.py` — the tuning surface for the above: per-segment table, field mapping, and enabled/blocked state
+- `fill_full_state.py` — fills `fullState` on Orgs/SORHS/SRHAS from `States.name`; run by `sync.py` after each sync
+- `derive_sorhs_names.py` — derives SORHS `firstName`/`lastName` by crossing the email local part with `SORH Contacts`
+- `data/sorhs-name-derivation.md` — the review surface for the above: per-row tier, derived name, and evidence
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits

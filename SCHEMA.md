@@ -158,6 +158,9 @@ or by another script are now safe across syncs.
 | Email | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
 | Phone | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
 | Website | multilineText | added by hand 2026-08-04, empty on every row. No script writes it |
+| fullState | multilineText | **code-owned, derived.** Spelled-out state name, written by `fill_full_state.py` from `States.name` keyed on `state`. Added by hand 2026-09-09 so Salesforce merge fields read "Alaska", not "AK". A wrong value is corrected in place on the next run |
+| firstName | multilineText | **human-owned.** empty on every row — Orgs has no contact data to derive from. Added by hand 2026-09-09 |
+| lastName | multilineText | **human-owned.** empty on every row. A blank cell is the research queue — it pushes to Salesforce as the literal `Unknown`, and no script ever writes that placeholder back here |
 | fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
@@ -273,6 +276,9 @@ conversion; see the note below the table.
 | Affiliation | multilineText | |
 | Department | multilineText | |
 | NOSORH Profile URL | multilineText | |
+| fullState | multilineText | **code-owned, derived.** Spelled-out state name, written by `fill_full_state.py` from `States.name` keyed on `state`. Added by hand 2026-09-09 so Salesforce merge fields read "Alaska", not "AK". A wrong value is corrected in place on the next run |
+| firstName | multilineText | **human-owned.** Added by hand 2026-09-09; 47 of 51 filled by `derive_sorhs_names.py`, which only ever fills a blank |
+| lastName | multilineText | **human-owned.** Person surname. A blank cell is the research queue — it pushes to Salesforce as the literal `Unknown`, and no script ever writes that placeholder back here |
 | Contact Count | number | |
 
 **Two bad state codes from that conversion — found and fixed 2026-08-06.** Worth keeping
@@ -313,6 +319,9 @@ correct — Michigan has two offices. Re-run that audit after any future bulk ed
 | orgType | multilineText | added 2026-08-04 (e.g. "RHA") |
 | Email | multilineText | added 2026-08-04, **empty on all 39 rows** — no email gate is applied to SRHAS |
 | Phone | singleLineText | added 2026-08-04 |
+| fullState | multilineText | **code-owned, derived.** Spelled-out state name, written by `fill_full_state.py` from `States.name` keyed on `state`. Added by hand 2026-09-09 so Salesforce merge fields read "Alaska", not "AK". A wrong value is corrected in place on the next run |
+| firstName | multilineText | **human-owned.** added 2026-09-09, empty on all 39 rows — SRHAS has no email to derive a name from |
+| lastName | multilineText | **human-owned.** added 2026-09-09, empty on all 39 rows. A blank cell is the research queue — it pushes to Salesforce as the literal `Unknown`, and no script ever writes that placeholder back here |
 
 ### rhtp spotlight 50
 | Field | Type |

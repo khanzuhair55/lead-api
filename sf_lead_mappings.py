@@ -17,15 +17,37 @@ Segments are rolled out one at a time as contact data becomes available.
 
 # Airtable field names are shared across all four tables for the core
 # contact/identity fields, so this base mapping is reused per segment.
-# Lead.LastName is required by Salesforce and these are org-level leads with
-# no named contact, so the org name goes into both Company and LastName.
 _CORE_LEAD_FIELDS = {
-    "Company": "orgName",
-    "LastName": "orgName",
-    "Email": "Email",
-    "Phone": "Phone",
-    "Website": "Website",
-    "State": "state",
+    "Company":   "orgName",
+    "FirstName": "firstName",
+    "LastName":  "lastName",
+    "Email":     "Email",
+    "Phone":     "Phone",
+    "Website":   "Website",
+    "State":     "fullState",
+}
+
+# What to do when the preferred Airtable field above is empty:
+# (fallback Airtable field or None, literal default or None).
+#
+# `State` prefers the spelled-out `fullState` (written by fill_full_state.py from
+# States.name) so email-template merge fields read "Alaska", not "AK". It falls
+# back to the 2-letter code rather than sending nothing, so an unfilled row — a
+# new Org before the nightly fill, or a Facilities territory code that `States`
+# has no row for — degrades to the old behaviour instead of going blank.
+#
+# `LastName` is required by Salesforce and rejects the insert if blank, so it
+# always resolves to something. It has no fallback *field*: chaining it back to
+# `orgName` is exactly the bug this replaces — it put the organization in the
+# salutation and carried the org name onto the Contact at Lead conversion.
+# "Unknown" is a deliberate literal placeholder, greppable and obviously not a
+# real name. `LastName = "Unknown"` is the research queue: every row where no
+# person has been identified yet. Do not rename it to something cleverer, and do
+# not write it back into Airtable — a blank `lastName` there is what separates
+# "researched, nobody found" from "not yet researched".
+FIELD_FALLBACKS = {
+    "State":    ("state", None),
+    "LastName": (None, "Unknown"),
 }
 
 TARGET_FILTER = "{Target Status}='Target'"
