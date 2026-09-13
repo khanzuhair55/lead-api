@@ -4,7 +4,7 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-09-12 07:02 UTC  
+**Last run:** 2026-09-13 07:02 UTC  
 **Status:** WARN
 
 ## Checks
@@ -14,18 +14,18 @@ two incidents that motivated it.
 | OK | state codes | 13882 values across 5 columns: shape, membership and name agreement all clean |
 | OK | match keys | all keys present and unique across 5 columns (3 allowlisted keyless Orgs) |
 | WARN | row counts | Awards: 1841 → 2433 (+32%) |
-| WARN | row counts | Events: 328 → 385 (+17%) |
+| WARN | row counts | Events: 328 → 387 (+18%) |
 | WARN | row counts | Orgs: 1271 → 1543 (+21%) |
 | WARN | null rates | Awards.activityType: 11.62% → 19.15% empty (+7.5pp) — 466 of 2433 rows |
-| OK | stale drift | Awards: 680 of 2433 rows (27.95%) not in this run's payload — no baseline recorded |
-| OK | stale drift | Orgs: 155 of 1543 rows (10.05%) not in this run's payload — no baseline recorded |
+| OK | stale drift | Awards: 681 of 2433 rows (27.99%) not in this run's payload — no baseline recorded |
+| OK | stale drift | Orgs: 156 of 1543 rows (10.11%) not in this run's payload — no baseline recorded |
 
 ## Row counts
 
 | table | rows |
 | --- | --- |
 | Awards | 2433 |
-| Events | 385 |
+| Events | 387 |
 | Facilities | 9804 |
 | Opportunities | 401 |
 | Orgs | 1543 |
@@ -43,8 +43,8 @@ upserts, so anything RCJ stops returning stays. Not an error — see
 
 | table | in base | touched by sync | stale | rate |
 | --- | --- | --- | --- | --- |
-| Awards | 2433 | 1753 | 680 | 27.95% |
-| Orgs | 1543 | 1388 | 155 | 10.05% |
+| Awards | 2433 | 1752 | 681 | 27.99% |
+| Orgs | 1543 | 1387 | 156 | 10.11% |
 
 ## Null rates on scoring fields
 
