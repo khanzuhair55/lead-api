@@ -13,6 +13,11 @@ in the staging base are read-only). See RURAL_PIPELINE.md.
 Segments are rolled out one at a time as contact data becomes available.
 `enabled: False` means the segment is defined but refuses to run — the
 `blocked_on` string says why.
+
+An optional `skip_record_ids` set drops specific Airtable rows from a segment
+without touching Airtable: they stay `Target` in the base (that is the human's
+field) but never become a Lead. Used for rows that duplicate a Lead another
+segment already pushed.
 """
 
 # Airtable field names are shared across all four tables for the core
@@ -83,9 +88,22 @@ SEGMENTS = {
     "srhas": {
         "table": "SRHAS",
         "source_table_value": "SRHAS",
-        "enabled": False,
-        "blocked_on": "no contact data — 0 of 39 Target rows have Email or Phone",
+        "enabled": True,
+        "blocked_on": None,
         "lead_fields": _CORE_LEAD_FIELDS,
+        # Five SRHAS rows are the same org and/or the same person as a SORHS
+        # Lead already in Salesforce (matched 2026-09-18 on orgName or Email
+        # against the live SORHS Leads). Decision: drop them rather than create
+        # a second Lead for one human. Pinned by record id, not name, so the
+        # skip cannot silently widen if a name is edited in the UI. Skipped rows
+        # are printed on every run, so this list is never invisible.
+        "skip_record_ids": {
+            "recRKZAiWANCvSqyc",  # South Carolina Office of Rural Health — same org, same email as SORHS
+            "recBD0XUNrmAO1XJ3",  # Montana Rural Health Association — same person (natalie.claiborne@) as Montana Office of Rural Health
+            "recZJy1FQPU8ckob1",  # Oregon Rural Health Association — same person (duehmigr@ohsu.edu) as Oregon Office of Rural Health
+            "recVNAixcLSQgo6p5",  # Michigan Center for Rural Health — same org as SORHS (different contact)
+            "reclRBmf9dUgjWO0U",  # Colorado Rural Health Center — same org as SORHS (different contact)
+        },
         "description_parts": [
             ("Org type", "orgType"),
             ("RHIhub", "RHIhub Detail URL"),
