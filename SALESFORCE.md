@@ -75,7 +75,19 @@ python sf_auth_test.py                   # PASS/FAIL for both connections
 python sf_auth_dryrun.py                 # read-only: prove token + resolve Run As user
 python sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
 python sf_lead_sync.py sorhs             # create/update Leads
+python sf_lead_sync.py srhas             # same, for the SRHAS segment
 ```
+
+A failed upsert (an Email Salesforce rejects, say) is printed as `FAILED` and the
+run continues with the next record; the summary line counts failures and the
+exit status is 1 if there were any. Before 2026-09-19 one bad row aborted the
+run for every record after it.
+
+Values are edge-stripped before they are sent (`_clean()` in `sf_lead_sync.py`)
+because hand-entered cells carry stray spaces and Salesforce rejects an Email
+containing any. Only the edges: an *internal* space is a data error to fix in
+Airtable — the SRHAS push found one (`info@ tnruralhealth.org`) and it was
+corrected in the UI, not papered over.
 
 ### Field mapping
 
@@ -117,7 +129,9 @@ only signal. In Salesforce, a Lead list view filtered on `LastName = "Unknown"`
 *is* that queue. Currently 4 SORHS rows: Colorado Rural Health Center, Well
 Ahead Louisiana, Northern Michigan University Center for Rural Health, and
 Pennsylvania Office of Rural Health — all role or opaque email addresses
-(`mm@`, `wellahead@`, `ruralhealth@`, `lad3@`) with no derivable person.
+(`mm@`, `wellahead@`, `ruralhealth@`, `lad3@`) with no derivable person — plus
+2 SRHAS rows since 2026-09-19: Texas Rural Health Association
+(`texasruralhealth@`) and West Virginia Rural Health Association (`info@`).
 
 Fields with no natural Lead equivalent — `orgType`, NOSORH profile URL,
 `BD Shortlist Notes`, and per-segment extras like NPI/CCN — are folded into
@@ -139,18 +153,41 @@ deliberate pacing, not a limitation to fix by enabling everything.
 | Segment | Enabled | Target rows | Email | Phone | Notes |
 |---------|---------|-------------|-------|-------|-------|
 | `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce — 51 Leads, 47 with a real person name |
+| `srhas` | **yes** | 39 | 39 | 27 | live since 2026-09-19 — **34 Leads, not 39**: 5 rows skipped as SORHS duplicates (below); 32 with a real person name |
 | `orgs` | no | 370 | 0 | 0 | needs enrichment |
-| `srhas` | no | 39 | 0 | 0 | needs enrichment |
 | `facilities` | no | 105 | 0 | 75 | deferred by choice despite phone coverage |
 
-Counts as of 2026-08-24. Enable a segment by flipping `enabled` in
-`sf_lead_mappings.py`.
+SORHS counts as of 2026-08-24, SRHAS as of 2026-09-19. Enable a segment by
+flipping `enabled` in `sf_lead_mappings.py`.
 
-**The Lead count reconciles at 51, not 53.** The org holds 54 Leads; 51 carry
-`Airtable_Source_Table__c = "SORHS"` and match the 51 Airtable Target rows
-one-for-one. The other three have a null `Airtable_Record_Id__c` and predate or
-sit outside this sync — two 2025 leads (Oscar Health, ChenMed) and one 2026-09-04
-test row. Anything quoting "53 SORH Leads" is counting some of those; query on
+**Five SRHAS rows are deliberately not pushed.** They are the same org and/or
+the same person as a SORHS Lead already in Salesforce, so pushing them would
+put one human in the pipeline twice. Matched 2026-09-18 on `orgName` *or*
+`Email` against the live SORHS Leads — the earlier prediction of three
+(Colorado, Michigan, South Carolina) was name-only and missed the two where a
+single person runs both the state office and the association:
+
+| SRHAS row | Duplicates SORHS Lead | Why |
+|---|---|---|
+| South Carolina Office of Rural Health | same | same org, same email |
+| Montana Rural Health Association | Montana Office of Rural Health | same person (`natalie.claiborne@`) |
+| Oregon Rural Health Association | Oregon Office of Rural Health | same person (`duehmigr@ohsu.edu`) |
+| Michigan Center for Rural Health | same | same org, different contact |
+| Colorado Rural Health Center | same | same org, different contact |
+
+They are pinned by record id in `skip_record_ids` on the `srhas` segment. They
+stay `Target` in Airtable — `Target Status` is the human's field and the skip
+must not leak into it — and every run prints them as `skipping`, so the list
+is never invisible. A skip id that matches no Target row is printed as a
+WARNING: that means the row was deleted or the id is wrong, and the list should
+be looked at rather than trusted. When hunting cross-table duplicates, match on
+email as well as name; the name-only pass is what undercounted.
+
+**The Lead count reconciles at 88 = 51 + 34 + 3.** 51 carry
+`Airtable_Source_Table__c = "SORHS"` and 34 carry `"SRHAS"`, each matching its
+pushed Airtable rows one-for-one. The other three have a null
+`Airtable_Record_Id__c` and predate or sit outside this sync — two 2025 leads
+(Oscar Health, ChenMed) and one 2026-09-04 test row. Query on
 `Airtable_Source_Table__c` rather than the raw Lead total.
 
 ---
@@ -192,10 +229,10 @@ distinct Leads.
 The actual problem is **one real-world org existing as several Airtable
 records**, which the upsert key cannot detect:
 
-- **Same org in two tables** — becomes 2 Leads the moment `srhas` is enabled:
-  - Colorado Rural Health Center (SORHS + SRHAS)
-  - Michigan Center for Rural Health (SORHS + SRHAS)
-  - South Carolina Office of Rural Health (SORHS + SRHAS)
+- **Same org in two tables** — **resolved 2026-09-19** for SORHS/SRHAS by the
+  `skip_record_ids` mechanism (see "Segment status"): the five overlapping
+  SRHAS rows are not pushed. The same check will be needed against Orgs and
+  Facilities before those segments are enabled.
 - **Duplicated within `Orgs`** — likely genuine dupes from the `awardeeName`
   derivation: Freestone Medical Center, Molina Healthcare of Texas, Superior
   Health Plan (2 each).
@@ -204,17 +241,22 @@ records**, which the upsert key cannot detect:
   Hospital ×3). These are plausibly *legitimate* separate leads, but that is a
   decision, not an obvious answer.
 
-Only SORHS is live and it is clean, so nothing is broken today. This bites when
-the second segment is enabled.
+SORHS and SRHAS are live and clean between them. The within-`Orgs` and
+within-`Facilities` questions are still open and bite when those segments are
+enabled.
 
 ## 4. Salesforce duplicate rules — unknown
 
 Nobody has checked whether the org has active duplicate rules on `Lead`
 (Setup → Duplicate Management). If it does, they may block or flag inserts once
-volume rises. Worth confirming before the next segment.
+volume rises. Worth confirming before the next segment. Tried 2026-09-18: the
+integration user cannot query `DuplicateRule` via the REST or Tooling API
+(`INVALID_TYPE`), so this has to be read in the Setup UI by a human. The 34
+SRHAS inserts went through without any duplicate-rule error, which suggests no
+blocking rule on Email/Company at least.
 
 ## 5. Cadence — manual by choice
 
-No cron. Every run is by hand. Revisit once more than one segment is live; if
-it is ever automated, follow the repo convention that unattended jobs commit
+No cron. Every run is by hand. Two segments are live now, so this is due a
+revisit; if it is ever automated, follow the repo convention that unattended jobs commit
 but never push.

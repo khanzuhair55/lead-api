@@ -191,10 +191,10 @@ python sf_lead_sync.py sorhs --dry-run   # print what would be sent, no writes
 python sf_lead_sync.py sorhs             # actually create/update Leads
 ```
 
-**Segments roll out one at a time**, as each one's contact data lands. Only
-`sorhs` is enabled today (51/51 rows have Email and Phone); `orgs`, `srhas`
-and `facilities` are defined but refuse to run, printing what they're blocked
-on. Enable a segment in [`sf_lead_mappings.py`](sf_lead_mappings.py) once its
+**Segments roll out one at a time**, as each one's contact data lands. `sorhs`
+(51 Leads) and `srhas` (34 Leads — 5 of its 39 rows are skipped as SORHS
+duplicates, see `SALESFORCE.md`) are enabled today; `orgs` and `facilities`
+are defined but refuse to run, printing what they're blocked on. Enable a segment in [`sf_lead_mappings.py`](sf_lead_mappings.py) once its
 contact data is sorted — that file is the tuning surface (which table, which
 fields map to which Lead fields, what goes in `Description`), and
 `sf_lead_sync.py` holds the mechanics, the same split as

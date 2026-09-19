@@ -53,16 +53,30 @@ def resolve_field(fields, sf_field, at_field):
     empty Airtable field should leave the existing Salesforce value alone, not
     blank it.
     """
-    value = fields.get(at_field)
+    value = _clean(fields.get(at_field))
     if value:
         return value
 
     fallback_field, default = FIELD_FALLBACKS.get(sf_field, (None, None))
     if fallback_field:
-        value = fields.get(fallback_field)
+        value = _clean(fields.get(fallback_field))
         if value:
             return value
     return default
+
+
+def _clean(value):
+    """Strip edge whitespace from a string cell; leave everything else alone.
+
+    Hand-entered contact cells carry stray spaces (`'andy@x.org '`, `' 928-...'`),
+    and Salesforce rejects an Email with any whitespace in it — which, because
+    upsert_lead raises, used to abort the run for every record after it. Only
+    the edges are touched: an internal space (`'info@ x.org'`) is a data error
+    to fix in Airtable, not something to guess at here.
+    """
+    if isinstance(value, str):
+        return value.strip()
+    return value
 
 
 def build_lead_payload(fields, segment):
@@ -108,16 +122,38 @@ def main():
     records = fetch_records(segment)
     print(f"Found {len(records)} {segment['table']} records at Target Status = 'Target'")
 
+    skip_ids = segment.get("skip_record_ids", set())
+    if skip_ids:
+        skipped = [r for r in records if r["id"] in skip_ids]
+        records = [r for r in records if r["id"] not in skip_ids]
+        for r in skipped:
+            print(f"skipping {r['id']} ({r['fields'].get('orgName')}): in skip_record_ids")
+        missing = skip_ids - {r["id"] for r in skipped}
+        if missing:
+            # A skip id that matched nothing is either a deleted row or a typo;
+            # either way the list is stale and should be looked at, not trusted.
+            print(f"WARNING: {len(missing)} skip_record_ids not found in Target rows: {sorted(missing)}")
+        print(f"{len(records)} records after skips")
+
     if not dry_run:
         access_token, instance_url = sf_authenticate()
 
     created = updated = 0
+    failed = []
     for record in records:
         payload = build_lead_payload(record["fields"], segment)
         if dry_run:
             print(f"[dry-run] would upsert {record['id']}: {payload}")
             continue
-        status = upsert_lead(access_token, instance_url, record["id"], payload)
+        try:
+            status = upsert_lead(access_token, instance_url, record["id"], payload)
+        except requests.HTTPError as e:
+            # One bad row (an Email Salesforce won't accept, say) must not take
+            # the rest of the segment down with it. Report and keep going; the
+            # non-zero exit at the end is what says the run was not clean.
+            failed.append(record["id"])
+            print(f"FAILED {record['id']} ({payload.get('Company')}): {e.response.text}")
+            continue
         if status == 201:
             created += 1
             action = "created"
@@ -129,7 +165,9 @@ def main():
     if dry_run:
         print(f"\n[dry-run] would upsert {len(records)} Leads from {name}.")
     else:
-        print(f"\n{name}: {created} created, {updated} updated ({len(records)} total).")
+        print(f"\n{name}: {created} created, {updated} updated, {len(failed)} failed ({len(records)} total).")
+        if failed:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
