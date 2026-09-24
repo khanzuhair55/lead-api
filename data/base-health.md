@@ -4,32 +4,32 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-09-23 07:03 UTC  
+**Last run:** 2026-09-24 07:03 UTC  
 **Status:** WARN
 
 ## Checks
 
 | severity | group | detail |
 | --- | --- | --- |
-| OK | state codes | 15491 values across 5 columns: shape, membership and name agreement all clean |
+| OK | state codes | 15503 values across 5 columns: shape, membership and name agreement all clean |
 | OK | match keys | all keys present and unique across 5 columns (3 allowlisted keyless Orgs) |
-| WARN | row counts | Awards: 1841 → 3487 (+89%) |
+| WARN | row counts | Awards: 1841 → 3498 (+90%) |
 | WARN | row counts | Events: 328 → 418 (+27%) |
-| WARN | row counts | Opportunities: 369 → 409 (+11%) |
-| WARN | row counts | Orgs: 1271 → 2098 (+65%) |
-| WARN | null rates | Awards.activityType: 11.62% → 20.71% empty (+9.1pp) — 722 of 3487 rows |
-| OK | stale drift | Awards: 963 of 3487 rows (27.62%) not in this run's payload — no baseline recorded |
-| OK | stale drift | Orgs: 162 of 2098 rows (7.72%) not in this run's payload — no baseline recorded |
+| WARN | row counts | Opportunities: 369 → 410 (+11%) |
+| WARN | row counts | Orgs: 1271 → 2099 (+65%) |
+| WARN | null rates | Awards.activityType: 11.62% → 20.64% empty (+9.0pp) — 722 of 3498 rows |
+| OK | stale drift | Awards: 972 of 3498 rows (27.79%) not in this run's payload — no baseline recorded |
+| OK | stale drift | Orgs: 160 of 2099 rows (7.62%) not in this run's payload — no baseline recorded |
 
 ## Row counts
 
 | table | rows |
 | --- | --- |
-| Awards | 3487 |
+| Awards | 3498 |
 | Events | 418 |
 | Facilities | 9804 |
-| Opportunities | 409 |
-| Orgs | 2098 |
+| Opportunities | 410 |
+| Orgs | 2099 |
 | SORH Contacts | 416 |
 | SORHS | 51 |
 | SRHAS | 39 |
@@ -44,18 +44,18 @@ upserts, so anything RCJ stops returning stays. Not an error — see
 
 | table | in base | touched by sync | stale | rate |
 | --- | --- | --- | --- | --- |
-| Awards | 3487 | 2524 | 963 | 27.62% |
-| Orgs | 2098 | 1936 | 162 | 7.72% |
+| Awards | 3498 | 2526 | 972 | 27.79% |
+| Orgs | 2099 | 1939 | 160 | 7.62% |
 
 ## Null rates on scoring fields
 
 | field | empty | total | rate |
 | --- | --- | --- | --- |
-| `Awards.activityType` | 722 | 3487 | 20.71% |
-| `Awards.federalAmount` | 0 | 3487 | 0.0% |
-| `Awards.fiscalYear` | 0 | 3487 | 0.0% |
-| `Awards.programDescription` | 179 | 3487 | 5.13% |
-| `Awards.state` | 0 | 3487 | 0.0% |
+| `Awards.activityType` | 722 | 3498 | 20.64% |
+| `Awards.federalAmount` | 0 | 3498 | 0.0% |
+| `Awards.fiscalYear` | 0 | 3498 | 0.0% |
+| `Awards.programDescription` | 179 | 3498 | 5.12% |
+| `Awards.state` | 0 | 3498 | 0.0% |
 | `SORHS.Contact Count` | 1 | 51 | 1.96% |
 | `SORHS.Email` | 0 | 51 | 0.0% |
 | `SRHAS.States Covered` | 0 | 39 | 0.0% |
