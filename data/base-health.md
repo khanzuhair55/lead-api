@@ -4,7 +4,7 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-09-26 07:03 UTC  
+**Last run:** 2026-09-27 07:03 UTC  
 **Status:** WARN
 
 ## Checks
@@ -15,7 +15,7 @@ two incidents that motivated it.
 | OK | match keys | all keys present and unique across 5 columns (3 allowlisted keyless Orgs) |
 | WARN | row counts | Awards: 1841 → 3566 (+94%) |
 | WARN | row counts | Events: 328 → 430 (+31%) |
-| WARN | row counts | Opportunities: 369 → 413 (+12%) |
+| WARN | row counts | Opportunities: 369 → 414 (+12%) |
 | WARN | row counts | Orgs: 1271 → 2145 (+69%) |
 | WARN | null rates | Awards.activityType: 11.62% → 20.27% empty (+8.7pp) — 723 of 3566 rows |
 | OK | stale drift | Awards: 1233 of 3566 rows (34.58%) not in this run's payload — no baseline recorded |
@@ -28,7 +28,7 @@ two incidents that motivated it.
 | Awards | 3566 |
 | Events | 430 |
 | Facilities | 9804 |
-| Opportunities | 413 |
+| Opportunities | 414 |
 | Orgs | 2145 |
 | SORH Contacts | 416 |
 | SORHS | 51 |
