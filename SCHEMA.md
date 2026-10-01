@@ -161,6 +161,9 @@ or by another script are now safe across syncs.
 | fullState | multilineText | **code-owned, derived.** Spelled-out state name, written by `fill_full_state.py` from `States.name` keyed on `state`. Added by hand 2026-09-09 so Salesforce merge fields read "Alaska", not "AK". A wrong value is corrected in place on the next run |
 | firstName | multilineText | **human-owned.** empty on every row — Orgs has no contact data to derive from. Added by hand 2026-09-09 |
 | lastName | multilineText | **human-owned.** empty on every row. A blank cell is the research queue — it pushes to Salesforce as the literal `Unknown`, and no script ever writes that placeholder back here |
+| Email 2 / Phone2 | multilineText | added by hand ~2026-09. Second contact's details, filled during enrichment. Not read by any script yet |
+| firstName2 / lastName2 | multilineText | added by hand ~2026-09. **Human-owned** second contact name. Not read by any script yet |
+| sfready | checkbox | added by hand ~2026-09. **Human-owned** — the final tick for the Salesforce push. `sf_lead_sync.py orgs` pushes only `Target Status = Target` AND `sfready`. No script writes it. See `SALESFORCE.md` |
 | fitScore | number | **TODO**: not yet computed by any script — logic not yet defined |
 | connectorValue | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |

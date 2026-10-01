@@ -42,7 +42,14 @@ def parse_args():
 
 def fetch_records(segment):
     table = AirtableApi(AIRTABLE_TOKEN).table(AIRTABLE_BASE_ID, segment["table"])
-    return table.all(formula=TARGET_FILTER)
+    return table.all(formula=segment_filter(segment))
+
+
+def segment_filter(segment):
+    gate = segment.get("require_checkbox")
+    if gate:
+        return f"AND({TARGET_FILTER}, {{{gate}}})"
+    return TARGET_FILTER
 
 
 def resolve_field(fields, sf_field, at_field):
@@ -120,7 +127,7 @@ def main():
         sys.exit(1)
 
     records = fetch_records(segment)
-    print(f"Found {len(records)} {segment['table']} records at Target Status = 'Target'")
+    print(f"Found {len(records)} {segment['table']} records matching {segment_filter(segment)}")
 
     skip_ids = segment.get("skip_record_ids", set())
     if skip_ids:

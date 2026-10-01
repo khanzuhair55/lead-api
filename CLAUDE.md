@@ -48,6 +48,10 @@ writes the literal `Unknown` — an empty `lastName` is the research queue, and 
 (`FIELD_FALLBACKS` in `sf_lead_mappings.py`). Writing it back into Airtable would
 erase the only thing separating "researched, nobody found" from "not yet researched".
 
+On `Orgs`, **the human owns `sfready`** — the final tick before a row is pushed to
+Salesforce. `sf_lead_sync.py orgs` requires both `Target Status = Target` and
+`sfready`; no script ever writes it.
+
 On `Orgs` specifically: **code owns `orgKeys`; the human owns `orgName`.** `orgKeys`
 holds the upstream `Awards.awardeeName` values that identify the record and is what
 `sync.py` matches on — never edit it in the UI. `orgName` is a display label the sync

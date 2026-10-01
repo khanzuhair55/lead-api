@@ -48,6 +48,15 @@ fields are read-only so enrichment has nowhere to write, and it drifts (see
 `RURAL_PIPELINE.md`). `Rural Pipeline` remains a human review surface with no
 code reading it.
 
+**The `orgs` segment has a second gate: `sfready`.** It pushes only rows that are
+`Target` *and* have the hand-owned `sfready` checkbox ticked (`require_checkbox` in
+`sf_lead_mappings.py`). `Target` means "worth pursuing"; `sfready` means "contact
+enrichment is done, send it" — the final tick before a row becomes a Lead. Added
+2026-10-01 because Orgs has 420 Target rows and enrichment lands a few at a time;
+without it, enabling the segment would push every unenriched row as `Unknown`.
+No script writes `sfready`. Other segments are not gated (SORHS/SRHAS were fully
+enriched before going live and have no such column).
+
 **Record IDs do not carry across bases.** The same logical row has entirely
 different record IDs in the two bases. Since `Airtable_Record_Id__c` is the
 upsert key, changing source base silently duplicates every Lead unless the
@@ -154,7 +163,7 @@ deliberate pacing, not a limitation to fix by enabling everything.
 |---------|---------|-------------|-------|-------|-------|
 | `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce — 51 Leads, 47 with a real person name |
 | `srhas` | **yes** | 39 | 39 | 27 | live since 2026-09-19 — **34 Leads, not 39**: 5 rows skipped as SORHS duplicates (below); 32 with a real person name |
-| `orgs` | no | 370 | 0 | 0 | needs enrichment |
+| `orgs` | no | 420 | 13 rows with Email or Phone | | gated on `sfready` — 9 ticked as of 2026-10-01; enrichment in progress |
 | `facilities` | no | 105 | 0 | 75 | deferred by choice despite phone coverage |
 
 SORHS counts as of 2026-08-24, SRHAS as of 2026-09-19. Enable a segment by
