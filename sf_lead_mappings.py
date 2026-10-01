@@ -18,6 +18,11 @@ An optional `skip_record_ids` set drops specific Airtable rows from a segment
 without touching Airtable: they stay `Target` in the base (that is the human's
 field) but never become a Lead. Used for rows that duplicate a Lead another
 segment already pushed.
+
+An optional `require_checkbox` names a checkbox that must also be ticked for
+a row to push — `AND(Target Status = "Target", {field})`. It is a second,
+later human decision: `Target` means "worth pursuing", the checkbox means
+"enrichment is done, send it". Like `Target Status`, no script writes it.
 """
 
 # Airtable field names are shared across all four tables for the core
@@ -78,7 +83,13 @@ SEGMENTS = {
         # Reading the main base also sidesteps the staging base's stale rows —
         # 15 of its 385 Orgz rows are records already decided against. See
         # RURAL_PIPELINE.md.
-        "blocked_on": "no contact data — 0 of 370 Target rows have Email or Phone",
+        # Orgs is too large to push wholesale while enrichment is partial, so
+        # only rows the human has also ticked `sfready` are eligible.
+        "require_checkbox": "sfready",
+        "blocked_on": (
+            "enrichment in progress — 9 of 420 Target rows ticked sfready "
+            "(2026-10-01); enable once the first batch is ready"
+        ),
         "lead_fields": _CORE_LEAD_FIELDS,
         "description_parts": [
             ("Org type", "orgType"),
