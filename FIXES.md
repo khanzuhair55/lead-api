@@ -6,6 +6,46 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-10-01 — a row repeated by RCJ's paging aborted the nightly sync at Awards
+
+**Commit:** this one.
+
+**Symptom.** Loud, not silent. The 07:00 UTC run upserted States and then died at
+Awards with Airtable `422 INVALID_RECORDS`: "You cannot update the same record
+multiple times in a single request". Orgs, Opportunities, Events and the base health
+check never ran, which is why there is no 2026-10-01 `Base health` commit.
+`sync_state.json` was not written, so it kept the 2026-09-30 counts. Awards batches
+before the failing one had already been written, which is harmless because the sync
+only upserts. The 2026-10-02 run completed normally and caught everything up.
+
+**Cause.** RCJ's `/awards` payload contained one award `id` twice, and Airtable
+rejects a whole upsert batch that names a key more than once. `rcj_paginate()` pages
+by offset, and the dataset was changing during the pull (2726 → 2561 → 2614 awards
+across three pulls). A row that moves across a page boundary between two requests
+comes back on both pages. The 2026-10-01 payload was not kept, so this cause is
+inferred. Two facts support it: a re-pull on 2026-10-02 had zero repeated ids, and
+`pull_opportunities()` already dedupes its own merge by id.
+
+**The silent half.** The same shift can go the other way: a row that moves backward
+across a boundary between requests is on *neither* page and is quietly left out of
+that night's pull. This has probably happened before without anyone noticing. Because
+the sync only upserts, a left-out row is not deleted. It just isn't refreshed that
+night, and the next pull picks it up. It does, however, slightly inflate that night's
+`[stale drift]` figure in `data/base-health.md`.
+
+**Fix.** `upsert_table()` now dedupes by `key_field` before writing. It keeps the
+last copy of each key, since that one was fetched later and is no staler, and prints
+`! N duplicate <key> value(s) in payload for <table>` to `sync.log`. The resolution
+is logged rather than silent, so a recurring warning would show that RCJ's paging is
+getting worse. That would be the cue to switch to a stable sort or cursor paging if
+RCJ offers one. It applies to every table, not only Awards.
+
+**Verified.** Against a stub table, not the live base: three records with one
+repeated id produced two upserts, the later copy won, and the warning printed. A
+read-only re-pull of `/awards` returned 2614 rows with no repeated ids.
+
+---
+
 ## 2026-09-09 — every Salesforce Lead was named after its own organization
 
 **Commit:** `67c81c9`.
