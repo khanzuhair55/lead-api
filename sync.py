@@ -552,6 +552,18 @@ def upsert_table(
     if not records:
         return []
 
+    # Airtable 422s an entire batch that names one key twice ("You cannot update the
+    # same record multiple times in a single request"). RCJ pages by offset over a
+    # dataset that churns while we read it, so a row can shift across a page boundary
+    # and come back twice — that killed the 2026-10-01 run at Awards. Keep the last
+    # copy (fetched later, so no staler) and say so; a row shifted the other way is
+    # skipped tonight and picked up tomorrow, which upsert-only makes harmless.
+    by_key = {rec.get(key_field): rec for rec in records}
+    if len(by_key) < len(records):
+        print(f"  ! {len(records) - len(by_key)} duplicate {key_field} value(s) in payload "
+              f"for {table.id_or_name} — kept last copy of each")
+        records = list(by_key.values())
+
     # pyairtable batch_upsert expects {"fields": {...}} wrappers
     # Strip None/empty values to avoid Airtable errors on blank url/date fields
     wrapped = []
