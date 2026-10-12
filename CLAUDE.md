@@ -207,9 +207,11 @@ that got all the way through.
   `KNOWN_DUPLICATE_AWARD_IDS`. Stale by state: AK 167, DE 120, UT 65, MI 45, OK 18,
   KS 18. Missing-but-returned by state: AK 185, SD 13, NJ 10.
   Consequence, and this is new: every night the sync adds the new ids and keeps the
-  old, so Alaska accumulates **two records for one award**. `score_orgs()` sums award
-  amounts per org, so duplicated awards inflate the amount signal and the shortlist
-  ranking — Alaska is exactly where the 2026-08-25 intake landed.
+  old, so Alaska accumulates **two records for one award**. (Corrected 2026-10-12: this
+  used to say `score_orgs()` sums award amounts and so duplicates inflate the ranking.
+  It doesn't — it takes the *max* `federalAmount` (`shortlist_leads.py:216`), and
+  `relevant_activity` and keywords are a boolean and a union. Duplicates bloat the table
+  and skew the `activityType` null rate; they do not move the shortlist.)
   The skiplist cannot fix this: it filters the RCJ *payload*, and the superseded ids
   are no longer in it. The fix is pruning the 152 superseded records from Airtable.
   **Prune only on positive supersession**, never on absence: "an Airtable award whose
@@ -225,6 +227,9 @@ that got all the way through.
   **Now measured nightly** — see the `## Stale records` section of
   `data/base-health.md` and its git history for the trend (334 Awards / 84 Orgs on
   2026-09-02). The numbers no longer require an ad-hoc script.
+  **By 2026-10-12 this is the dominant WARN source** — 55% of Awards stale, AK reissued
+  repeatedly, and `prune_awards.py` cannot handle "N dead vs 1 live" groups. Per-state
+  breakdown and the proposed fix are in `data/rcj-drift-review-2026-10-12.md`.
   **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
   duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
   do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native
