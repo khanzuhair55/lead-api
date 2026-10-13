@@ -13,7 +13,8 @@ from typing import Any
 
 import requests
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
+from run_guard import guard_run
 
 load_dotenv()
 
@@ -579,11 +580,11 @@ def upsert_table(
 # ── main ──────────────────────────────────────────────────────────────────────
 
 def run_sync():
-    # timeout is (connect, read). pyairtable defaults to None — no timeout at all —
-    # so a stalled write would hang the cron run forever with nothing in the log.
-    # retry_strategy is left at its default (total=5, backoff 0.1, retries 429s and
-    # read errors); adding our own on top would double-retry.
-    at = AirtableApi(AIRTABLE_TOKEN, timeout=(10, 30))
+    # make_api, not pyairtable.Api(timeout=...): pyairtable 3.4.0 stores that timeout
+    # and never sends it, which is how the 2026-10-13 run hung for 8.5h in an Awards
+    # upsert (see airtable_client.py and FIXES.md). retry_strategy stays at its default
+    # (total=5, backoff 0.1, retries 429s and read errors).
+    at = make_api(AIRTABLE_TOKEN)
     base = at.base(AIRTABLE_BASE_ID)
 
     states_tbl       = base.table("States")
@@ -783,7 +784,14 @@ def run_idempotency_check():
     print("=" * 60)
 
 
+# A normal run, health checks included, takes ~4 minutes. Generous on purpose: this
+# only exists to stop a hang from lasting until the next night's cron (FIXES.md,
+# 2026-10-13), not to police slow-but-progressing runs.
+MAX_RUNTIME_S = 30 * 60
+
+
 if __name__ == "__main__":
+    guard_run(MAX_RUNTIME_S, "sync.py")
     if "--check-idempotency" in sys.argv:
         run_idempotency_check()
     else:

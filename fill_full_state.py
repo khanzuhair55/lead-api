@@ -27,7 +27,7 @@ import os
 import sys
 
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
 
 load_dotenv()
 
@@ -40,7 +40,7 @@ FULL_FIELD = "fullState"    # spelled-out name, code-owned
 def connect():
     """The Airtable base. Timeout matches sync.py: pyairtable defaults to none,
     so a stalled read would hang a cron run forever with nothing in the log."""
-    at = AirtableApi(os.environ["AIRTABLE_TOKEN"], timeout=(10, 30))
+    at = make_api(os.environ["AIRTABLE_TOKEN"])
     return at.base(os.environ["AIRTABLE_BASE_ID"])
 
 

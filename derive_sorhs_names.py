@@ -40,7 +40,7 @@ import sys
 from collections import defaultdict
 
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
 
 load_dotenv()
 
@@ -221,7 +221,7 @@ def write_report(results: list[dict], updates: list[dict]) -> None:
 
 def main():
     apply = "--apply" in sys.argv
-    at = AirtableApi(os.environ["AIRTABLE_TOKEN"], timeout=(10, 30))
+    at = make_api(os.environ["AIRTABLE_TOKEN"])
     base = at.base(os.environ["AIRTABLE_BASE_ID"])
 
     results = load(base)

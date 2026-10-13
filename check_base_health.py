@@ -26,7 +26,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
 
 load_dotenv()
 
@@ -454,7 +454,7 @@ def load_json(path: str) -> dict:
 
 
 def load_base() -> dict:
-    at = AirtableApi(AIRTABLE_TOKEN, timeout=(10, 30))
+    at = make_api(AIRTABLE_TOKEN)
     base = at.base(AIRTABLE_BASE_ID)
     data = {}
     for name in TABLES:

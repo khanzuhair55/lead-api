@@ -27,7 +27,8 @@ from collections import defaultdict
 
 import requests
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
+from run_guard import guard_run
 
 from shortlist_criteria import (
     COUNTS,
@@ -61,7 +62,7 @@ REPORT_PATH = os.path.join(os.path.dirname(__file__), "data", "leads-shortlist.m
 # ── schema guard ──────────────────────────────────────────────────────────────
 
 def get_schemas() -> dict[str, dict]:
-    r = requests.get(META_BASE, headers=HEADERS)
+    r = requests.get(META_BASE, headers=HEADERS, timeout=30)
     r.raise_for_status()
     return {t["name"]: t for t in r.json()["tables"]}
 
@@ -103,6 +104,7 @@ def ensure_schema(schemas: dict[str, dict], dry_run: bool = False) -> None:
             f"{META_BASE}/{schemas[name]['id']}/fields",
             headers=HEADERS,
             json={"name": NOTES_FIELD, "type": "singleLineText"},
+            timeout=30,
         )
         if r.status_code == 200:
             print(f"  ✓ created '{name}.{NOTES_FIELD}'")
@@ -423,7 +425,7 @@ def write_report(results: dict[str, dict]) -> None:
 def main() -> None:
     dry_run = "--dry-run" in sys.argv
 
-    at = AirtableApi(TOKEN)
+    at = make_api(TOKEN)
     base = at.base(BASE_ID)
 
     print("=" * 64)
@@ -499,5 +501,10 @@ def main() -> None:
     ))
 
 
+# A normal run takes well under a minute; see run_guard.py and FIXES.md (2026-10-13).
+MAX_RUNTIME_S = 30 * 60
+
+
 if __name__ == "__main__":
+    guard_run(MAX_RUNTIME_S, "shortlist_leads.py")
     main()

@@ -307,6 +307,13 @@ The checks never change the sync's exit status. By the time they run the sync ha
 already finished and written `sync_state.json`, so a checker problem must not
 retroactively turn a good sync into a failed one; a structural ERROR is surfaced
 loudly in the log and in the committed report instead.
+
+Both cron scripts are capped at 30 minutes of wall clock (`run_guard.py`; a normal sync
+takes about 4). A hung run ends with a `RunTimeLimitExceeded` traceback in its log and
+exit 1, rather than running until the next night's cron starts on top of it. Output
+is line-buffered, so the log shows the last step reached even for a run that stalls.
+Every Airtable client is built with `airtable_client.make_api()`, because pyairtable
+silently ignores its own `timeout` argument (`FIXES.md`, 2026-10-13).
 Monday 3am, an hour after that night's sync, so shortlisting always scores the
 week's freshest data. The wrapper runs `shortlist_leads.py`, and if
 `data/leads-shortlist.md` changed, commits it (never pushes) with the per-table
@@ -383,6 +390,8 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
 - `seed_facilities.py` — one-time Facilities table creation + load from CSV
 - `data/facilities_merged.csv` — source roster for the Facilities table (RHC/CAH/FQHC, 9,804 rows)
+- `airtable_client.py` — `make_api()`, the only way scripts here build an Airtable client (a timeout pyairtable actually applies)
+- `run_guard.py` — `guard_run()`: 30-minute run cap and line-buffered output for the cron scripts
 - `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
 - `sync.log` — log output from `sync.py` (git-ignored)
 - `shortlist.log` — log output from `run_shortlist_weekly.sh` (git-ignored)

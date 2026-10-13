@@ -23,7 +23,7 @@ import sys
 from collections import defaultdict
 
 from dotenv import load_dotenv
-from pyairtable import Api
+from airtable_client import make_api
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import ORG_KEYS_FIELD, parse_org_keys  # noqa: E402
@@ -34,7 +34,7 @@ APPLY = "--apply" in sys.argv
 
 
 def main() -> None:
-    api = Api(os.environ["AIRTABLE_TOKEN"])
+    api = make_api(os.environ["AIRTABLE_TOKEN"])
     base_id = os.environ["AIRTABLE_BASE_ID"]
     orgs_tbl = api.table(base_id, "Orgs")
 
