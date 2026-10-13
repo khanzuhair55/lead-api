@@ -6,6 +6,87 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-10-13 — pyairtable silently ignored our timeout; the nightly sync hung for 8.5h
+
+**Commit:** this one.
+
+**Symptom.** No sync on 2026-10-13, and nothing in `sync.log` for the day, not even
+the run's header. It looked like cron never fired. `sync_state.json` was still from
+10-12, and no base-health report was committed. In fact cron had started `sync.py` at
+02:00 and it was still running at 10:20: 0% CPU, one open socket to `api.airtable.com`,
+blocked in an SSL read. Interrupting it with SIGINT made Python flush its buffered
+output, which showed where it froze: `[2/5] Pulling Awards`, inside
+`upsert_table()` → `batch_upsert`, waiting for the status line of an HTTP response
+that never came. States had already been upserted, and a few Awards batches had landed
+(Awards 5227 → 5234) before the stall.
+
+**Cause.** Three things, and the first is the bug.
+
+1. **The timeout was a no-op.** The 2026-09-01 fix below passed `timeout=(10, 30)` to
+   `pyairtable.Api`. pyairtable 3.4.0 accepts that argument, stores it on
+   `self.timeout`, and never uses it: `Api.request()` calls `self.session.request()`
+   without passing a timeout. So every Airtable call in every script has had no
+   timeout at all, and a connection Airtable accepted but never answered blocked the
+   process forever. This is exactly the hang the 09-01 entry predicted. Its fix was
+   verified on the `requests` helper, never on the pyairtable path, so nothing caught
+   that the second half did nothing.
+2. **Nothing bounded the run.** A per-request timeout was the only defence. When it
+   failed, nothing else would have stopped the run before the next night's cron
+   started a second copy on top of it.
+3. **The log hid it.** Cron redirects stdout to a file, so Python block-buffers it.
+   A hung run therefore leaves nothing in `sync.log`, which reads exactly like "cron
+   never ran" and sends you looking in the wrong place (sleep, crontab, cron daemon).
+
+**Fix.** One per cause.
+
+1. New `airtable_client.make_api()`: builds the `Api`, then wraps `api.session.request`
+   so every call gets the timeout (`setdefault`, so a caller can still override). It
+   wraps rather than mounting a new adapter because pyairtable's session already mounts
+   a retrying adapter (total=5, retries read errors), and replacing it would silently
+   drop the retries. Every script that builds an Airtable client now uses it: `sync.py`,
+   `fill_full_state.py`, `check_base_health.py`, `derive_sorhs_names.py`,
+   `shortlist_leads.py`, `sf_lead_sync.py`, `prune_awards.py`, `merge_orgs.py`,
+   `backfill_org_keys.py`. `shortlist_leads.py` also had two bare `requests` calls to
+   the meta API with no timeout, on the weekly cron path; both now pass `timeout=30`.
+2. New `run_guard.guard_run()`, called first thing in `sync.py` and
+   `shortlist_leads.py`: a 30-minute SIGALRM cap (a normal sync plus health check
+   takes about 4 minutes). It raises `RunTimeLimitExceeded`, a `BaseException`, so the
+   `except Exception` handlers around the post-sync steps cannot swallow it. A hang now
+   ends as a traceback in the log and exit 1.
+3. The same call switches stdout/stderr to line buffering, so the log always shows the
+   last step reached, even if the process is killed.
+
+Not changed: the one-off setup, seed and enrich scripts (`setup_airtable.py`,
+`seed_facilities.py`, `enrich_states_*.py`, `sf_auth_test.py`) still build clients the
+old way and have bare `requests` calls without timeouts. They're run by hand, so a hang
+there is visible. Switch them to `make_api` if they're ever automated.
+
+**Verified.** Against a local server that accepts connections and never responds,
+not the live base:
+- bare `pyairtable.Api(timeout=(1, 1))` hangs until killed, which reproduces the bug;
+- `make_api(timeout=(1, 1))` raises `ReadTimeout` in 1.0s;
+- `make_api` with default retries retries and then raises after about 9s, so retries
+  survive the wrapper;
+- `guard_run(3)` around a bare, truly blocking `Api` call, with output redirected to a
+  file as cron does, wrapped in `except Exception`: exit 1 after 3s, the line printed
+  before the hang is in the file, the abort is not swallowed, and the traceback ends at
+  the same `_read_status` frame as the real hang.
+
+All touched modules import cleanly, and `prune_awards.py` (dry run, read-only) works
+against the live base through `make_api`. The sync was then re-run by hand with the
+fix: exit 0, fresh `sync_state.json` (2370 awards, 1854 orgs), and the base-health
+report committed by the sync itself. That run took 10.4 minutes, against about 4
+normally, with no timeouts or retries logged. Airtable was slow that day, not stalled,
+which fits the morning's hang. 10.4 minutes is still well inside the 30-minute cap, but
+if slow days become normal, raise `MAX_RUNTIME_S` rather than let it trip on healthy
+runs.
+
+**Watch for.** If you upgrade pyairtable, check whether it now honours `timeout`
+itself; the wrapper's `setdefault` is harmless either way. And verify a fix on the code
+path that actually failed, not on a neighbouring one.
+
+---
+
 ## 2026-10-01 — a row repeated by RCJ's paging aborted the nightly sync at Awards
 
 **Commit:** this one.
@@ -142,6 +223,11 @@ would just be a new silent failure wearing a fix's clothes.
 
 `AirtableApi` now gets an explicit `timeout=(10, 30)`. `retry_strategy` is left alone
 — it was already correct, and layering our own on top would double-retry.
+
+> **This half of the fix never worked — see 2026-10-13.** pyairtable 3.4.0 stores the
+> `timeout` and never sends it. The hang predicted below happened on 2026-10-13, word
+> for word. The verification below exercised the `requests` helper only, never the
+> pyairtable write path.
 
 **Verified.** The helper was exercised against unroutable and deliberately-failing
 endpoints, not the live base: read timeout exhausts all three attempts and re-raises;

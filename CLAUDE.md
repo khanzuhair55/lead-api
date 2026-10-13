@@ -174,6 +174,18 @@ that got all the way through.
   records, so the Molina pair — fully keyed on both sides — never appeared in it. When
   hunting duplicate Orgs, check *both* empty `orgKeys` and repeated `orgName`; neither
   alone is sufficient.
+- **Always build Airtable clients with `airtable_client.make_api()`, never
+  `pyairtable.Api(...)` directly (2026-10-13).** pyairtable 3.4.0 accepts `timeout=`
+  and silently never sends it, so a plain `Api(token, timeout=(10, 30))` has *no*
+  timeout. That is how the 2026-10-13 nightly sync hung for 8.5 hours in an Awards
+  upsert (`FIXES.md`). `make_api` injects the timeout into every request and keeps
+  pyairtable's retries. Bare `requests` calls need an explicit `timeout=` too.
+  As a second line of defence, `sync.py` and `shortlist_leads.py` call
+  `run_guard.guard_run()` first: a 30-minute wall-clock cap (normal sync about 4
+  minutes) that ends a hang as a traceback and exit 1, and line-buffered output so
+  `sync.log` always shows the last step reached. **An empty day in `sync.log` used to
+  mean a hung run, not a missed cron.** Check `ps` for a live `sync.py` before
+  suspecting cron or sleep.
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
   sync for three days, and the same pass renamed SORHS/SRHAS out from under

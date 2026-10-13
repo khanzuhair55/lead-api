@@ -20,7 +20,7 @@ import sys
 
 import requests
 from dotenv import load_dotenv
-from pyairtable import Api as AirtableApi
+from airtable_client import make_api
 
 from sf_auth_test import SF_API_VERSION, sf_authenticate
 from sf_lead_mappings import FIELD_FALLBACKS, SEGMENTS, TARGET_FILTER
@@ -41,7 +41,7 @@ def parse_args():
 
 
 def fetch_records(segment):
-    table = AirtableApi(AIRTABLE_TOKEN).table(AIRTABLE_BASE_ID, segment["table"])
+    table = make_api(AIRTABLE_TOKEN).table(AIRTABLE_BASE_ID, segment["table"])
     return table.all(formula=segment_filter(segment))
 
 

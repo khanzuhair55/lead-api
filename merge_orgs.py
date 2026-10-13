@@ -31,7 +31,7 @@ import os
 import sys
 
 from dotenv import load_dotenv
-from pyairtable import Api
+from airtable_client import make_api
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import ORG_KEYS_FIELD, parse_org_keys  # noqa: E402
@@ -79,7 +79,7 @@ def main() -> None:
             print(f"  ✗ {p}")
         sys.exit(1)
 
-    api = Api(os.environ["AIRTABLE_TOKEN"])
+    api = make_api(os.environ["AIRTABLE_TOKEN"])
     tbl = api.table(os.environ["AIRTABLE_BASE_ID"], "Orgs")
     live = {r["id"]: r for r in tbl.all(
         fields=["orgName", ORG_KEYS_FIELD, "linkedAwards", "awardCount", "Target Status"])}

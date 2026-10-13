@@ -47,7 +47,7 @@ import os
 import sys
 
 from dotenv import load_dotenv
-from pyairtable import Api
+from airtable_client import make_api
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sync  # noqa: E402
@@ -81,7 +81,7 @@ def title_of(description: str | None) -> str:
 
 def load_state():
     """Return (airtable_table, {rcj_id: award}, {airtable_rec_id: record})."""
-    api = Api(os.environ["AIRTABLE_TOKEN"])
+    api = make_api(os.environ["AIRTABLE_TOKEN"])
     table = api.table(os.environ["AIRTABLE_BASE_ID"], "Awards")
     raw = sync.pull_awards()
     rcj = {a.get("id"): a for a in raw if a.get("id") not in sync.KNOWN_DUPLICATE_AWARD_IDS}
