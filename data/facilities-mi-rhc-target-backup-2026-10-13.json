@@ -1,0 +1,2738 @@
+[
+ {
+  "id": "rec0CnTpE1gE80mCW",
+  "createdTime": "2026-08-13T20:30:24.000Z",
+  "fields": {
+   "Legal Name": "HILLSDALE COMMUNITY HEALTH CENTER",
+   "state": "MI",
+   "Zip": "49274-9101",
+   "orgName": "READING HEALTH CLINIC",
+   "Address": "143 S MAIN ST",
+   "Phone": "5172831772",
+   "CCN": "238699",
+   "City": "READING",
+   "NPI": "1053472522",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec0oAeFhirwGp5cD",
+  "createdTime": "2026-08-13T20:30:51.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN THUMB REGION",
+   "state": "MI",
+   "Zip": "48467-6736",
+   "orgName": "PORT AUSTIN PRIMARY CARE CLINIC",
+   "Address": "24 E SPRING ST",
+   "Phone": "9897385222",
+   "CCN": "238753",
+   "City": "PORT AUSTIN",
+   "NPI": "1558616086",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec0op4CoQ65mE4uT",
+  "createdTime": "2026-08-13T20:30:21.000Z",
+  "fields": {
+   "Legal Name": "SPARROW IONIA HOSPITAL",
+   "state": "MI",
+   "Zip": "48881-5121",
+   "orgName": "UNIVERSITY OF MICHIGAN HEALTH-SPARROW SARANAC PRIMARY CARE",
+   "Address": "107 N BRIDGE ST",
+   "Phone": "6166429408",
+   "CCN": "238698",
+   "City": "SARANAC",
+   "NPI": "1811380066",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec0wdSknSAHg8N0O",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CARO REGION",
+   "state": "MI",
+   "Zip": "48723-1406",
+   "orgName": "MCLAREN CARO HILL BUILDING",
+   "Address": "465 N HOOPER ST",
+   "Phone": "9896725735",
+   "CCN": "238748",
+   "City": "CARO",
+   "NPI": "1407477136",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec138tFBd9tf0PlR",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "49058-1729",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL MULTISPECIALTY CENTER-GREEN ST",
+   "Address": "1005 W GREEN ST",
+   "Phone": "2699458080",
+   "CCN": "238697",
+   "City": "HASTINGS",
+   "NPI": "1841644184",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec1E4kAzi8xMghIK",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48858-4230",
+   "orgName": "MCLAREN CENTRAL URGENT CARE",
+   "Address": "1523 S MISSION ST",
+   "Phone": "9897731166",
+   "CCN": "238758",
+   "City": "MT PLEASANT",
+   "NPI": "1770775348",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec1ZADdIK1XFRf9n",
+  "createdTime": "2026-08-13T20:30:12.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS IRON RIVER HOSPITAL & CLINICS INC",
+   "state": "MI",
+   "Zip": "49920-1045",
+   "orgName": "ASPIRUS CRYSTAL FALLS CLINIC",
+   "Address": "1328 US HIGHWAY 2",
+   "Phone": "9068754486",
+   "CCN": "238680",
+   "City": "CRYSTAL FALLS",
+   "NPI": "1356699318",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2OpZfQufbgDVbp",
+  "createdTime": "2026-08-13T20:30:11.000Z",
+  "fields": {
+   "Legal Name": "SPECTRUM HEALTH UNITED",
+   "state": "MI",
+   "Zip": "48850",
+   "orgName": "COREWELL HEALTH GREENVILLE HOSPITAL MULTISPECIALTY CENTER-LAKEVIEW",
+   "Address": "8650 HOWARD CITY EDMORE RD",
+   "Phone": "9893526474",
+   "CCN": "238647",
+   "City": "LAKEVIEW",
+   "NPI": "1790104206",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2a1McmOasQ1MTZ",
+  "createdTime": "2026-08-13T20:29:53.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER GLADWIN",
+   "state": "MI",
+   "Zip": "48624-7003",
+   "orgName": "MYMICHIGAN HEALTH PARK GLADWIN",
+   "Address": "1105 E CEDAR AVE",
+   "Phone": "9892466490",
+   "CCN": "238641",
+   "City": "GLADWIN",
+   "NPI": "1093044067",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2lYSwTiNstb0Ba",
+  "createdTime": "2026-08-13T20:29:57.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "state": "MI",
+   "Zip": "48625-8177",
+   "orgName": "MYMICHIGAN INTERNAL & FAMILY MEDICINE",
+   "Address": "815 N CLARE AVE",
+   "Phone": "9895394434",
+   "CCN": "238640",
+   "City": "HARRISON",
+   "NPI": "1073842431",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2lvsOfU0M8dlYb",
+  "createdTime": "2026-08-13T20:31:10.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49783-1867",
+   "orgName": "MYMICHIGAN PRIMARY CARE",
+   "Address": "333 MAGAZINE ST",
+   "Phone": "9062539374",
+   "CCN": "238774",
+   "City": "SAULT SAINTE MARIE",
+   "NPI": "1336746262",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2m1z6Ve4Kh06E1",
+  "createdTime": "2026-08-13T20:30:11.000Z",
+  "fields": {
+   "Legal Name": "CARO HEALTH PLAZA PLC",
+   "state": "MI",
+   "Zip": "48723-9686",
+   "orgName": "CARO HEALTH PLAZA PLC",
+   "Address": "1525 W CARO RD",
+   "Phone": "9898927722",
+   "CCN": "238932",
+   "City": "CARO",
+   "NPI": "1689022469",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec2yU6aaRnWrcvS7",
+  "createdTime": "2026-08-13T20:29:50.000Z",
+  "fields": {
+   "Legal Name": "SCHEURER HOSPITAL",
+   "state": "MI",
+   "Zip": "48755-9415",
+   "orgName": "SCHEURER PRIMARY CARE - PIGEON",
+   "Address": "168 N CASEVILLE RD",
+   "Phone": "9894532141",
+   "CCN": "233977",
+   "City": "PIGEON",
+   "NPI": "1982774758",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec3O0z35hVlnXOAT",
+  "createdTime": "2026-08-13T20:31:11.000Z",
+  "fields": {
+   "Legal Name": "BRONSON LAKEVIEW HOSPITAL",
+   "state": "MI",
+   "Zip": "49090-7758",
+   "orgName": "BRONSON LAKEVIEW FAMILY CARE - BLUE STAR",
+   "Address": "930 BLUE STAR HWY",
+   "Phone": "2696371115",
+   "CCN": "238770",
+   "City": "SOUTH HAVEN",
+   "NPI": "1801538871",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec3jmANWR4lyWspt",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "49333-9131",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL FAMILY MEDICINE-MIDDLEVILLE",
+   "Address": "490 EDWARD ST",
+   "Phone": "2697954434",
+   "CCN": "238703",
+   "City": "MIDDLEVILLE",
+   "NPI": "1013453760",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec4UymPtMe7McX9A",
+  "createdTime": "2026-08-13T20:30:48.000Z",
+  "fields": {
+   "Legal Name": "MCKENZIE MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48471-1097",
+   "orgName": "MCKENZIE HEALTH & WELLNESS",
+   "Address": "170 W ARGYLE ST",
+   "Phone": "8106483229",
+   "CCN": "238759",
+   "City": "SANDUSKY",
+   "NPI": "1932747946",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec4XPpSbBnxMtDAu",
+  "createdTime": "2026-08-13T20:30:13.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49420-8008",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL FAMILY MEDICINE-HART",
+   "Address": "2481 N 72ND AVE",
+   "Phone": "2318732163",
+   "CCN": "238676",
+   "City": "HART",
+   "NPI": "1861800674",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec5ChK3VpvpFTdvX",
+  "createdTime": "2026-08-13T20:30:37.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "48846-8472",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL MULTISPECIALTY CENTER-IONIA",
+   "Address": "2776 S STATE RD",
+   "Phone": "6167757500",
+   "CCN": "238679",
+   "City": "IONIA",
+   "NPI": "1477940773",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec5KT0EQExojqgHo",
+  "createdTime": "2026-08-13T20:30:56.000Z",
+  "fields": {
+   "Legal Name": "SCHEURER HOSPITAL",
+   "state": "MI",
+   "Zip": "48725-5112",
+   "orgName": "SCHEURER PRIMARY CARE - CASEVILLE",
+   "Address": "7000 MAIN ST",
+   "Phone": "9898563449",
+   "CCN": "238745",
+   "City": "CASEVILLE",
+   "NPI": "1275120230",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec5N0kZiP2XWXXmi",
+  "createdTime": "2026-08-13T20:30:51.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN THUMB REGION",
+   "state": "MI",
+   "Zip": "48413-9631",
+   "orgName": "MCLAREN THUMB 1060 BUILDING",
+   "Address": "1060 S VAN DYKE RD",
+   "Phone": "9892697606",
+   "CCN": "238755",
+   "City": "BAD AXE",
+   "NPI": "1275154775",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec5YVuTYgyJ27mlh",
+  "createdTime": "2026-08-13T20:30:15.000Z",
+  "fields": {
+   "Legal Name": "MARLETTE REGIONAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48453-1100",
+   "orgName": "MARLETTE FAMILY HEALTHCARE",
+   "Address": "2750 MAIN ST",
+   "Phone": "9896354614",
+   "CCN": "238689",
+   "City": "MARLETTE",
+   "NPI": "1235333931",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec5pnmb5imGTLTH9",
+  "createdTime": "2026-08-13T20:30:08.000Z",
+  "fields": {
+   "Legal Name": "LAKELAND COMMUNITY HOSPITAL WATERVLIET",
+   "state": "MI",
+   "Zip": "49120-4074",
+   "orgName": "COREWELL HEALTH WATERVLIET HOSPITAL SOUTHWESTERN MEDICAL MULTISPECIALT",
+   "Address": "2002 S 11TH ST",
+   "Phone": "2696870200",
+   "CCN": "238664",
+   "City": "NILES",
+   "NPI": "1538592753",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec6BUrHhMrDN6Umq",
+  "createdTime": "2026-08-13T20:30:55.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48661-8766",
+   "orgName": "MCLAREN BAY WEST BRANCH RHC",
+   "Address": "2110 S M 76",
+   "Phone": "9893451184",
+   "CCN": "238734",
+   "City": "WEST BRANCH",
+   "NPI": "1033732391",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec8aMITOjEKI7yhH",
+  "createdTime": "2026-08-13T20:31:27.000Z",
+  "fields": {
+   "Legal Name": "MCKENZIE MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48466-9589",
+   "orgName": "PECK MEDICAL CENTER",
+   "Address": "251 E PECK RD",
+   "Phone": "8103784900",
+   "CCN": "238777",
+   "City": "PECK",
+   "NPI": "1437917598",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec8vhpCLXKjP5Rz9",
+  "createdTime": "2026-08-13T20:30:44.000Z",
+  "fields": {
+   "Legal Name": "SCHOOLCRAFT MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49762-5116",
+   "orgName": "SCHOOLCRAFT MEMORIAL HOSPITAL RURAL HEALTH CLINIC NAUBINWAY",
+   "Address": "W11650 US HIGHWAY 2",
+   "Phone": "9063412153",
+   "CCN": "238723",
+   "City": "NAUBINWAY",
+   "NPI": "1881254605",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec9QT5qKg1Hta7Av",
+  "createdTime": "2026-08-13T20:30:15.000Z",
+  "fields": {
+   "Legal Name": "NEWAYGO COUNTY GENERAL HOSPITAL ASSOCIATION",
+   "state": "MI",
+   "Zip": "49412-1526",
+   "orgName": "COREWELL HEALTH GERBER HOSPITAL MULTISPECIALTY CLINIC-FREMONT",
+   "Address": "230 W OAK ST",
+   "Phone": "2319244200",
+   "CCN": "238684",
+   "City": "FREMONT",
+   "NPI": "1194118265",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rec9UC0J16KTQZ1bf",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49779-1508",
+   "orgName": "MCLAREN\u00a0NORTHERN\u00a0MICHIGAN\u00a0ROGERS\u00a0CITY MEDICAL OFFICE BUILDING",
+   "Address": "573 N BRADLEY HWY",
+   "Phone": "9897342171",
+   "CCN": "238739",
+   "City": "ROGERS CITY",
+   "NPI": "1417579525",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recANkTJ3QCw0Ctwy",
+  "createdTime": "2026-08-13T20:30:00.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49870-2003",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON NORWAY CENTER",
+   "Address": "N1667 US HIGHWAY 8",
+   "Phone": "9065637323",
+   "CCN": "238654",
+   "City": "NORWAY",
+   "NPI": "1740504943",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recAUNuZjZZan6szR",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "SCHEURER HOSPITAL",
+   "state": "MI",
+   "Zip": "48759-1631",
+   "orgName": "SCHEURER PRIMARY CARE - SEBEWAING",
+   "Address": "616 UNIONVILLE RD",
+   "Phone": "9898839088",
+   "CCN": "238721",
+   "City": "SEBEWAING",
+   "NPI": "1053957738",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recAcBIisW9tVjaMf",
+  "createdTime": "2026-08-13T20:29:54.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49783-2069",
+   "orgName": "MYMICHIGAN COMMUNITY CARE",
+   "Address": "509 OSBORN BLVD",
+   "Phone": "9066354401",
+   "CCN": "238541",
+   "City": "SAULT SAINTE MARIE",
+   "NPI": "1720145303",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recAqBpDwzjDGEJJd",
+  "createdTime": "2026-08-13T20:29:57.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49870-1238",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON NORWAY FAMILY AND GERIATRIC CTR",
+   "Address": "500 MAIN ST",
+   "Phone": "9065639255",
+   "CCN": "238643",
+   "City": "NORWAY",
+   "NPI": "1053580365",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recB7dU0NRurTjP8K",
+  "createdTime": "2026-08-13T20:31:26.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS KEWEENAW",
+   "state": "MI",
+   "Zip": "49953-1448",
+   "orgName": "ASPIRUS ONTONAGON CLINIC",
+   "Address": "601 S 7TH ST",
+   "Phone": "9068848112",
+   "CCN": "238598",
+   "City": "ONTONAGON",
+   "NPI": "1023161932",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recBRcuZLDoAK94no",
+  "createdTime": "2026-08-13T20:29:53.000Z",
+  "fields": {
+   "Legal Name": "MARLETTE REGIONAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48416-7908",
+   "orgName": "FAMILY HEALTHCARE OF BROWN CITY",
+   "Address": "4472 MAIN ST",
+   "Phone": "8103462751",
+   "CCN": "238577",
+   "City": "BROWN CITY",
+   "NPI": "1376695205",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recBhpoDh00GbdUQU",
+  "createdTime": "2026-08-13T20:31:27.000Z",
+  "fields": {
+   "Legal Name": "MCKENZIE MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48471-1008",
+   "orgName": "MCKENZIE FAMILY HEALTHCARE",
+   "Address": "109 N DELAWARE ST",
+   "Phone": "8106489677",
+   "CCN": "238776",
+   "City": "SANDUSKY",
+   "NPI": "1083472138",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recCFiCNx9MdaDcC9",
+  "createdTime": "2026-08-13T20:30:46.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "state": "MI",
+   "Zip": "48883-5166",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "364 W WRIGHT AVE",
+   "Phone": "9898286691",
+   "CCN": "238762",
+   "City": "SHEPHERD",
+   "NPI": "1396382271",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDAAt5YmwJh7BGK",
+  "createdTime": "2026-08-13T20:30:00.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49801-3652",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON INTERNAL MEDICINE AND NEPHROLOGY",
+   "Address": "1711 S STEPHENSON AVE",
+   "Phone": "9067765860",
+   "CCN": "238656",
+   "City": "IRON MOUNTAIN",
+   "NPI": "1578595872",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDTrJ80qpTekUjM",
+  "createdTime": "2026-08-13T20:30:13.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE GRAYLING",
+   "state": "MI",
+   "Zip": "48651-9624",
+   "orgName": "PRUDENVILLE COMMUNITY HEALTH CENTER",
+   "Address": "2585W HOUGHTON LAKE DR",
+   "Phone": "9893662900",
+   "CCN": "238562",
+   "City": "PRUDENVILLE",
+   "NPI": "1144626052",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDaZznCw3KQEAML",
+  "createdTime": "2026-08-13T20:31:33.000Z",
+  "fields": {
+   "Legal Name": "DLP MARQUETTE PHYSICIAN PRACTICES INC",
+   "state": "MI",
+   "Zip": "49855-5409",
+   "orgName": "UP HEALTH SYSTEM PEDIATRIC SPECIALISTS",
+   "Address": "1414 W FAIR AVE",
+   "Phone": "9064491240",
+   "CCN": "238949",
+   "City": "MARQUETTE",
+   "NPI": "1205635760",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDbS0JvhJADz35q",
+  "createdTime": "2026-08-13T20:29:53.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "state": "MI",
+   "Zip": "48622-9757",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "2812 W CADILLAC DR",
+   "Phone": "9898025050",
+   "CCN": "238644",
+   "City": "FARWELL",
+   "NPI": "1982933347",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDi2y9hgUL5Jhim",
+  "createdTime": "2026-08-13T20:29:42.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS KEWEENAW",
+   "state": "MI",
+   "Zip": "49931-1978",
+   "orgName": "ASPIRUS HOUGHTON CLINIC",
+   "Address": "1000 CEDAR ST",
+   "Phone": "9064871710",
+   "CCN": "238617",
+   "City": "HOUGHTON",
+   "NPI": "1215092572",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recDyQ18qkq3bkJRu",
+  "createdTime": "2026-08-13T20:30:30.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48475-9566",
+   "orgName": "UBLY MEDICAL CLINIC",
+   "Address": "2254 MAIN ST",
+   "Phone": "9896589191",
+   "CCN": "238707",
+   "City": "UBLY",
+   "NPI": "1184078941",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recE0FVhDEdCBpq3T",
+  "createdTime": "2026-08-13T20:30:25.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL GROUP",
+   "state": "MI",
+   "Zip": "49707-1315",
+   "orgName": "MIDMICHIGAN PHYSICIANS GROUP FAMILY MEDICINE",
+   "Address": "211 LONG RAPIDS RD",
+   "Phone": "9893542142",
+   "CCN": "233900",
+   "City": "ALPENA",
+   "NPI": "1144722604",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recEje9AXVQ0J76ov",
+  "createdTime": "2026-08-13T20:31:31.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48624-8463",
+   "orgName": "MCLAREN BAY REGION - GLADWIN FAMILY MEDICINE",
+   "Address": "2137 W M 61",
+   "Phone": "9894260810",
+   "CCN": "238781",
+   "City": "GLADWIN",
+   "NPI": "1841812989",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recF3D2Kz1zgmtFQg",
+  "createdTime": "2026-08-13T20:30:53.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49719-9567",
+   "orgName": "MYMICHIGAN PRIMARY CARE",
+   "Address": "391 E M 134",
+   "Phone": "9064842295",
+   "CCN": "238772",
+   "City": "CEDARVILLE",
+   "NPI": "1710592050",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recF9k7iscqho7AUT",
+  "createdTime": "2026-08-13T20:31:03.000Z",
+  "fields": {
+   "Legal Name": "LAKE CITY PRIMARY CARE PC",
+   "state": "MI",
+   "Zip": "49651-9190",
+   "orgName": "LAKE CITY PRIMARY CARE",
+   "Address": "1866 S MOREY RD",
+   "Phone": "2319088888",
+   "CCN": "238938",
+   "City": "LAKE CITY",
+   "NPI": "1952896151",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recFXt2OpDOJ1SIaX",
+  "createdTime": "2026-08-13T20:30:30.000Z",
+  "fields": {
+   "Legal Name": "AMANDA K NIXON PA-C PC",
+   "state": "MI",
+   "Zip": "49688-5123",
+   "orgName": "AMANDA'S FAMILY MEDICINE",
+   "Address": "202 S HOWARD ST",
+   "Phone": "2318293446",
+   "CCN": "238934",
+   "City": "TUSTIN",
+   "NPI": "1578072591",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recFhe31SfR3hck4J",
+  "createdTime": "2026-08-13T20:29:44.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "state": "MI",
+   "Zip": "48847-1039",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "121 N PINE RIVER ST",
+   "Phone": "9898755111",
+   "CCN": "238618",
+   "City": "ITHACA",
+   "NPI": "1538301668",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recFheQ4i8gPmJlZD",
+  "createdTime": "2026-08-13T20:30:12.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER GLADWIN",
+   "state": "MI",
+   "Zip": "48661-1127",
+   "orgName": "MYMICHIGAN HEALTH PARK WEST BRANCH",
+   "Address": "335 E HOUGHTON AVE",
+   "Phone": "9893458120",
+   "CCN": "238681",
+   "City": "WEST BRANCH",
+   "NPI": "1558790162",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recGMi9IKZDZ0wmP4",
+  "createdTime": "2026-08-13T20:30:43.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49327-9006",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL FAMILY MEDICINE-GRANT",
+   "Address": "230 S MAPLE ST",
+   "Phone": "2318345995",
+   "CCN": "238572",
+   "City": "GRANT",
+   "NPI": "1932662996",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recGZSqzhSdYUZSnn",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48723-1204",
+   "orgName": "HILLS AND DALES CARO FAMILY PRACTICE",
+   "Address": "1048 E CARO RD",
+   "Phone": "9896721399",
+   "CCN": "238724",
+   "City": "CARO",
+   "NPI": "1952878100",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recGdlP2o78eM7wUO",
+  "createdTime": "2026-08-13T20:30:15.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49801-3637",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON OBSTETRICS & GYNECOLOGY",
+   "Address": "1721 S STEPHENSON AVE",
+   "Phone": "9067765982",
+   "CCN": "238690",
+   "City": "IRON MOUNTAIN",
+   "NPI": "1205030053",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recGn0wmntWxHouNA",
+  "createdTime": "2026-08-13T20:30:09.000Z",
+  "fields": {
+   "Legal Name": "THREE RIVERS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49093-8354",
+   "orgName": "THREE RIVERS HEALTH FAMILY, INTERNAL MEDICINE AND WOMENS SERVICES",
+   "Address": "711 S HEALTH PARKWAY",
+   "Phone": "2692738557",
+   "CCN": "238655",
+   "City": "THREE RIVERS",
+   "NPI": "1043582224",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recGrsuXMtUtDr3Fi",
+  "createdTime": "2026-08-13T20:29:54.000Z",
+  "fields": {
+   "Legal Name": "ASCENSION BORGESS HOSPITAL",
+   "state": "MI",
+   "Zip": "49080-1257",
+   "orgName": "BEACON PLAINWELL FAMILY MEDICINE",
+   "Address": "345 NAOMI ST",
+   "Phone": "2695520100",
+   "CCN": "238595",
+   "City": "PLAINWELL",
+   "NPI": "1144275934",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recHKWGJqdv6uh1Kv",
+  "createdTime": "2026-08-13T20:29:51.000Z",
+  "fields": {
+   "Legal Name": "HELEN NEWBERRY JOY HOSPITAL",
+   "state": "MI",
+   "Zip": "49868-1209",
+   "orgName": "GIBSON FAMILY HEALTH CENTER",
+   "Address": "502 W HARRIE ST",
+   "Phone": "9062939383",
+   "CCN": "233981",
+   "City": "NEWBERRY",
+   "NPI": "1073636239",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recHKl4GQSak9uBrl",
+  "createdTime": "2026-08-13T20:29:54.000Z",
+  "fields": {
+   "Legal Name": "EATON RAPIDS MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "48827-1952",
+   "orgName": "EATON RAPIDS MEDICAL CENTER FAMILY PRACTICE",
+   "Address": "1500 S MAIN ST",
+   "Phone": "5179994500",
+   "CCN": "238633",
+   "City": "EATON RAPIDS",
+   "NPI": "1437383296",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recIEUNNX1WobeQfm",
+  "createdTime": "2026-08-13T20:30:59.000Z",
+  "fields": {
+   "Legal Name": "HELEN NEWBERRY JOY HOSPITAL",
+   "state": "MI",
+   "Zip": "49728-9401",
+   "orgName": "ECKERMAN HEALTH CLINIC",
+   "Address": "32040 W M 28",
+   "Phone": "9062939200",
+   "CCN": "238771",
+   "City": "ECKERMAN",
+   "NPI": "1164016754",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recIPQs33sNxWFj8E",
+  "createdTime": "2026-08-13T20:29:48.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER TAWAS",
+   "state": "MI",
+   "Zip": "48763-8314",
+   "orgName": "MYMICHIGAN PEDIATRICS",
+   "Address": "110 BEECH ST",
+   "Phone": "9899843770",
+   "CCN": "238911",
+   "City": "TAWAS CITY",
+   "NPI": "1477716165",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recJ49tm27UUxZHG8",
+  "createdTime": "2026-08-13T20:30:03.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS IRONWOOD HOSPITAL & CLINICS INC",
+   "state": "MI",
+   "Zip": "49938-9622",
+   "orgName": "ASPIRUS IRONWOOD CLINIC",
+   "Address": "N10565 GRANDVIEW LN",
+   "Phone": "9069321500",
+   "CCN": "238661",
+   "City": "IRONWOOD",
+   "NPI": "1992704753",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recJ714trJuVrfUuY",
+  "createdTime": "2026-08-13T20:29:55.000Z",
+  "fields": {
+   "Legal Name": "KALKASKA MEMORIAL HEALTH CENTER",
+   "state": "MI",
+   "Zip": "49646-2503",
+   "orgName": "KALKASKA MEMORIAL HEALTH CENTER",
+   "Address": "419 S CORAL ST",
+   "Phone": "2312587500",
+   "CCN": "233975",
+   "City": "KALKASKA",
+   "NPI": "1306968102",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recJRyalmCm4Yia7h",
+  "createdTime": "2026-08-13T20:29:41.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS KEWEENAW",
+   "state": "MI",
+   "Zip": "49945-1308",
+   "orgName": "ASPIRUS KEWEENAW LAKE LINDEN CLINIC",
+   "Address": "110 CALUMET ST",
+   "Phone": "9062965040",
+   "CCN": "238552",
+   "City": "LAKE LINDEN",
+   "NPI": "1649320524",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recK1ebloqllsMVqX",
+  "createdTime": "2026-08-13T20:29:47.000Z",
+  "fields": {
+   "Legal Name": "COMMUNITY HEALTH CENTER OF BRANCH COUNTY",
+   "state": "MI",
+   "Zip": "49036-2088",
+   "orgName": "FAMILY MEDICINE CLINIC",
+   "Address": "370 E CHICAGO ST",
+   "Phone": "5172795378",
+   "CCN": "238545",
+   "City": "COLDWATER",
+   "NPI": "1053348938",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recKqIso8eDMed6ty",
+  "createdTime": "2026-08-13T20:30:51.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CARO REGION",
+   "state": "MI",
+   "Zip": "48768-1237",
+   "orgName": "MCLAREN CARO REGION - FAMILY MEDICINE - VASSAR",
+   "Address": "201 W HURON AVE",
+   "Phone": "9896725733",
+   "CCN": "238749",
+   "City": "VASSAR",
+   "NPI": "1699396523",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recLB6pa3lyomBZAe",
+  "createdTime": "2026-08-13T20:30:48.000Z",
+  "fields": {
+   "Legal Name": "BRONSON LAKEVIEW HOSPITAL",
+   "state": "MI",
+   "Zip": "49013-1490",
+   "orgName": "BRONSON LAKEVIEW FAMILY CARE - BANGOR",
+   "Address": "520 RAILROAD ST",
+   "Phone": "2694275811",
+   "CCN": "238533",
+   "City": "BANGOR",
+   "NPI": "1104459627",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recLVTgoxIH0P44RX",
+  "createdTime": "2026-08-13T20:30:42.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49421-5107",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL FAMILY MEDICINE-HESPERIA",
+   "Address": "78 N DIVISION ST",
+   "Phone": "2318546415",
+   "CCN": "233990",
+   "City": "HESPERIA",
+   "NPI": "1730642794",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recLxNnoMcvqyKWO6",
+  "createdTime": "2026-08-13T20:30:10.000Z",
+  "fields": {
+   "Legal Name": "MERCY HEALTH PARTNERS",
+   "state": "MI",
+   "Zip": "49431-2454",
+   "orgName": "TRINITY HEALTH MEDICAL GROUP, PRIMARY CARE - LUDINGTON",
+   "Address": "5656 W US HIGHWAY 10",
+   "Phone": "2318432543",
+   "CCN": "238678",
+   "City": "LUDINGTON",
+   "NPI": "1518385806",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recM3wgCK2T2hhgbl",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48858-9342",
+   "orgName": "MCLAREN HEALTH PARK 7",
+   "Address": "2940 HEALTH PKWY",
+   "Phone": "9897795262",
+   "CCN": "238733",
+   "City": "MT PLEASANT",
+   "NPI": "1396365854",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recMUAiRD9dCFBg99",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48416-9778",
+   "orgName": "MCLAREN LAPEER REGIONAL FAMILY MEDICINE",
+   "Address": "7115 CADE RD",
+   "Phone": "8103462757",
+   "CCN": "238757",
+   "City": "BROWN CITY",
+   "NPI": "1598386427",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recNmZFqVROokkc8J",
+  "createdTime": "2026-08-13T20:30:43.000Z",
+  "fields": {
+   "Legal Name": "PAUL OLIVER MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49630-9618",
+   "orgName": "PAUL OLIVER MEMORIAL HOSPITAL",
+   "Address": "9975 W OTTAWA AVE",
+   "Phone": "2318352088",
+   "CCN": "238719",
+   "City": "EMPIRE",
+   "NPI": "1013578897",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recNojcrI7kXdINw7",
+  "createdTime": "2026-08-13T20:30:26.000Z",
+  "fields": {
+   "Legal Name": "SPARROW CARSON HOSPITAL",
+   "state": "MI",
+   "Zip": "48811-9795",
+   "orgName": "UNIVERSITY OF MICHIGAN HEALTH-SPARROW CARSON OB/GYN",
+   "Address": "639 E MAIN ST",
+   "Phone": "9895843107",
+   "CCN": "238706",
+   "City": "CARSON CITY",
+   "NPI": "1699200550",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recNt1QXucGe4sskp",
+  "createdTime": "2026-08-13T20:29:41.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS KEWEENAW",
+   "state": "MI",
+   "Zip": "49913-2134",
+   "orgName": "ASPIRUS KEWEENAW LAURIUM CLINIC",
+   "Address": "205 OSCEOLA ST",
+   "Phone": "9063376560",
+   "CCN": "238551",
+   "City": "LAURIUM",
+   "NPI": "1205998713",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recO3FiDDlSG6T7pp",
+  "createdTime": "2026-08-13T20:30:08.000Z",
+  "fields": {
+   "Legal Name": "SPECTRUM HEALTH UNITED",
+   "state": "MI",
+   "Zip": "48809-9246",
+   "orgName": "COREWELL HEALTH GREENVILLE HOSPITAL FAMILY MEDICINE-BELDING",
+   "Address": "1227 W STATE ST",
+   "Phone": "6167940940",
+   "CCN": "238668",
+   "City": "BELDING",
+   "NPI": "1306289558",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recOWX1WteArBzBMS",
+  "createdTime": "2026-08-13T20:29:42.000Z",
+  "fields": {
+   "Legal Name": "ST FRANCIS HOSPITAL",
+   "state": "MI",
+   "Zip": "49874-9608",
+   "orgName": "ST FRANCIS HOSPITAL",
+   "Address": "N15995 MAIN ST",
+   "Phone": "9064974360",
+   "CCN": "238616",
+   "City": "POWERS",
+   "NPI": "1952554479",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recOjxjqdRO2pzQP3",
+  "createdTime": "2026-08-13T20:30:14.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE CADILLAC",
+   "state": "MI",
+   "Zip": "49601-8111",
+   "orgName": "CADILLAC PRIMARY CARE & OBGYN",
+   "Address": "7985 MACKINAW TRL",
+   "Phone": "2318766200",
+   "CCN": "238635",
+   "City": "CADILLAC",
+   "NPI": "1912303728",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recOozHN00VOsNZYE",
+  "createdTime": "2026-08-13T20:30:07.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48726-1046",
+   "orgName": "FAMILY HEALTHCARE OF CASS CITY",
+   "Address": "6230 HOSPITAL DR",
+   "Phone": "9898722410",
+   "CCN": "238671",
+   "City": "CASS CITY",
+   "NPI": "1295954311",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recOprocZzSh5UGIM",
+  "createdTime": "2026-08-13T20:30:49.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48858-9375",
+   "orgName": "MCLAREN CENTRAL MICHIGAN - HEALTH PARK 4",
+   "Address": "2853 HEALTH PKWY",
+   "Phone": "9897757641",
+   "CCN": "238744",
+   "City": "MT PLEASANT",
+   "NPI": "1487274940",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recQCPnrH9Pg4h6ca",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49735-8378",
+   "orgName": "MCLAREN NORTHERN MICHIGAN - GAYLORD FAMILY MEDICINE",
+   "Address": "1320 E M 32",
+   "Phone": "9897315092",
+   "CCN": "238742",
+   "City": "GAYLORD",
+   "NPI": "1447872551",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recQSBvy3rmHZ07nH",
+  "createdTime": "2026-08-13T20:30:59.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN THUMB REGION",
+   "state": "MI",
+   "Zip": "48413",
+   "orgName": "MCLAREN THUMB 1117 BUILDING",
+   "Address": "1117 S VAN DYKE RD",
+   "Phone": "9892696170",
+   "CCN": "238761",
+   "City": "BAD AXE",
+   "NPI": "1154942662",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recQtPYskacWFEjpb",
+  "createdTime": "2026-08-13T20:30:00.000Z",
+  "fields": {
+   "Legal Name": "THREE RIVERS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49099-9731",
+   "orgName": "THREE RIVERS HEALTH FAMILY  CARE WHITE PIGEON",
+   "Address": "601 E CHICAGO RD",
+   "Phone": "2694837624",
+   "CCN": "238506",
+   "City": "WHITE PIGEON",
+   "NPI": "1720350903",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recQwXrchLxrO2ABA",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49770-2469",
+   "orgName": "MCLAREN NORTHERN MICHIGAN FAMILY MEDICINE",
+   "Address": "820 ARLINGTON AVE",
+   "Phone": "2314873955",
+   "CCN": "238747",
+   "City": "PETOSKEY",
+   "NPI": "1760004733",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recRpuq9zTzGjJheU",
+  "createdTime": "2026-08-13T20:30:32.000Z",
+  "fields": {
+   "Legal Name": "ASPIRUS IRON RIVER HOSPITAL & CLINICS INC",
+   "state": "MI",
+   "Zip": "49935-9481",
+   "orgName": "ASPIRUS IRON RIVER CLINIC",
+   "Address": "814 S ICE LAKE RD",
+   "Phone": "9062650499",
+   "CCN": "238712",
+   "City": "IRON RIVER",
+   "NPI": "1457865198",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recRtAnF6ywWjUZn3",
+  "createdTime": "2026-08-13T20:30:14.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE GRAYLING",
+   "state": "MI",
+   "Zip": "48653-9203",
+   "orgName": "ROSCOMMON COMMUNITY HEALTH CENTER",
+   "Address": "234 LAKE ST",
+   "Phone": "9892751200",
+   "CCN": "238573",
+   "City": "ROSCOMMON",
+   "NPI": "1710383351",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recS3HxAPcVRmxgfX",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "ASCENSION BORGESS ALLEGAN HOSPITAL",
+   "state": "MI",
+   "Zip": "49055-9717",
+   "orgName": "BEACON ALLEGAN GOBLES CLINIC",
+   "Address": "406 N STATE ST",
+   "Phone": "2696282196",
+   "CCN": "238710",
+   "City": "GOBLES",
+   "NPI": "1306323043",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recS7COzSapk5yx06",
+  "createdTime": "2026-08-13T20:30:32.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48723-1630",
+   "orgName": "MILLWOOD STREET PRIMARY CARE",
+   "Address": "130 MILLWOOD ST",
+   "Phone": "9896721555",
+   "CCN": "238714",
+   "City": "CARO",
+   "NPI": "1275050726",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recSgjf1hyMh6idnH",
+  "createdTime": "2026-08-13T20:30:07.000Z",
+  "fields": {
+   "Legal Name": "DECKERVILLE COMMUNITY HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48427-9440",
+   "orgName": "DECKERVILLE HEALTHCARE SERVICES RHC, INC",
+   "Address": "2030 BLACK RIVER ST",
+   "Phone": "8103762885",
+   "CCN": "238666",
+   "City": "DECKERVILLE",
+   "NPI": "1780011247",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recSidD6PaYiMdJdh",
+  "createdTime": "2026-08-13T20:31:27.000Z",
+  "fields": {
+   "Legal Name": "LAKELAND COMMUNITY HOSPITAL WATERVLIET",
+   "state": "MI",
+   "Zip": "49047-1762",
+   "orgName": "COREWELL HEALTH WATERVLIET HOSPITAL PRIMARY CARE-DOWAGIAC",
+   "Address": "520 MAIN ST",
+   "Phone": "2693900536",
+   "CCN": "238779",
+   "City": "DOWAGIAC",
+   "NPI": "1184467607",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recSm6HyabTo77RvJ",
+  "createdTime": "2026-08-13T20:29:54.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49801-3649",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON PRIMARY CARE",
+   "Address": "1711 S STEPHENSON AVE",
+   "Phone": "9067765800",
+   "CCN": "238634",
+   "City": "IRON MOUNTAIN",
+   "NPI": "1083659502",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recT3gSfTzPpy818Z",
+  "createdTime": "2026-08-13T20:30:49.000Z",
+  "fields": {
+   "Legal Name": "SCHEURER HOSPITAL",
+   "state": "MI",
+   "Zip": "48413-9177",
+   "orgName": "SCHEURER PRIMARY CARE BAD AXE",
+   "Address": "75 BUSCHLEN RD",
+   "Phone": "9896239300",
+   "CCN": "238722",
+   "City": "BAD AXE",
+   "NPI": "1750904900",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recU0iVw7zCnkUjyr",
+  "createdTime": "2026-08-13T20:29:40.000Z",
+  "fields": {
+   "Legal Name": "RANDALL STREET MEDICAL, P.C.",
+   "state": "MI",
+   "Zip": "49404-1305",
+   "orgName": "RANDALL STREET MEDICAL, P.C.",
+   "Address": "675 W RANDALL ST",
+   "Phone": "6168379777",
+   "CCN": "233956",
+   "City": "COOPERSVILLE",
+   "NPI": "1598734584",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recUR9DQvN0CYROEq",
+  "createdTime": "2026-08-13T20:30:45.000Z",
+  "fields": {
+   "Legal Name": "HILLSDALE COMMUNITY HEALTH CENTER",
+   "state": "MI",
+   "Zip": "49242-5034",
+   "orgName": "HILLSDALE HEALTH & WELLNESS",
+   "Address": "240 W CARLETON RD",
+   "Phone": "5174377040",
+   "CCN": "238725",
+   "City": "HILLSDALE",
+   "NPI": "1952951014",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recWVzWKXV8hqMRIl",
+  "createdTime": "2026-08-13T20:29:50.000Z",
+  "fields": {
+   "Legal Name": "CHARLES R BARKER JR DO FAMILY PRACTICE PC",
+   "state": "MI",
+   "Zip": "48809-9245",
+   "orgName": "CHARLES R BARKER JR DO FAMILY PRACTICE PC",
+   "Address": "1320 W STATE ST",
+   "Phone": "6167941810",
+   "CCN": "238917",
+   "City": "BELDING",
+   "NPI": "1962595546",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recWXANjYQyIg8aSl",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48893-7734",
+   "orgName": "MCLAREN CENTRAL - WEIDMAN CLINIC",
+   "Address": "3520 N WOODRUFF RD",
+   "Phone": "9896443329",
+   "CCN": "238740",
+   "City": "WEIDMAN",
+   "NPI": "1821618687",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recWusSM4itf8R34w",
+  "createdTime": "2026-08-13T20:29:55.000Z",
+  "fields": {
+   "Legal Name": "NEWAYGO COUNTY GENERAL HOSPITAL ASSOCIATION",
+   "state": "MI",
+   "Zip": "49412-1548",
+   "orgName": "COREWELL HEALTH GERBER HOSPITAL OBSTETRICS AND GYNECOLOGY",
+   "Address": "212 S SULLIVAN AVE",
+   "Phone": "2319241212",
+   "CCN": "238636",
+   "City": "FREMONT",
+   "NPI": "1609009554",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recXJDkcqr52luAwj",
+  "createdTime": "2026-08-13T20:30:09.000Z",
+  "fields": {
+   "Legal Name": "MERCY HEALTH PARTNERS",
+   "state": "MI",
+   "Zip": "49455-1209",
+   "orgName": "TRINITY HEALTH MEDICAL GROUP, PRIMARY CARE - SHELBY",
+   "Address": "71 BEVIER ST",
+   "Phone": "2318612187",
+   "CCN": "238624",
+   "City": "SHELBY",
+   "NPI": "1588080030",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recXWerWWee1JjqQt",
+  "createdTime": "2026-08-13T20:30:42.000Z",
+  "fields": {
+   "Legal Name": "MECOSTA COUNTY MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "49631-9386",
+   "orgName": "COREWELL HEALTH BIG RAPIDS HOSPITAL FAMILY MEDICINE-EVART",
+   "Address": "5991 95TH AVE",
+   "Phone": "2318328700",
+   "CCN": "238594",
+   "City": "EVART",
+   "NPI": "1669935615",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recXtk3mAfrRraJej",
+  "createdTime": "2026-08-13T20:30:37.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "49058-9711",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL FAMILY MEDICINE-STATE ST",
+   "Address": "1108 W STATE ST",
+   "Phone": "2699450922",
+   "CCN": "238700",
+   "City": "HASTINGS",
+   "NPI": "1396190138",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recXtpWloBHFlhfMf",
+  "createdTime": "2026-08-13T20:30:20.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE MANISTEE HOSPITAL",
+   "state": "MI",
+   "Zip": "49660-8904",
+   "orgName": "MUNSON HEALTHCARE MANISTEE HOSPITAL",
+   "Address": "1293 E PARKDALE AVE",
+   "Phone": "2313981840",
+   "CCN": "238693",
+   "City": "MANISTEE",
+   "NPI": "1851753032",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recYNeYhFPvIezjp4",
+  "createdTime": "2026-08-13T20:29:49.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE OTSEGO MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49756-8134",
+   "orgName": "MUNSON HEALTHCARE OMH MEDICAL GROUP LEWISTON RHC",
+   "Address": "3040 BOURN ST",
+   "Phone": "9897864877",
+   "CCN": "238620",
+   "City": "LEWISTON",
+   "NPI": "1285867838",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recYPgTa5D5IdIDYY",
+  "createdTime": "2026-08-13T20:31:34.000Z",
+  "fields": {
+   "Legal Name": "MEDICS PC",
+   "state": "MI",
+   "Zip": "49329-8656",
+   "orgName": "MEDICS PC",
+   "Address": "220 S ENSLEY ST",
+   "Phone": "2319376226",
+   "CCN": "238948",
+   "City": "HOWARD CITY",
+   "NPI": "1720971815",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recYSn8vbfi3T8htz",
+  "createdTime": "2026-08-13T20:31:17.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALPENA",
+   "state": "MI",
+   "Zip": "49707-1315",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "211 LONG RAPIDS RD",
+   "Phone": "9893542142",
+   "CCN": "238775",
+   "City": "ALPENA",
+   "NPI": "1144722604",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recagEGRIwXJW0QfJ",
+  "createdTime": "2026-08-13T20:30:49.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48858-5006",
+   "orgName": "MCLAREN PICKARD STREET",
+   "Address": "5115 E PICKARD ST",
+   "Phone": "9899564100",
+   "CCN": "238731",
+   "City": "MT PLEASANT",
+   "NPI": "1053329086",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recbXWx2nzxwUKjPI",
+  "createdTime": "2026-08-13T20:29:57.000Z",
+  "fields": {
+   "Legal Name": "MACKINAC STRAITS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49701-9507",
+   "orgName": "MACKINAW CITY MEDICAL CLINIC",
+   "Address": "14540 N MACKINAW HWY",
+   "Phone": "2314369900",
+   "CCN": "238651",
+   "City": "MACKINAW CITY",
+   "NPI": "1245554914",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recbf4DiescFPSIMt",
+  "createdTime": "2026-08-13T20:30:33.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49726-9742",
+   "orgName": "MYMICHIGAN PRIMARY CARE DRUMMOND",
+   "Address": "33896 S TOWNLINE RD",
+   "Phone": "9064935221",
+   "CCN": "238767",
+   "City": "DRUMMOND ISLAND",
+   "NPI": "1578073318",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recbvnSIFpVI1fz3S",
+  "createdTime": "2026-08-13T20:30:24.000Z",
+  "fields": {
+   "Legal Name": "OCONTO HOSPITAL & MEDICAL CENTER INC",
+   "state": "MI",
+   "Zip": "49821-8555",
+   "orgName": "BELLIN HEALTH DAGGETT",
+   "Address": "106 S SCHOOL RD",
+   "Phone": "9067532155",
+   "CCN": "238704",
+   "City": "DAGGETT",
+   "NPI": "1043668643",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recby2N7PYwzLvffc",
+  "createdTime": "2026-08-13T20:30:05.000Z",
+  "fields": {
+   "Legal Name": "THREE RIVERS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49093-8378",
+   "orgName": "THREE RIVERS HEALTH FAMILY CARE THREE RIVERS",
+   "Address": "721 6TH AVE",
+   "Phone": "2692739782",
+   "CCN": "238599",
+   "City": "THREE RIVERS",
+   "NPI": "1013289297",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recc1CBI7tSxHPtzp",
+  "createdTime": "2026-08-13T20:29:44.000Z",
+  "fields": {
+   "Legal Name": "MARLETTE REGIONAL HOSPITAL",
+   "state": "MI",
+   "Zip": "48744-9501",
+   "orgName": "MAYVILLE FAMILY HEALTHCARE",
+   "Address": "2180 E OHMER RD",
+   "Phone": "9898435135",
+   "CCN": "238575",
+   "City": "MAYVILLE",
+   "NPI": "1073665279",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reccd2QvGCGXLRrDq",
+  "createdTime": "2026-08-13T20:30:15.000Z",
+  "fields": {
+   "Legal Name": "NEWAYGO COUNTY GENERAL HOSPITAL ASSOCIATION",
+   "state": "MI",
+   "Zip": "49337-8029",
+   "orgName": "COREWELL HEALTH GERBER HOSPITAL FAMILY MEDICINE-NEWAYGO",
+   "Address": "211 W PINE LAKE DR",
+   "Phone": "2316521631",
+   "CCN": "238685",
+   "City": "NEWAYGO",
+   "NPI": "1467845537",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reccyxQThrJzPBYtE",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49783-1899",
+   "orgName": "MYMICHIGAN PRIMARY CARE",
+   "Address": "550 OSBORN BLVD",
+   "Phone": "9062532665",
+   "CCN": "238768",
+   "City": "SAULT SAINTE MARIE",
+   "NPI": "1487164240",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recdGPHyVnhbjkyzV",
+  "createdTime": "2026-08-13T20:30:54.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49770-8344",
+   "orgName": "MCLAREN NORTHERN MICHIGAN MED CENTER - PETOSKEY SOUTH",
+   "Address": "1890 US HIGHWAY 131",
+   "Phone": "2314872000",
+   "CCN": "238752",
+   "City": "PETOSKEY",
+   "NPI": "1902419179",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "receFMo5t0m6otaAT",
+  "createdTime": "2026-08-13T20:29:40.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER STANDISH",
+   "state": "MI",
+   "Zip": "48658-9526",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "805 W CEDAR ST",
+   "Phone": "9898464521",
+   "CCN": "233998",
+   "City": "STANDISH",
+   "NPI": "1720166010",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "receIyWVNST5k5rcK",
+  "createdTime": "2026-08-13T20:30:37.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "48849-8430",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL FAMILY MEDICINE-LAKE ODESSA",
+   "Address": "4294 LAUREL DR",
+   "Phone": "6163747660",
+   "CCN": "238675",
+   "City": "LAKE ODESSA",
+   "NPI": "1962889584",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "receKxQjE3PdXHpcw",
+  "createdTime": "2026-08-13T20:29:45.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "state": "MI",
+   "Zip": "48617-1476",
+   "orgName": "MYMICHIGAN URGENT CARE CLARE",
+   "Address": "602 BEECH ST",
+   "Phone": "9893869911",
+   "CCN": "238625",
+   "City": "CLARE",
+   "NPI": "1164736039",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "receOfn0keNBS16ru",
+  "createdTime": "2026-08-13T20:30:00.000Z",
+  "fields": {
+   "Legal Name": "WELLSTON MEDICAL CENTER PLLC",
+   "state": "MI",
+   "Zip": "49689-9802",
+   "orgName": "WELLSTON MEDICAL CENTER PLLC",
+   "Address": "14477 CABERFAE HIGHWAY",
+   "Phone": "2316550095",
+   "CCN": "233919",
+   "City": "WELLSTON",
+   "NPI": "1700973922",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "receijOnefpQvzXI8",
+  "createdTime": "2026-08-13T20:30:18.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "state": "MI",
+   "Zip": "48801-1298",
+   "orgName": "MYMICHIGAN PINE AVENUE BUILDING",
+   "Address": "1910 PINE AVE",
+   "Phone": "9894665486",
+   "CCN": "238688",
+   "City": "ALMA",
+   "NPI": "1578859815",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recf8gdRNDvxnMbs2",
+  "createdTime": "2026-08-13T20:29:43.000Z",
+  "fields": {
+   "Legal Name": "NEWAYGO COUNTY GENERAL HOSPITAL ASSOCIATION",
+   "state": "MI",
+   "Zip": "49412-1181",
+   "orgName": "COREWELL HEALTH GERBER HOSPITAL PEDIATRICS & WALK-IN CLINIC-FREMONT",
+   "Address": "204 W MAIN ST",
+   "Phone": "2319241800",
+   "CCN": "238632",
+   "City": "FREMONT",
+   "NPI": "1750403325",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recfOR5cuAj4yCn3D",
+  "createdTime": "2026-08-13T20:29:43.000Z",
+  "fields": {
+   "Legal Name": "SPARROW IONIA HOSPITAL",
+   "state": "MI",
+   "Zip": "48875-8508",
+   "orgName": "UNIVERSITY OF MICHIGAN HEALTH-SPARROW PORTLAND PRIMARY CARE",
+   "Address": "1850 HYLAND DR",
+   "Phone": "5176476722",
+   "CCN": "238631",
+   "City": "PORTLAND",
+   "NPI": "1295801108",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recfTRu7GJVQOBYlr",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "HARBOR BEACH COMMUNITY HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48468-9396",
+   "orgName": "PORT HOPE MEDICAL CLINIC",
+   "Address": "4255 N LAKESHORE RD",
+   "Phone": "9894281000",
+   "CCN": "238715",
+   "City": "PORT HOPE",
+   "NPI": "1164908703",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recfZogEaRwlrnme3",
+  "createdTime": "2026-08-13T20:31:22.000Z",
+  "fields": {
+   "Legal Name": "PORTAGE PHYSICIAN PRACTICES INC",
+   "state": "MI",
+   "Zip": "49913-1905",
+   "orgName": "UP MEDICAL GROUP - PORTAGE EXPRESS CARE",
+   "Address": "56720 CALUMET AVE",
+   "Phone": "9064818952",
+   "CCN": "238941",
+   "City": "CALUMET",
+   "NPI": "1164106910",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recfzHm69dorfm89M",
+  "createdTime": "2026-08-13T20:31:25.000Z",
+  "fields": {
+   "Legal Name": "KALKASKA MEMORIAL HEALTH CENTER",
+   "state": "MI",
+   "Zip": "49659-9651",
+   "orgName": "KALKASKA MEDICAL ASSOCIATES - MANCELONA CAMPUS",
+   "Address": "419 W STATE ST",
+   "Phone": "2315879181",
+   "CCN": "238780",
+   "City": "MANCELONA",
+   "NPI": "1275307670",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recgK2ItlJNlyu3EA",
+  "createdTime": "2026-08-13T20:31:14.000Z",
+  "fields": {
+   "Legal Name": "SAMARITAN HEALTH CARE PC",
+   "state": "MI",
+   "Zip": "48838-9791",
+   "orgName": "SAMARITAN HEALTH CARE PC",
+   "Address": "811 E KENT RD",
+   "Phone": "6163582208",
+   "CCN": "238940",
+   "City": "GREENVILLE",
+   "NPI": "1336865252",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recgcNOIGhHKABB5s",
+  "createdTime": "2026-08-13T20:30:54.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49770-2275",
+   "orgName": "MCLAREN NORTHERN MICHIGAN BURNS BUILDING",
+   "Address": "560 W MITCHELL ST STE 240, 340, 125, 170",
+   "Phone": "2314872460",
+   "CCN": "238729",
+   "City": "PETOSKEY",
+   "NPI": "1346862455",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recggc74FaCpTnBgB",
+  "createdTime": "2026-08-13T20:30:12.000Z",
+  "fields": {
+   "Legal Name": "MERCY HEALTH PARTNERS",
+   "state": "MI",
+   "Zip": "49420-1190",
+   "orgName": "TRINITY HEALTH MEDICAL GROUP, PRIMARY CARE - HART",
+   "Address": "611 E MAIN ST",
+   "Phone": "2318736900",
+   "CCN": "238627",
+   "City": "HART",
+   "NPI": "1518383025",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rechDnLFijQtI6jMx",
+  "createdTime": "2026-08-13T20:30:51.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN THUMB REGION",
+   "state": "MI",
+   "Zip": "48413-9630",
+   "orgName": "MCLAREN THUMB 1011 BUILDING",
+   "Address": "1011 S VAN DYKE RD",
+   "Phone": "9892695258",
+   "CCN": "238754",
+   "City": "BAD AXE",
+   "NPI": "1053933564",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rechFac4eab4sqkbF",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE GRAYLING",
+   "state": "MI",
+   "Zip": "48647-9518",
+   "orgName": "MUNSON HEALTHCARE MIO PRIMARY CARE",
+   "Address": "1321 S MOUNT TOM RD",
+   "Phone": "9893445820",
+   "CCN": "238726",
+   "City": "MIO",
+   "NPI": "1093349698",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rechJ2lXjpLTw8tvG",
+  "createdTime": "2026-08-13T20:30:00.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48726-1028",
+   "orgName": "CASS CITY MEDICAL PRACTICE",
+   "Address": "4672 HILL ST",
+   "Phone": "9898728503",
+   "CCN": "238649",
+   "City": "CASS CITY",
+   "NPI": "1487924221",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recieAlaNDcwjc85H",
+  "createdTime": "2026-08-13T20:31:33.000Z",
+  "fields": {
+   "Legal Name": "DLP MARQUETTE PHYSICIAN PRACTICES INC",
+   "state": "MI",
+   "Zip": "49829-1293",
+   "orgName": "UP HEALTH SYSTEM FAMILY MEDICINE",
+   "Address": "710 S LINCOLN RD",
+   "Phone": "9067864628",
+   "CCN": "238946",
+   "City": "ESCANABA",
+   "NPI": "1679372130",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reciukPwcEifOMYWW",
+  "createdTime": "2026-08-13T20:29:59.000Z",
+  "fields": {
+   "Legal Name": "MECOSTA COUNTY MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "49307-9224",
+   "orgName": "COREWELL HEALTH BIG RAPIDS HOSPITAL FAMILY MEDICINE-215TH AVE",
+   "Address": "14755 215TH AVE",
+   "Phone": "2317963200",
+   "CCN": "238652",
+   "City": "BIG RAPIDS",
+   "NPI": "1184912396",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recj3KtqgnrbS9gn1",
+  "createdTime": "2026-08-13T20:30:05.000Z",
+  "fields": {
+   "Legal Name": "MECOSTA COUNTY MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "49346-8345",
+   "orgName": "COREWELL HEALTH BIG RAPIDS HOSPITAL FAMILY MEDICINE-CANADIAN LAKES",
+   "Address": "8354 100TH AVE",
+   "Phone": "2319726000",
+   "CCN": "238667",
+   "City": "STANWOOD",
+   "NPI": "1477973493",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recjFhj3JgAogVlwT",
+  "createdTime": "2026-08-13T20:29:59.000Z",
+  "fields": {
+   "Legal Name": "SPECTRUM HEALTH UNITED",
+   "state": "MI",
+   "Zip": "48838-2155",
+   "orgName": "COREWELL HEALTH GREENVILLE HOSPITAL MULTISPECIALTY CENTER-OAK ST",
+   "Address": "1202 W OAK ST",
+   "Phone": "6167542944",
+   "CCN": "238648",
+   "City": "GREENVILLE",
+   "NPI": "1538436852",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recjIb42rCkECuZVv",
+  "createdTime": "2026-08-13T20:30:52.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN THUMB REGION",
+   "state": "MI",
+   "Zip": "48731-5137",
+   "orgName": "THUMB ELKTON CLINIC",
+   "Address": "6 N MAIN ST",
+   "Phone": "9893752273",
+   "CCN": "238756",
+   "City": "ELKTON",
+   "NPI": "1104447655",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recjvismYefe1gPiG",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "PENNOCK HOSPITAL",
+   "state": "MI",
+   "Zip": "49348-9318",
+   "orgName": "COREWELL HEALTH PENNOCK HOSPITAL FAMILY MEDICINE-GUN LAKE",
+   "Address": "12851 W M 179 HWY",
+   "Phone": "8773777322",
+   "CCN": "238701",
+   "City": "WAYLAND",
+   "NPI": "1801250907",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reckaBc2ONFbLllFx",
+  "createdTime": "2026-08-13T20:29:41.000Z",
+  "fields": {
+   "Legal Name": "EATON RAPIDS MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "49284-9774",
+   "orgName": "SPRINGPORT MEDICAL CLINIC",
+   "Address": "400 E MAIN ST",
+   "Phone": "5178574500",
+   "CCN": "238614",
+   "City": "SPRINGPORT",
+   "NPI": "1588810709",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reckuYVfry3DQ6Ffe",
+  "createdTime": "2026-08-13T20:31:20.000Z",
+  "fields": {
+   "Legal Name": "PORTAGE PHYSICIAN PRACTICES INC",
+   "state": "MI",
+   "Zip": "49931-1921",
+   "orgName": "UP MEDICAL GROUP - PORTAGE EXPRESS CARE",
+   "Address": "921 W SHARON AVE",
+   "Phone": "9064831777",
+   "CCN": "238942",
+   "City": "HOUGHTON",
+   "NPI": "1376229419",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recl5PM3lz1vK0eaC",
+  "createdTime": "2026-08-13T20:30:03.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "state": "MI",
+   "Zip": "48617-1422",
+   "orgName": "MYMICHIGAN FAMILY MEDICINE",
+   "Address": "212 W 6TH ST",
+   "Phone": "9898025030",
+   "CCN": "238659",
+   "City": "CLARE",
+   "NPI": "1538446745",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recmWvdH9UljMXb9a",
+  "createdTime": "2026-08-13T20:29:50.000Z",
+  "fields": {
+   "Legal Name": "DICKINSON COUNTY HEALTHCARE SYSTEM",
+   "state": "MI",
+   "Zip": "49801-3649",
+   "orgName": "MARSHFIELD MEDICAL CENTER - DICKINSON FAMILY MEDICINE",
+   "Address": "1711 S STEPHENSON AVE",
+   "Phone": "9067765810",
+   "CCN": "238559",
+   "City": "IRON MOUNTAIN",
+   "NPI": "1134166101",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recmwAyNn3dZLrxhC",
+  "createdTime": "2026-08-13T20:29:57.000Z",
+  "fields": {
+   "Legal Name": "MUNISING MEMORIAL HOSPITAL ASSOCIATION",
+   "state": "MI",
+   "Zip": "49862-1406",
+   "orgName": "MUNISING MEMORIAL HOSPITAL",
+   "Address": "1500 SANDPOINT RD",
+   "Phone": "9063874338",
+   "CCN": "238650",
+   "City": "MUNISING",
+   "NPI": "1629120415",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recmz75Qy4NhKO9hf",
+  "createdTime": "2026-08-13T20:30:04.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE OTSEGO MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49749-5146",
+   "orgName": "MUNSON HEALTHCARE OMH MEDICAL GROUP -INDIAN RIVER RHC",
+   "Address": "3860 S STRAITS HWY",
+   "Phone": "2312380581",
+   "CCN": "238660",
+   "City": "INDIAN RIVER",
+   "NPI": "1639420557",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recnig4qXDAHUrtLn",
+  "createdTime": "2026-08-13T20:29:57.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "state": "MI",
+   "Zip": "48858-2029",
+   "orgName": "MYMICHIGAN FAMILY & INTERNAL MEDICINE & PEDIATRICS",
+   "Address": "4851 E PICKARD ST",
+   "Phone": "9897751610",
+   "CCN": "238645",
+   "City": "MT PLEASANT",
+   "NPI": "1013285865",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recoIKZPX9lveam9e",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48617-1113",
+   "orgName": "MCLAREN CENTRAL - CLARE CLINIC",
+   "Address": "1509 N MCEWAN ST",
+   "Phone": "9893868170",
+   "CCN": "238727",
+   "City": "CLARE",
+   "NPI": "1932729787",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recoL28aP0hEN3opl",
+  "createdTime": "2026-08-13T20:31:25.000Z",
+  "fields": {
+   "Legal Name": "CLINTON COUNTY MEDICAL CENTER PC",
+   "state": "MI",
+   "Zip": "48811-9560",
+   "orgName": "CLINTON COUNTY MEDICAL CENTER - FERGUSON CAMPUS",
+   "Address": "10673 E CARSON CITY RD",
+   "Phone": "9895843153",
+   "CCN": "238943",
+   "City": "CARSON CITY",
+   "NPI": "1285408419",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recoQNYJr6ygV4bSJ",
+  "createdTime": "2026-08-13T20:30:31.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CARO REGION",
+   "state": "MI",
+   "Zip": "48723-8209",
+   "orgName": "MCLAREN CARO PRIMARY AND SPECIALTY CARE",
+   "Address": "1800 W CARO RD, STE IV, STE VIII",
+   "Phone": "9896725735",
+   "CCN": "238720",
+   "City": "CARO",
+   "NPI": "1487166609",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recoqSzpWu7totQqM",
+  "createdTime": "2026-08-13T20:30:50.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48658-9273",
+   "orgName": "MCLAREN BAY - STANDISH",
+   "Address": "4489 M 61, STES 1,2",
+   "Phone": "9898462600",
+   "CCN": "238764",
+   "City": "STANDISH",
+   "NPI": "1821610965",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recouOCBvAILejlQj",
+  "createdTime": "2026-08-13T20:30:37.000Z",
+  "fields": {
+   "Legal Name": "MACKINAC STRAITS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49721-2267",
+   "orgName": "RIVERTOWN MEDICAL CLINIC",
+   "Address": "920 S HURON ST",
+   "Phone": "2315978192",
+   "CCN": "238716",
+   "City": "CHEBOYGAN",
+   "NPI": "1659868206",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recp1P9myBDJBbZKQ",
+  "createdTime": "2026-08-13T20:30:13.000Z",
+  "fields": {
+   "Legal Name": "MECOSTA COUNTY MEDICAL CENTER",
+   "state": "MI",
+   "Zip": "49307-2040",
+   "orgName": "COREWELL HEALTH BIG RAPIDS HOSPITAL OBSTETRICS, GYNECOLOGY & UROLOGY",
+   "Address": "722 LOCUST ST",
+   "Phone": "2315924200",
+   "CCN": "238677",
+   "City": "BIG RAPIDS",
+   "NPI": "1891109591",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recpe58QupYjtEqRN",
+  "createdTime": "2026-08-13T20:30:24.000Z",
+  "fields": {
+   "Legal Name": "OCONTO HOSPITAL & MEDICAL CENTER INC",
+   "state": "MI",
+   "Zip": "49858-3062",
+   "orgName": "BELLIN HEALTH MENOMINEE",
+   "Address": "1100 10TH ST",
+   "Phone": "9068637897",
+   "CCN": "238705",
+   "City": "MENOMINEE",
+   "NPI": "1356799969",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recpfC2ZMCJ5sYHmN",
+  "createdTime": "2026-08-13T20:30:54.000Z",
+  "fields": {
+   "Legal Name": "PAUL OLIVER MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49635-9658",
+   "orgName": "FRANKFORT MEDICAL GROUP",
+   "Address": "224 PARK AVE",
+   "Phone": "2313522990",
+   "CCN": "238728",
+   "City": "FRANKFORT",
+   "NPI": "1306471305",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recpk8nVz9ND5NnW5",
+  "createdTime": "2026-08-13T20:29:42.000Z",
+  "fields": {
+   "Legal Name": "BRONSON SOUTH HAVEN HOSPITAL",
+   "state": "MI",
+   "Zip": "49090-6743",
+   "orgName": "BRONSON SOUTH HAVEN HOSPITAL RHC",
+   "Address": "955 S BAILEY AVE",
+   "Phone": "2693418536",
+   "CCN": "233987",
+   "City": "SOUTH HAVEN",
+   "NPI": "1407072754",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recqHw3FuegezK0Nw",
+  "createdTime": "2026-08-13T20:30:14.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE GRAYLING",
+   "state": "MI",
+   "Zip": "49738-7074",
+   "orgName": "GRAYLING COMMUNITY HEALTH CENTER",
+   "Address": "1250 E MICHIGAN AVE",
+   "Phone": "2319355000",
+   "CCN": "238561",
+   "City": "GRAYLING",
+   "NPI": "1891191698",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recqvRHGbJRWsVCiB",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "ASCENSION BORGESS ALLEGAN HOSPITAL",
+   "state": "MI",
+   "Zip": "49010-1595",
+   "orgName": "BEACON ALLEGAN",
+   "Address": "551 LINN ST",
+   "Phone": "2696865800",
+   "CCN": "238708",
+   "City": "ALLEGAN",
+   "NPI": "1265910343",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recr4drsIrSMhrIKG",
+  "createdTime": "2026-08-13T20:30:37.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE GRAYLING",
+   "state": "MI",
+   "Zip": "49738-8024",
+   "orgName": "MILLTOWN CLINIC",
+   "Address": "1200 W NORTH DOWN RIVER RD",
+   "Phone": "9893445910",
+   "CCN": "238717",
+   "City": "GRAYLING",
+   "NPI": "1699275750",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recrViSpBWFNbz2U1",
+  "createdTime": "2026-08-13T20:31:08.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "state": "MI",
+   "Zip": "49783-1961",
+   "orgName": "MYMICHIGAN PRIMARY CARE",
+   "Address": "560 OSBORN BLVD",
+   "Phone": "9066321800",
+   "CCN": "238773",
+   "City": "SAULT SAINTE MARIE",
+   "NPI": "1245985043",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recra9qApmto8GCvf",
+  "createdTime": "2026-08-13T20:30:51.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "49721-2220",
+   "orgName": "MCLAREN NORTHERN MICHIGAN - CHEBOYGAN COMMUNITY MEDICAL CENTER",
+   "Address": "740 S MAIN ST STES 3A, 3B, 1D",
+   "Phone": "2316274364",
+   "CCN": "238751",
+   "City": "CHEBOYGAN",
+   "NPI": "1982226015",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recraRxRlyEWxQ9Aw",
+  "createdTime": "2026-08-13T20:30:05.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48726-1072",
+   "orgName": "CASS CITY FAMILY PRACTICE",
+   "Address": "6190 HOSPITAL DR",
+   "Phone": "9899126206",
+   "CCN": "238669",
+   "City": "CASS CITY",
+   "NPI": "1144665456",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recrpe6OSUybiVChC",
+  "createdTime": "2026-08-13T20:31:33.000Z",
+  "fields": {
+   "Legal Name": "HOMETOWN FAMILY MEDICAL CENTERS PLLC",
+   "state": "MI",
+   "Zip": "49337-9140",
+   "orgName": "HOMETOWN FAMILY MEDICAL CENTERS PLLC",
+   "Address": "8379 S MASON DR",
+   "Phone": "2314035000",
+   "CCN": "238945",
+   "City": "NEWAYGO",
+   "NPI": "1245035021",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recsYdEuYSlKEWFpG",
+  "createdTime": "2026-08-13T20:30:36.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE CADILLAC",
+   "state": "MI",
+   "Zip": "49657-9683",
+   "orgName": "MCBAIN PRIMARY CARE",
+   "Address": "100 N ROLAND ST",
+   "Phone": "2318258101",
+   "CCN": "238711",
+   "City": "MC BAIN",
+   "NPI": "1336539063",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rectcvVFOULHaZ1Ge",
+  "createdTime": "2026-08-13T20:30:06.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE CHARLEVOIX HOSPITAL",
+   "state": "MI",
+   "Zip": "49712-1220",
+   "orgName": "BOYNE AREA MEDICAL CENTER",
+   "Address": "223 N PARK ST",
+   "Phone": "2315825314",
+   "CCN": "238665",
+   "City": "BOYNE CITY",
+   "NPI": "1255779484",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recti5Nfvu7F0Xkxx",
+  "createdTime": "2026-08-13T20:29:54.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "state": "MI",
+   "Zip": "48801-1012",
+   "orgName": "MYMICHIGAN INTERNAL MEDICINE",
+   "Address": "200 E WARWICK DR",
+   "Phone": "9894635876",
+   "CCN": "238637",
+   "City": "ALMA",
+   "NPI": "1912281734",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "rectpyRZd1iiGm38T",
+  "createdTime": "2026-08-13T20:30:19.000Z",
+  "fields": {
+   "Legal Name": "MUNSON HEALTHCARE MANISTEE HOSPITAL",
+   "state": "MI",
+   "Zip": "49660-9352",
+   "orgName": "MUNSON HEALTHCARE - MANISTEE FAMILY CARE",
+   "Address": "1391 E PARKDALE AVE",
+   "Phone": "2313981840",
+   "CCN": "238692",
+   "City": "MANISTEE",
+   "NPI": "1487010609",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recu5xWGa2Wy7V8Jt",
+  "createdTime": "2026-08-13T20:30:16.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49431-1928",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL PRIMARY CARE-LAWNDALE",
+   "Address": "922 LAWNDALE ST",
+   "Phone": "2318457380",
+   "CCN": "238683",
+   "City": "LUDINGTON",
+   "NPI": "1346628518",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recuGOUuwmOJJR2Ei",
+  "createdTime": "2026-08-13T20:30:07.000Z",
+  "fields": {
+   "Legal Name": "HILLS & DALES GENERAL HOSPITAL INC",
+   "state": "MI",
+   "Zip": "48741-9524",
+   "orgName": "KINGSTON FAMILY PRACTICE",
+   "Address": "5854 STATE ST",
+   "Phone": "9896838065",
+   "CCN": "238670",
+   "City": "KINGSTON",
+   "NPI": "1457570574",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reculYeYsyOhw6z0S",
+  "createdTime": "2026-08-13T20:29:59.000Z",
+  "fields": {
+   "Legal Name": "BARAGA COUNTY MEMORIAL HOSPITAL",
+   "state": "MI",
+   "Zip": "49946-8024",
+   "orgName": "BARAGA COUNTY MEMORIAL HOSPITAL",
+   "Address": "18341 US HIGHWAY 41",
+   "Phone": "9065243300",
+   "CCN": "238646",
+   "City": "LANSE",
+   "NPI": "1851409643",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recv2EUA7GveU0eau",
+  "createdTime": "2026-08-13T20:31:32.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48413-9614",
+   "orgName": "MCLAREN THUMB WOMEN'S HEALTH",
+   "Address": "1005 S VAN DYKE RD",
+   "Phone": "9892693923",
+   "CCN": "238782",
+   "City": "BAD AXE",
+   "NPI": "1306467238",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recv33w5C6g7aMqz6",
+  "createdTime": "2026-08-13T20:30:43.000Z",
+  "fields": {
+   "Legal Name": "PROMEDICA CENTRAL CORPORATION OF MICHIGAN",
+   "state": "MI",
+   "Zip": "49286-0130",
+   "orgName": "PROMEDICA PHYSICIANS HEALTH SPEIALISTS OF LENAWEE",
+   "Address": "6869 S OCCIDENTAL HIGHWAY",
+   "Phone": "5174234777",
+   "CCN": "233903",
+   "City": "TECHUMSEH",
+   "NPI": "1427609312",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recw1Fu4invTev3oa",
+  "createdTime": "2026-08-13T20:30:09.000Z",
+  "fields": {
+   "Legal Name": "MERCY HEALTH PARTNERS",
+   "state": "MI",
+   "Zip": "49461-1262",
+   "orgName": "TRINITY HEALTH MEDICAL GROUP, PRIMARY CARE - WHITEHALL",
+   "Address": "905 E COLBY ST",
+   "Phone": "2316728050",
+   "CCN": "238623",
+   "City": "WHITEHALL",
+   "NPI": "1326463357",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recwTfpNXTakT2IvX",
+  "createdTime": "2026-08-13T20:30:40.000Z",
+  "fields": {
+   "Legal Name": "THREE RIVERS HEALTH SYSTEM INC",
+   "state": "MI",
+   "Zip": "49093-8358",
+   "orgName": "THREE RIVERS HEALTH CENTER FOR FAMILY MEDICINE",
+   "Address": "850 S HEALTH PARKWAY",
+   "Phone": "2692795240",
+   "CCN": "238718",
+   "City": "THREE RIVERS",
+   "NPI": "1790144079",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recy55PKaJkgodl0A",
+  "createdTime": "2026-08-13T20:31:30.000Z",
+  "fields": {
+   "Legal Name": "HILLSDALE COMMUNITY HEALTH CENTER",
+   "state": "MI",
+   "Zip": "49242-8314",
+   "orgName": "HILLSDALE MEDICAL ASSOCIATES",
+   "Address": "1456 HUDSON RD",
+   "Phone": "5174390200",
+   "CCN": "238778",
+   "City": "HILLSDALE",
+   "NPI": "1801618608",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recySsHXYRjzUpcxx",
+  "createdTime": "2026-08-13T20:30:56.000Z",
+  "fields": {
+   "Legal Name": "SCHEURER HOSPITAL",
+   "state": "MI",
+   "Zip": "48731-5155",
+   "orgName": "SCHEURER PRIMARY CARE - ELKTON",
+   "Address": "4970 RAILROAD ST",
+   "Phone": "9893752214",
+   "CCN": "238746",
+   "City": "ELKTON",
+   "NPI": "1093302069",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recyqmi9IdYTKo4Nm",
+  "createdTime": "2026-08-13T20:29:55.000Z",
+  "fields": {
+   "Legal Name": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "state": "MI",
+   "Zip": "48617-1466",
+   "orgName": "MYMICHIGAN INTERNAL & FAMILY MEDICINE",
+   "Address": "602 BEECH ST",
+   "Phone": "9898025058",
+   "CCN": "238642",
+   "City": "CLARE",
+   "NPI": "1376872341",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recys8hVdObNjhR0d",
+  "createdTime": "2026-08-13T20:30:18.000Z",
+  "fields": {
+   "Legal Name": "SPECTRUM HEALTH UNITED",
+   "state": "MI",
+   "Zip": "48838-3514",
+   "orgName": "COREWELL HEALTH GREENVILLE HOSPITAL MULTISPECIALTY CENTER-707 S GREENV",
+   "Address": "707 S GREENVILLE WEST DR",
+   "Phone": "6167543001",
+   "CCN": "238691",
+   "City": "GREENVILLE",
+   "NPI": "1477927184",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recyu4TqRaW5Q2LVX",
+  "createdTime": "2026-08-13T20:30:20.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49431-1917",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL MULTISPECIALTY CENTER-ATKINSON",
+   "Address": "7 ATKINSON DR",
+   "Phone": "2318433487",
+   "CCN": "238696",
+   "City": "LUDINGTON",
+   "NPI": "1982063210",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "recz7gqIJVOlmp9UE",
+  "createdTime": "2026-08-13T20:30:49.000Z",
+  "fields": {
+   "Legal Name": "MCLAREN CENTRAL MICHIGAN",
+   "state": "MI",
+   "Zip": "48858-3256",
+   "orgName": "MCLAREN MEDICAL ARTS BUILDING",
+   "Address": "1201 SOUTH DR",
+   "Phone": "9897795250",
+   "CCN": "238741",
+   "City": "MT PLEASANT",
+   "NPI": "1437166022",
+   "orgType": "RHC"
+  }
+ },
+ {
+  "id": "reczlhViRN5H7y1bu",
+  "createdTime": "2026-08-13T20:30:23.000Z",
+  "fields": {
+   "Legal Name": "MEMORIAL MEDICAL CENTER OF WEST MICHIGAN",
+   "state": "MI",
+   "Zip": "49431-1537",
+   "orgName": "COREWELL HEALTH LUDINGTON HOSPITAL PEDIATRICS",
+   "Address": "907 E TINKHAM AVE",
+   "Phone": "2318433477",
+   "CCN": "238702",
+   "City": "LUDINGTON",
+   "NPI": "1538528872",
+   "orgType": "RHC"
+  }
+ }
+]
