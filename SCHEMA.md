@@ -192,7 +192,7 @@ before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
 |---|---|---|
 | orgName | singleLineText | primary field, merged with `Orgs.orgName` |
 | Legal Name | singleLineText | parent legal entity; differs from `orgName` on 6,249/9,804 rows |
-| Facility Type | singleSelect (RHC/CAH/FQHC) | |
+| orgType | singleSelect (RHC/CAH/FQHC) | seeded as `Facility Type`; renamed in the UI (noticed 2026-10-13) |
 | NPI | singleLineText | kept as text; 298 values shared by >1 row |
 | CCN | singleLineText | free text, not just numeric — see `FACILITIES.md` for placeholder values |
 | Address | singleLineText | |
@@ -204,7 +204,7 @@ before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
 | Email | multilineText | added 2026-08-13, empty on every row (source CSV has no email column). No script writes it — matches the `Orgs`/`SORHS` convention |
 | BD Shortlisted | checkbox | added 2026-08-13, empty on every row. No scoring logic exists for Facilities yet — field added ahead of that work, same as it started on Orgs before `shortlist_leads.py` existed |
 | BD Shortlist Notes | singleLineText | added 2026-08-13, empty on every row. Reserved for `shortlist_leads.py` once Facilities scoring is built |
-| Target Status | singleSelect (Candidate/Target/Passed) | added 2026-08-13, empty on every row. **Hand-owned per the field-ownership hard rule in `CLAUDE.md` — no script may ever write this field**, same as on Orgs/SORHS/SRHAS |
+| Target Status | singleSelect (Candidate/Target/Passed) | added 2026-08-13. As of 2026-10-13 all 210 Michigan RHCs are `Target` (171 of them bulk-set by a one-off at the owner's explicit request; backup in `data/facilities-mi-rhc-target-backup-2026-10-13.json`). **Hand-owned per the field-ownership hard rule in `CLAUDE.md` — no script may ever write this field**, same as on Orgs/SORHS/SRHAS |
 
 ## BD shortlisting fields (Orgs, SORHS, SRHAS)
 

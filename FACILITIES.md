@@ -27,7 +27,7 @@ schema (`SCHEMA.md`):
 | `phone` | `Phone` | singleLineText | merged onto `Orgs.Phone`'s casing (Orgs' hand-added contact fields are Title Case, not camelCase, unlike its core `orgName`/`state`/`orgType`) |
 | `website` | `Website` | multilineText | merged onto `Orgs.Website`'s casing and type |
 | `legalName` | `Legal Name` | singleLineText | no Orgs equivalent — Title Case, matching SORHS's own unique fields (`Address`, `Year Founded`, etc.) |
-| `facilityType` | `Facility Type` | singleSelect (RHC/CAH/FQHC) | no Orgs equivalent |
+| `facilityType` | `Facility Type` | singleSelect (RHC/CAH/FQHC) | no Orgs equivalent. Since renamed in the UI to `orgType` (noticed 2026-10-13) |
 | `npi` | `NPI` | singleLineText | no Orgs equivalent |
 | `ccn` | `CCN` | singleLineText | no Orgs equivalent |
 | `address` | `Address` | singleLineText | no Orgs equivalent |
