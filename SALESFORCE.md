@@ -184,6 +184,32 @@ contact-bearing twins were the ones pushed. What this means later on:
   id. It does not create duplicates.
 - If you tick `sfready` on any of the three skipped twins, that pushes a second Lead
   for the same org.
+**Michigan RHC outreach targets were pushed from a CSV, not from Airtable (2026-10-13).**
+`data/mi-rhc-outreach-targets-2026-10-13.csv` groups 210 MI `Facilities` RHC rows into
+65 outreach targets (a system, hospital or practice). It also carries contact research
+— name, title, confidence — which exists nowhere in Airtable, because `Facilities` has
+no person fields. Each target became one Lead (65 in all, waves 1–3), so the CSV is
+the only source for these Leads; keep it.
+- **Key:** `Airtable_Record_Id__c = mirhc:<lowest Facilities record id in the
+  group>`. It survives re-ranking, and the prefix keeps it clear of any future
+  per-site Facilities key. Re-running was verified: 0 created, 65 updated.
+- **Source:** `Airtable_Source_Table__c = Facilities (MI RHC rollup)`.
+- **Names:**
+  - `FirstName`/`LastName` come from the first named person, with credentials
+    dropped. Every other person goes in `Description`.
+  - With no name, `LastName` is `Unknown`, as everywhere else. That applies to 52
+    of the 65.
+- **Description** holds:
+  - the contact title(s), because the integration user has no FLS on `Lead.Title`
+  - confidence, wave, segment, parent system and next step
+  - the sites, counties, legal entities, CCNs and source URL
+- **Email:** none is sent; the CSV has none.
+
+The `facilities` segment stays disabled. **If it is ever enabled, it will create
+per-site Leads that duplicate these system-level ones.** That includes the 65 MI CAH
+`Target` Facilities the CSV leaves out, which are the hospitals behind the same
+systems. Exclude MI, or skip by record id, before enabling it.
+
 `Madison County Hospital Health System` was pushed carrying an Iowa email and phone
 (`madisonhealth.com`, 515 area code). That is the wrong hospital and needs fixing in
 Airtable and then re-pushing.
