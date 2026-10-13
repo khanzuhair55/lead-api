@@ -163,11 +163,30 @@ deliberate pacing, not a limitation to fix by enabling everything.
 |---------|---------|-------------|-------|-------|-------|
 | `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce — 51 Leads, 47 with a real person name |
 | `srhas` | **yes** | 39 | 39 | 27 | live since 2026-09-19 — **34 Leads, not 39**: 5 rows skipped as SORHS duplicates (below); 32 with a real person name |
-| `orgs` | no | 420 | 13 rows with Email or Phone | | gated on `sfready` — 9 ticked as of 2026-10-01; enrichment in progress |
+| `orgs` | no | 420 | 13 rows with Email or Phone | | gated on `sfready` — 9 ticked as of 2026-10-01; enrichment in progress. **25 FL Leads already pushed outside the gate** (below) |
 | `facilities` | no | 105 | 0 | 75 | deferred by choice despite phone coverage |
 
 SORHS counts as of 2026-08-24, SRHAS as of 2026-09-19. Enable a segment by
 flipping `enabled` in `sf_lead_mappings.py`.
+
+**Florida Orgs were pushed once, by hand, bypassing `sfready` (2026-10-13).** At the
+user's request, 25 of the 28 `state = FL`, `Target` Orgs went in as Leads even though
+only 3 were ticked `sfready`. A throwaway script reused `build_lead_payload` and
+`upsert_lead`, so the payloads match exactly what the `orgs` segment sends. It was not
+committed, and neither `sf_lead_sync.py` nor `enabled` changed. The rows that had no
+named person went in as `LastName = "Unknown"`. Three rows were skipped because each
+is the empty twin of another FL record: `Calhoun Liberty Hospital Association`,
+`North Walton Doctors` and `North Florida Pediatrics Associates`. Their
+contact-bearing twins were the ones pushed. What this means later on:
+- Salesforce now holds 22 Orgs Leads whose Airtable rows are not `sfready`.
+- When the segment is enabled, it will not touch those 22 until someone ticks them.
+  Ticking them later updates the Leads in place, since the upsert key is the record
+  id. It does not create duplicates.
+- If you tick `sfready` on any of the three skipped twins, that pushes a second Lead
+  for the same org.
+`Madison County Hospital Health System` was pushed carrying an Iowa email and phone
+(`madisonhealth.com`, 515 area code). That is the wrong hospital and needs fixing in
+Airtable and then re-pushing.
 
 **Five SRHAS rows are deliberately not pushed.** They are the same org and/or
 the same person as a SORHS Lead already in Salesforce, so pushing them would
