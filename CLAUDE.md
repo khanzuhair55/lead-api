@@ -98,14 +98,19 @@ written only after the summary block, so its mtime and counts can only come from
 that got all the way through.
 
 ## Known open items
-- **Staged, not built: duplicate guard in `shortlist_leads.py`.** It loads every Orgs
-  record and scores per record id with no name dedupe, so two records for one org are
-  both ticked `BD Shortlisted` and both land in `data/leads-shortlist.md`. Since
-  2026-08-24 the sync can no longer *create* such duplicates, but the 55 legacy ones
-  are still double-counted. Intended shape: warn and score only one of any group of
-  records sharing a name (or sharing a linked award, which is the more reliable
-  signal — that is how the 49 groups were found). Agreed 2026-08-24, deliberately
-  deferred.
+- **Duplicate guard in `shortlist_leads.py` is BUILT (2026-10-19).** `mark_duplicates()`
+  groups Orgs by name with case, punctuation and spacing ignored, *plus state*, and
+  shortlists one record per group. If any record in a group has a `Target Status`,
+  every undecided twin is suppressed, because otherwise the twin resurfaces a `Passed`
+  org or lists a `Target` org a second time. Suppressed records are listed at the end of
+  `data/leads-shortlist.md`. **The sync still creates these duplicates.** The 2026-08-24
+  fix stopped *renames* from creating them, but RCJ spells one awardee several ways
+  across awards ("Inc." / "Inc", "–" / "-", curly / straight apostrophe, ALL CAPS) and
+  the sync keys one Org per exact spelling: 27 groups on 2026-10-19, including Nemours
+  and UETN, which are `Target` on one record and `Passed` on the other. The guard stops
+  the shortlist double-counting; merging them (`merge_orgs.py`) or normalising keys in
+  the sync is the real fix and is not done. `South Dakota (Rural Strong grants)` has
+  state `MI`; it's now excluded as a non-buyer, but the coding is wrong upstream.
 - **Value-level base health checks are BUILT (2026-09-01).** `check_base_health.py`
   runs after each nightly sync, called from the end of `sync.py` itself. **There is no
   cron wrapper and the crontab is unchanged** — `/var/at/tabs` is root-only, so the
@@ -167,9 +172,9 @@ that got all the way through.
   a joint award with a keyed partner. They are inert — the sync will never update them —
   because one award naming several organisations cannot be expressed by a model that
   derives one Org per `awardeeName`. Update them by hand if their awards ever change.
-  One duplicate is still outstanding: `Molina Healthcare of Texas` (both records keyed,
-  both `Target`), staged in `data/org-merge-plan-2026-08-31c.json`. It does not break
-  the sync — distinct aliases — it would just be worked twice.
+  The `Molina Healthcare of Texas` pair staged in `data/org-merge-plan-2026-08-31c.json`
+  **is already merged** (checked 2026-10-19): the keeper holds both aliases in `orgKeys`
+  and the absorbed record no longer exists. This item had simply not been updated.
 - **Verification found what the triage missed.** The triage inspected only stranded
   records, so the Molina pair — fully keyed on both sides — never appeared in it. When
   hunting duplicate Orgs, check *both* empty `orgKeys` and repeated `orgName`; neither
@@ -186,6 +191,13 @@ that got all the way through.
   `sync.log` always shows the last step reached. **An empty day in `sync.log` used to
   mean a hung run, not a missed cron.** Check `ps` for a live `sync.py` before
   suspecting cron or sleep.
+- **Weekly digest (2026-10-19).** `digest.py` builds `data/digest.md` (1 / 2 / 4-week
+  windows) from the git history of `data/base-health.md` and `data/leads-shortlist.md`,
+  with no API calls. `run_shortlist_weekly.sh` runs it after the shortlist and commits it
+  locally. A night with no health commit is reported as missed, which is how a hung or
+  crashed sync shows up. The same history also feeds a published dashboard
+  (`python digest.py --dashboard DIR` writes its row tables); that page is refreshed
+  only on request, not by cron.
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
   sync for three days, and the same pass renamed SORHS/SRHAS out from under
@@ -242,6 +254,13 @@ that got all the way through.
   **By 2026-10-12 this is the dominant WARN source** — 55% of Awards stale, AK reissued
   repeatedly, and `prune_awards.py` cannot handle "N dead vs 1 live" groups. Per-state
   breakdown and the proposed fix are in `data/rcj-drift-review-2026-10-12.md`.
+  **`--rule exact` added 2026-10-19 and is now the default.** By October RCJ reissued
+  ids without touching the text, so an orphan qualifies only when RCJ returns exactly
+  one award with its (awardeeName, federalAmount) *and* the same state, fiscalYear and
+  full programDescription. That rule excludes Girdwood, Arctic Slope, the OHCA pair and
+  Southern Inyo by construction, so it runs on ALL states. The old count-balancing rule
+  is `--rule balanced` and keeps its `--states AK` default. Plans are now dated per day
+  (`data/award-prune-plan-YYYY-MM-DD.json`) so `--generate` cannot overwrite an old one.
   **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
   duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
   do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native

@@ -1,15 +1,15 @@
 """
 Delete Airtable Award records that RCJ has replaced under a new id.
 
-    python prune_awards.py --generate    # derive the plan from RCJ + Airtable
-    python prune_awards.py               # dry run against the plan, writes nothing
-    python prune_awards.py --apply       # execute
+    python prune_awards.py --generate --plan P   # derive a plan from RCJ + Airtable
+    python prune_awards.py --plan P              # dry run against the plan, writes nothing
+    python prune_awards.py --plan P --apply      # execute (writes a backup first)
 
 `sync.py` only upserts; it has no delete path. So when RCJ reissues an award under a
-new id — as it did for Utah, and on 2026-08-31 for Alaska — the sync adds the new
-record and keeps the old one, leaving two rows for one real award. `score_orgs()` sums
-award amounts per org, so the duplicate inflates the amount signal and the shortlist
-ranking.
+new id — as it did for Utah, on 2026-08-31 for Alaska, and repeatedly since — the sync
+adds the new record and keeps the old one, leaving two or more rows for one real award.
+(This does not move the shortlist: `score_orgs()` takes the max amount, not a sum. It
+bloats Awards and skews the base-health null rates.)
 
 `KNOWN_DUPLICATE_AWARD_IDS` cannot fix this. That skiplist filters the RCJ *payload*,
 and a superseded id is by definition no longer in the payload.
@@ -34,9 +34,26 @@ do not understand what happened, so it is left alone.
 Matching against everything RCJ returns, rather than only the ids not yet imported,
 means this works whether it runs before or after the sync ingests the replacements.
 
-programDescription is deliberately NOT a gate: RCJ rewrote the descriptions along with
-the ids, so 0 of 152 match exactly. The description *title* is carried into the plan
-as review evidence only. activityType is no use either — it matches on 0 of 152.
+programDescription is deliberately NOT a gate for this rule: RCJ rewrote the
+descriptions along with the ids, so 0 of 152 match exactly. The description *title* is
+carried into the plan as review evidence only. activityType is no use either — it
+matches on 0 of 152.
+
+Two rules, chosen with `--rule`:
+
+- **`exact` (default, added 2026-10-19).** By October RCJ was reissuing ids *without*
+  touching the text: 1258 of 1270 candidates had a byte-identical description. It was
+  also reissuing the same award more than once, giving groups of "3 dead vs 1 live" that
+  `balanced` must skip. So: an orphan is superseded when RCJ returns **exactly one**
+  award with its (awardeeName, federalAmount), and that award has the same state,
+  fiscalYear and full programDescription (whitespace and case normalised). Every orphan
+  matching it goes; there is nothing to pair, because they are all copies of one award.
+  Excluded by construction: two live awards sharing a signature (Arctic Slope, Girdwood),
+  differing descriptions (OHCA's $800k pair, Southern Inyo), and differing fiscal years
+  (65 cases on 2026-10-19 that may be genuine repeat annual awards). That is why this
+  rule needs no `--states` restriction.
+- **`balanced`** (the 2026-08-31 rule above, for reissues that rewrote the text). Only
+  safe on reviewed states, hence its `--states AK` default.
 """
 
 import argparse
@@ -55,7 +72,10 @@ import sync  # noqa: E402
 load_dotenv()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_PLAN = os.path.join(HERE, "data", "award-prune-plan-2026-08-31.json")
+# Dated per day, so --generate can never overwrite an earlier plan: those, with their
+# backups, are the audit trail for what was deleted and why.
+DEFAULT_PLAN = os.path.join(HERE, "data",
+                            f"award-prune-plan-{datetime.date.today().isoformat()}.json")
 
 FIELDS = ["id", "state", "awardeeName", "federalAmount", "programDescription",
           "activityType", "fiscalYear"]
@@ -87,6 +107,56 @@ def load_state():
     rcj = {a.get("id"): a for a in raw if a.get("id") not in sync.KNOWN_DUPLICATE_AWARD_IDS}
     at = {r["id"]: r for r in table.all(fields=FIELDS)}
     return table, rcj, at
+
+
+def _norm(text: str | None) -> str:
+    return " ".join((text or "").lower().split())
+
+
+def superseded_exact(rcj: dict, at: dict) -> tuple[list[dict], list[str]]:
+    """Orphans that are verbatim copies of the single live award sharing their signature."""
+    rcj_ids = set(rcj)
+    rcj_by_sig = collections.defaultdict(list)
+    for a in rcj.values():
+        rcj_by_sig[signature(a)].append(a)
+
+    entries, skipped = [], collections.Counter()
+    for r in at.values():
+        f = r["fields"]
+        if (f.get("id") or "") in rcj_ids:
+            continue
+        live = rcj_by_sig.get(signature(f), [])
+        if not live:
+            continue  # no replacement — absence alone is never enough
+        if len(live) > 1:
+            skipped["several live awards share the signature"] += 1
+            continue
+        new = live[0]
+        if (f.get("state") or "") != (new.get("state") or ""):
+            skipped["state differs"] += 1
+            continue
+        if str(f.get("fiscalYear") or "") != str(new.get("fiscalYear") or ""):
+            skipped["fiscalYear differs"] += 1
+            continue
+        if not _norm(f.get("programDescription")) or \
+                _norm(f.get("programDescription")) != _norm(new.get("programDescription")):
+            skipped["description differs"] += 1
+            continue
+        entries.append({
+            "record_id":     r["id"],
+            "old_award_id":  f.get("id"),
+            "new_award_id":  new.get("id"),
+            "awardeeName":   f.get("awardeeName"),
+            "federalAmount": f.get("federalAmount"),
+            "state":         f.get("state"),
+            "fiscalYear":    f.get("fiscalYear"),
+            "old_title":     title_of(f.get("programDescription")),
+            "new_title":     title_of(new.get("programDescription")),
+            "title_match":   True,
+        })
+    entries.sort(key=lambda e: (e["state"] or "", e["awardeeName"] or "", e["record_id"]))
+    notes = [f"{n} orphans left alone: {why}" for why, n in skipped.most_common()]
+    return entries, notes
 
 
 def superseded(rcj: dict, at: dict) -> tuple[list[dict], list[str]]:
@@ -137,14 +207,26 @@ def main() -> None:
     # platform AND an $800,000 maternal remote-monitoring award, and this rule pairs
     # them. Restricting to states whose supersession has actually been reviewed is what
     # keeps that from deleting a live record. Widen only after reviewing the candidates.
-    ap.add_argument("--states", default="AK",
-                    help="comma-separated states to include, or ALL (default: AK)")
+    ap.add_argument("--states", default=None,
+                    help="comma-separated states to include, or ALL "
+                         "(default: ALL for --rule exact, AK for --rule balanced)")
+    ap.add_argument("--rule", choices=["exact", "balanced"], default=None,
+                    help="default: exact; a dry run or --apply uses the plan's own rule")
     args = ap.parse_args()
 
-    table, rcj, at = load_state()
-    print(f"Airtable Awards {len(at)}   RCJ returns {len(rcj)} (after skiplist)")
+    plan = None
+    if not args.generate:
+        with open(args.plan) as fh:
+            plan = json.load(fh)
+    # A plan is always re-checked with the rule that produced it.
+    rule = args.rule or (plan or {}).get("rule", "balanced" if plan else "exact")
+    if args.states is None:
+        args.states = "ALL" if rule == "exact" else "AK"
 
-    entries, skipped = superseded(rcj, at)
+    table, rcj, at = load_state()
+    print(f"Airtable Awards {len(at)}   RCJ returns {len(rcj)} (after skiplist)   rule: {rule}")
+
+    entries, skipped = (superseded_exact if rule == "exact" else superseded)(rcj, at)
     for note in skipped:
         print(f"  skipped: {note}")
 
@@ -160,10 +242,17 @@ def main() -> None:
     if args.generate:
         plan = {
             "created": datetime.datetime.now().isoformat(),
-            "criterion": "Airtable award whose id RCJ no longer returns, whose "
-                         "(awardeeName, federalAmount) matches RCJ-returned awards with "
-                         "balanced counts. Never absence alone — RCJ's count moves by "
-                         "hundreds within a day.",
+            "rule": rule,
+            "criterion": (
+                "Airtable award whose id RCJ no longer returns, where RCJ returns exactly "
+                "one award with the same (awardeeName, federalAmount), and that award has "
+                "the same state, fiscalYear and full programDescription."
+                if rule == "exact" else
+                "Airtable award whose id RCJ no longer returns, whose "
+                "(awardeeName, federalAmount) matches RCJ-returned awards with "
+                "balanced counts.") + " Never absence alone — RCJ's count moves by "
+                "hundreds within a day.",
+            "states": args.states,
             "airtable_awards_at_generation": len(at),
             "rcj_awards_at_generation": len(rcj),
             "entries": entries,
@@ -177,8 +266,6 @@ def main() -> None:
               f" of {len(entries)}")
         return
 
-    with open(args.plan) as fh:
-        plan = json.load(fh)
     planned = {e["record_id"] for e in plan["entries"]}
 
     # Re-derive rather than trusting the stored plan: RCJ moves through the day, so a

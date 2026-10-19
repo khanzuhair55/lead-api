@@ -34,6 +34,7 @@ from shortlist_criteria import (
     COUNTS,
     DESCRIPTION_KEYWORDS,
     EXCLUDE_NAME_PATTERNS,
+    EXCLUDE_NAME_REGEXES,
     MAX_PER_STATE,
     MIN_AWARD_AMOUNT,
     MIN_SCORE,
@@ -180,7 +181,54 @@ def money(amount: float | None) -> str:
 def is_excluded(name: str) -> bool:
     """Project line-items and placeholder vendors aren't sellable organizations."""
     low = name.lower()
-    return any(p in low for p in EXCLUDE_NAME_PATTERNS)
+    return (any(p in low for p in EXCLUDE_NAME_PATTERNS)
+            or any(re.search(rx, low) for rx in EXCLUDE_NAME_REGEXES))
+
+
+def dedupe_key(c: dict) -> tuple[str, str]:
+    """Same org under a different spelling: case, punctuation and spacing ignored.
+
+    RCJ spells one awardee several ways across awards ("Inc." / "Inc", "–" / "-",
+    curly / straight apostrophe, ALL CAPS), and the sync keeps one Org per exact
+    spelling. State is part of the key so that two genuinely different orgs with a
+    generic name in different states are never folded together.
+    """
+    return re.sub(r"[^a-z0-9]", "", c["name"].lower()), c["state"]
+
+
+def mark_duplicates(cands: list[dict]) -> list[dict]:
+    """Suppress all but one record of each same-org group. Returns the suppressed.
+
+    If any record in a group carries a `Target Status`, the human has already decided
+    on this org, so *every* undecided twin is suppressed. Otherwise its twin would
+    resurface a Passed org, or put a Target org on the list a second time, which is
+    exactly what the decided-record freeze exists to prevent. With no decision, the
+    highest-scoring record stays (ties by record id, so reruns are stable).
+
+    Suppressed records are kept in the candidate list so `apply_table()` can clear a
+    flag set before this guard existed; they are just never selected.
+    """
+    groups = defaultdict(list)
+    for c in cands:
+        if not c.get("excluded"):
+            groups[dedupe_key(c)].append(c)
+
+    suppressed = []
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        decided = [c for c in members if (c["fields"].get(OWNER_FIELD) or "").strip()]
+        undecided = [c for c in members if c not in decided]
+        if decided:
+            keeper = decided[0]
+            losers = undecided
+        else:
+            keeper = sorted(members, key=lambda c: (-c["score"], c["id"]))[0]
+            losers = [c for c in members if c is not keeper]
+        for c in losers:
+            c["suppressed_by"] = keeper
+            suppressed.append(c)
+    return suppressed
 
 
 def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
@@ -189,6 +237,13 @@ def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
         f = rec["fields"]
         name = (f.get("orgName") or "").strip()
         if is_excluded(name):
+            # Kept as a never-selected candidate rather than dropped, so apply_table()
+            # clears a flag set before the pattern existed. Dropping it here left such
+            # records ticked in Airtable forever while vanishing from the report
+            # (FIXES.md, 2026-10-19).
+            out.append({"id": rec["id"], "name": name or "(unnamed)",
+                        "state": (f.get("state") or "").strip(), "score": 0.0,
+                        "why": [], "fields": f, "state_fields": {}, "excluded": True})
             continue
 
         code = (f.get("state") or "").strip()
@@ -326,7 +381,8 @@ def apply_table(table, cands: list[dict], want: int | None, min_score: float,
 
     # Deterministic: score desc, then name — so reruns on unchanged data are stable.
     ranked = sorted(
-        [c for c in undecided if c["score"] >= min_score],
+        [c for c in undecided if c["score"] >= min_score
+         and not c.get("suppressed_by") and not c.get("excluded")],
         key=lambda c: (-c["score"], c["name"]),
     )
 
@@ -374,7 +430,7 @@ def apply_table(table, cands: list[dict], want: int | None, min_score: float,
 
 # ── report ────────────────────────────────────────────────────────────────────
 
-def write_report(results: dict[str, dict]) -> None:
+def write_report(results: dict[str, dict], duplicates: list[dict]) -> None:
     lines = [
         "# BD lead shortlist",
         "",
@@ -415,6 +471,24 @@ def write_report(results: dict[str, dict]) -> None:
             name = c["name"].replace("|", "/")
             lines.append(f"| {i} | {name} | {c['state']} | {c['score']:g} | {why} | {hook} |")
         lines.append("")
+
+    lines += [
+        "## Duplicate Orgs suppressed",
+        "",
+        "Same org, different spelling upstream (case, punctuation, spacing). Only one",
+        "record per org is shortlisted; when one is already decided, none of its twins are.",
+        "Merging them with `merge_orgs.py` would remove these rows for good.",
+        "",
+        f"{len(duplicates)} suppressed",
+        "",
+        "| Suppressed record | State | Score | Kept instead | Kept record's Target Status |",
+        "|---|---|---|---|---|",
+    ]
+    for c in sorted(duplicates, key=lambda c: (c["state"], c["name"])):
+        k = c["suppressed_by"]
+        lines.append(f"| {c['name'].replace('|', '/')} | {c['state']} | {c['score']:g} | "
+                     f"{k['name'].replace('|', '/')} | {k['fields'].get(OWNER_FIELD) or '—'} |")
+    lines.append("")
 
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -472,13 +546,16 @@ def main() -> None:
         "SORHS": score_sorhs(raw["SORHS"], states_by_code),
         "SRHAS": score_srhas(raw["SRHAS"], states_by_name),
     }
+    # Orgs only: SORHS and SRHAS were seeded by hand, one row per org.
+    duplicates = mark_duplicates(cands["Orgs"])
+    print(f"  duplicate guard: {len(duplicates)} Orgs suppressed as spellings of another record")
     results = {
         n: apply_table(tables[n], cands[n], COUNTS[n], MIN_SCORE[n], dry_run)
         for n in SHORTLIST_TABLES
     }
 
     print("\n[4/4] Writing report …")
-    write_report(results)
+    write_report(results, duplicates)
     print(f"  ✓ {os.path.relpath(REPORT_PATH, os.path.dirname(__file__))}")
 
     print("\n" + "=" * 64)

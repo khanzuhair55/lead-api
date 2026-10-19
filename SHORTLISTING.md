@@ -91,6 +91,7 @@ mechanics and shouldn't need editing. Edit criteria, re-run, read the delta.
 | `COUNTS` | Optional rank cap per table, on top of `MIN_SCORE`. All `None` — no cap. |
 | `MIN_AWARD_AMOUNT` | Floor below which an award is a placeholder, not funding. |
 | `EXCLUDE_NAME_PATTERNS` | Substring matches that drop non-organizations. Expect to grow. |
+| `EXCLUDE_NAME_REGEXES` | Regexes for what a substring can't say. Today one: a name that *starts* with a number is a count of recipients ("87 rural Georgia hospitals"). |
 | `MAX_PER_STATE` | Cap per state. Currently `None` — the list is meant to be inclusive. |
 
 ### Geography carries no weight
@@ -179,6 +180,18 @@ surprising in both directions:
   out-ranked off the bottom — they get ticked. Widening the criteria immediately surfaced
   "IT Technician At Your Service" at rank 2 and several Oregon aggregates ("35 Rural
   Hospitals in Oregon"); those patterns are in the list, and more will turn up.
+  Test a new pattern against **every** org name, not just the shortlist: a substring
+  like "program" would also catch real buyers. Each pattern's hit count is noted beside it.
+  An excluded name is still passed to the flag sync as a never-selected candidate, so a
+  record ticked before its pattern existed gets un-ticked. Until 2026-10-19 excluded names
+  were dropped before the flag sync, so they vanished from the report but stayed ticked in
+  Airtable (`FIXES.md`).
+- **The same org appears under several spellings.** RCJ writes one awardee as "Inc." and
+  "Inc", "–" and "-", curly and straight apostrophes, or in capitals, and the sync makes an
+  Org per exact spelling. `mark_duplicates()` shortlists one record per name-and-state
+  group (case and punctuation ignored); if any record in the group already has a
+  `Target Status`, none of its twins are shortlisted. The suppressed records are listed
+  at the end of `data/leads-shortlist.md`. Merging them is still the real fix.
 - **State formats differ.** Orgs and SORHS store 2-letter codes (`OR`); SRHAS
   `States Covered` stores full names (`New Mexico`). The States table is the only place both
   live, so it's the join key for everything. Any new script touching these tables needs the
