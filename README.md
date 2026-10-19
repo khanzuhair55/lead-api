@@ -390,7 +390,9 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `data/digest.md` — generated digest, rewritten every Monday
 - `check_base_health.py` — value-level base health checks: state-code shape/membership/
   name-agreement, blank or duplicated match keys, row-count movement, null rates on
-  scoring fields, and stale drift (base rows the sync did not touch). Read-only;
+  scoring fields, stale drift (base rows the sync did not touch), duplicate awards
+  (stale exact copies of a live one), and how long stale awards have been missing
+  (from `Awards.lastSeenInRCJ`). Read-only;
   `--update-baseline` to re-record the comparison point
 - `data/base-health.md` — generated health report, rewritten on every run
 - `data/base-health-baseline.json` — recorded null rates, row counts and stale counts

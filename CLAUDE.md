@@ -153,6 +153,15 @@ that got all the way through.
   RCJ feed, so territory codes there are silent and elsewhere are a WARN. Note `VI`
   is both a legitimate Facilities value and the historical Virginia bug value; the
   name layer is what tells them apart.
+  **Two more checks added 2026-10-19, both Awards-only and both needing the touched set
+  (so "not measured" when run standalone).** *Duplicate awards*: a stale award that is an
+  exact copy of one the sync wrote tonight, by the same rule as `prune_awards.py --rule
+  exact`. WARN on any, since it means RCJ reissued ids and the base double-counts those
+  awards; the fix is a reviewed prune, never automatic. *Awards gone*: stale awards
+  bucketed by days since `Awards.lastSeenInRCJ` (1–6, 7–29, 30+, or blank = stale before
+  tracking began). Measurement only, never a WARN. It exists because absence from one
+  pull proves nothing (RCJ withdraws and republishes whole states), so any future
+  "exclude awards gone 30+ days" rule should be built on this history, not a snapshot.
   Not wired into `run_shortlist_weekly.sh`. Running post-sync makes an ERROR a signal,
   not prevention — the data is already written. Gating the shortlist run on it is the
   obvious next step and is where blocking would actually prevent something.
@@ -196,8 +205,12 @@ that got all the way through.
   with no API calls. `run_shortlist_weekly.sh` runs it after the shortlist and commits it
   locally. A night with no health commit is reported as missed, which is how a hung or
   crashed sync shows up. The same history also feeds a published dashboard
-  (`python digest.py --dashboard DIR` writes its row tables); that page is refreshed
-  only on request, not by cron.
+  (`python digest.py --dashboard DIR` writes its row tables). That page is
+  https://claude.ai/artifact/7EiSA4JEenoj2r4cHcudap, pinned in the claude.ai sidebar, and
+  is refreshed by the Claude desktop scheduled task `weekly-digest-page-refresh`
+  (Mondays ~09:07, after the 03:00 cron), not by cron: cron cannot upload to claude.ai.
+  It only runs while the Claude app is open, otherwise at next launch. The task reads
+  the repo and swaps the page's data; it never commits, pushes or touches Airtable.
 - **UI field renames break the scripts.** Fields are renamed by hand in Airtable and
   nothing tells the code. On 2026-08-04 `Orgs.entityType` → `orgType` killed the nightly
   sync for three days, and the same pass renamed SORHS/SRHAS out from under

@@ -23,7 +23,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from dotenv import load_dotenv
 from airtable_client import make_api
@@ -150,6 +150,15 @@ STALE_TRACKED_TABLES = ["Awards", "Orgs"]
 # hundreds within a day. Firing nightly on a condition with no automatic remedy is the
 # activityType mistake again. So: report the number every run, warn only on growth.
 STALE_GROWTH_WARN_PCT = 10.0
+
+# Stamped by sync.py on every award RCJ returns (added 2026-10-19). A stale award's
+# stamp says how long it has been missing, which one night's absence never can: RCJ
+# withdraws and republishes whole states (MI went 158 → 18 → 73 in two weeks), so only
+# a long absence is evidence an award is really gone. Blank means it was already stale
+# when tracking began.
+LAST_SEEN_FIELD = "lastSeenInRCJ"
+TRACKING_SINCE = "2026-10-19"
+GONE_BUCKETS = ((1, 6, "1–6 days"), (7, 29, "7–29 days"), (30, None, "30+ days"))
 
 TABLES = ["States", "Awards", "Orgs", "SORHS", "SORH Contacts", "SRHAS",
           "Facilities", "rhtp spotlight 50", "Opportunities", "Events"]
@@ -441,6 +450,69 @@ def check_stale(stale: dict, baseline: dict) -> list[Finding]:
     return out
 
 
+def measure_awards_gone(data, touched: dict) -> dict | None:
+    """Stale Awards bucketed by days since the sync last saw them in RCJ's payload."""
+    ids = touched.get("Awards")
+    if ids is None or "Awards" not in data:
+        return None
+    today = datetime.now(timezone.utc).date()
+    buckets = Counter()
+    for r in data["Awards"]:
+        if r["id"] in ids:
+            continue
+        seen = r["fields"].get(LAST_SEEN_FIELD)
+        if not seen:
+            buckets[f"before {TRACKING_SINCE}"] += 1
+            continue
+        days = max(1, (today - date.fromisoformat(seen[:10])).days)
+        buckets[next(label for lo, hi, label in GONE_BUCKETS
+                     if days >= lo and (hi is None or days <= hi))] += 1
+    order = [b[2] for b in GONE_BUCKETS] + [f"before {TRACKING_SINCE}"]
+    return {k: buckets.get(k, 0) for k in order}
+
+
+def check_awards_gone(gone: dict | None) -> list[Finding]:
+    """Measurement only. Deleting on absence is exactly what prune_awards.py refuses to
+    do; this is the evidence a future "gone for N days" rule would need."""
+    if gone is None:
+        return [Finding(OK, "awards gone", "not measured — run via sync.py")]
+    return [Finding(OK, "awards gone", "stale Awards by time missing from RCJ: "
+                    + " · ".join(f"{k} {v}" for k, v in gone.items()))]
+
+
+def measure_award_copies(data, touched: dict) -> dict | None:
+    """Stale awards that are exact copies of one the sync wrote tonight.
+
+    Same rule as `prune_awards.py --rule exact`, applied to the base itself: the
+    records this run touched stand in for RCJ's payload. A non-zero count means RCJ has
+    reissued award ids again and the base now holds two rows for one award.
+    """
+    ids = touched.get("Awards")
+    if ids is None or "Awards" not in data:
+        return None
+    from prune_awards import superseded_exact   # lazy: only meaningful from sync.py
+    live = {r["fields"]["id"]: r["fields"] for r in data["Awards"]
+            if r["id"] in ids and r["fields"].get("id")}
+    entries, _ = superseded_exact(live, {r["id"]: r for r in data["Awards"]})
+    return {"copies": len(entries), "by_state": dict(Counter(e["state"] for e in entries))}
+
+
+def check_award_copies(copies: dict | None) -> list[Finding]:
+    if copies is None:
+        return [Finding(OK, "duplicate awards", "not measured — run via sync.py")]
+    if not copies["copies"]:
+        return [Finding(OK, "duplicate awards",
+                        "no stale award is an exact copy of a live one")]
+    states = ", ".join(f"{s} {n}" for s, n in
+                       sorted(copies["by_state"].items(), key=lambda kv: -kv[1]))
+    # WARN, not ERROR: nothing is mis-joined, but the base now double-counts these
+    # awards, and the fix (a reviewed prune) is a human step.
+    return [Finding(WARN, "duplicate awards",
+                    f"{copies['copies']} stale awards are exact copies of a live one "
+                    f"(RCJ reissued their ids): {states} — review "
+                    f"`prune_awards.py --generate`, then --apply")]
+
+
 # ── io ────────────────────────────────────────────────────────────────────────
 
 def load_json(path: str) -> dict:
@@ -463,7 +535,7 @@ def load_base() -> dict:
 
 
 def write_report(findings: list[Finding], rates: dict, counts: dict, stale: dict,
-                 status: str) -> None:
+                 status: str, gone: dict | None = None) -> None:
     when = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         "# Base health",
@@ -497,6 +569,15 @@ def write_report(findings: list[Finding], rates: dict, counts: dict, stale: dict
                   "| --- | --- | --- | --- | --- |"]
         for t, v in sorted(stale.items()):
             lines.append(f"| {t} | {v['base']} | {v['touched']} | {v['stale']} | {v['pct']}% |")
+
+    if gone:
+        lines += ["", "## How long stale awards have been missing", "",
+                  f"Days since the sync last saw each stale award in RCJ's payload "
+                  f"(`Awards.{LAST_SEEN_FIELD}`). RCJ withdraws and republishes whole",
+                  "states, so a short absence means little; a long one is evidence the",
+                  f"award is really gone. Tracking began {TRACKING_SINCE}.", "",
+                  "| missing for | awards |", "| --- | --- |"]
+        lines += [f"| {k} | {v} |" for k, v in gone.items()]
 
     lines += ["", "## Null rates on scoring fields", "",
               "| field | empty | total | rate |", "| --- | --- | --- | --- |"]
@@ -535,6 +616,8 @@ def run(update_baseline: bool = False, quiet: bool = False,
     rates = measure_null_rates(data)
     # Empty when the checker is run standalone: only sync.py knows what it touched.
     stale = measure_stale(data, touched or {})
+    gone = measure_awards_gone(data, touched or {})
+    copies = measure_award_copies(data, touched or {})
 
     # Written before the comparison, so a --update-baseline run reports against what it
     # just recorded rather than against the state it is replacing. Never automatic: an
@@ -562,7 +645,9 @@ def run(update_baseline: bool = False, quiet: bool = False,
                 + check_match_keys(data)
                 + check_row_counts(data, previous_counts)
                 + check_null_rates(rates, baseline)
-                + check_stale(stale, baseline))
+                + check_stale(stale, baseline)
+                + check_award_copies(copies)
+                + check_awards_gone(gone))
 
     errors = [f for f in findings if f.severity == ERROR]
     warns = [f for f in findings if f.severity == WARN]
@@ -574,7 +659,7 @@ def run(update_baseline: bool = False, quiet: bool = False,
             print(f"  {mark} [{f.group}] {f.message}")
 
     print("\n[3/3] Writing report …")
-    write_report(findings, rates, counts, stale, status)
+    write_report(findings, rates, counts, stale, status, gone)
     print(f"  ✓ {os.path.relpath(REPORT_PATH, HERE)}")
 
     print("\n" + "=" * 60)

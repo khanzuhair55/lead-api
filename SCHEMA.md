@@ -72,6 +72,7 @@ Created by `setup_airtable.py`, synced by `sync.py`.
 | Orgs | multipleRecordLinks → Orgs | **not created by any script** |
 | stateLink | multipleRecordLinks → States | written by `sync.py`'s `build_award_record()` |
 | dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
+| lastSeenInRCJ | date (ISO) | added 2026-10-19 via the meta API; written by `sync.py`'s `build_award_record()` on every award in RCJ's payload, so it is the last night RCJ returned the award. Blank = already stale when tracking began. `check_base_health.py` buckets stale awards by it. Never edit by hand |
 
 Note: `sync.py` maintains a manually-audited list of duplicate award IDs
 (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded from sync — see
