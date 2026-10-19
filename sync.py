@@ -250,6 +250,10 @@ def build_award_record(a: dict, state_code_to_id: dict[str, str] | None = None) 
         "federalAmount":      coerce_float(a.get("federalAmount")) or 0,
         "activityType":       a.get("activityType", "") or "",
         "programDescription": a.get("programDescription", "") or "",
+        # Every award in the payload is rewritten each night anyway, so this costs no
+        # extra calls. It is what lets check_base_health.py say how long a stale award
+        # has been missing, rather than only that it is missing tonight.
+        "lastSeenInRCJ":      datetime.now(timezone.utc).date().isoformat(),
     }
     if state_code_to_id:
         record_id = state_code_to_id.get(a.get("state", ""))
@@ -371,7 +375,7 @@ def build_orgs(raw_awards: list[dict], award_at_records: list[dict]) -> list[dic
 WRITTEN_FIELDS: dict[str, list[str]] = {
     "States":        ["code", "name", "region", "cahCount", "awardeeCount", "lastActivity"],
     "Awards":        ["id", "state", "fiscalYear", "awardeeName", "federalAmount",
-                      "activityType", "programDescription", "stateLink"],
+                      "activityType", "programDescription", "stateLink", "lastSeenInRCJ"],
     "Orgs":          ["orgName", "orgType", "layer", "state", "linkedAwards", "awardCount",
                       ORG_KEYS_FIELD, FULL_STATE_FIELD],
     "Opportunities": ["id", "title", "type", "state", "status", "summary", "budgetMax",
