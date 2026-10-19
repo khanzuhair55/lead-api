@@ -86,8 +86,9 @@ the drift as not measured. Stale drift never errors and only warns when it grows
 than 10% above baseline: the level itself is a standing condition, and pruning is a
 deliberate, ask-first operation (`prune_awards.py`, and only on positive supersession).
 
-Findings go to [`data/base-health.md`](data/base-health.md), which is committed
-when it changes, so drift is legible in `git log` rather than buried in `sync.log`.
+Findings go to `data/base-health.md`, which is committed to the `reports` branch
+when it changes (`git log reports -- data/base-health.md`), so drift is legible in git
+rather than buried in `sync.log`, without filling `main`'s history.
 
 Null rates and row counts are compared against `data/base-health-baseline.json`. Refresh
 it *deliberately*, after confirming a change is expected and not a regression:
@@ -289,8 +290,8 @@ abstract tags — it's what this awardee was funded for, not what their state wr
 plan. `shortlist_leads.py` holds the mechanics and shouldn't need editing. Every run
 prints a per-table delta
 (new / removed / skipped-already-decided) and regenerates
-[`data/leads-shortlist.md`](data/leads-shortlist.md), which is committed so
-`git diff` shows what a criteria change did.
+`data/leads-shortlist.md`, which is committed to the `reports` branch so
+`git log -p reports -- data/leads-shortlist.md` shows what a criteria change did.
 
 The recurring loop — `sync.py` runs nightly via cron, and `shortlist_leads.py` runs
 weekly via cron using [`run_shortlist_weekly.sh`](run_shortlist_weekly.sh):
@@ -299,7 +300,7 @@ weekly via cron using [`run_shortlist_weekly.sh`](run_shortlist_weekly.sh):
 0 3 * * 1  cd "…/airo api" && ./run_shortlist_weekly.sh >> shortlist.log 2>&1
 ```
 `sync.py` runs `check_base_health.py` itself once the sync finishes, then commits
-`data/base-health.md` if it changed — so the checks are scheduled by the existing
+`data/base-health.md` to the `reports` branch if it changed — so the checks are scheduled by the existing
 nightly entry, with no wrapper and no crontab change. `--no-health-check` skips them
 when debugging the sync in isolation.
 
@@ -316,10 +317,10 @@ Every Airtable client is built with `airtable_client.make_api()`, because pyairt
 silently ignores its own `timeout` argument (`FIXES.md`, 2026-10-13).
 Monday 3am, an hour after that night's sync, so shortlisting always scores the
 week's freshest data. The wrapper runs `shortlist_leads.py`, and if
-`data/leads-shortlist.md` changed, commits it (never pushes) with the per-table
+`data/leads-shortlist.md` changed, commits it to the `reports` branch (never pushes) with the per-table
 added/removed counts in the message — e.g.
 `Weekly BD shortlist refresh - 2026-08-24 (Orgs:+6/-2 SORHS:+1/-0 SRHAS:+0/-0)` —
-so `git log --oneline -- data/leads-shortlist.md` is a legible record of both
+so `git log --oneline reports -- data/leads-shortlist.md` is a legible record of both
 growth and shrinkage, not just growth. Removed counts matter here: an undecided
 record's `BD Shortlisted` flag can go on *or off* as criteria/data change (see
 above), and on an unattended cron a removal would otherwise be invisible outside
@@ -382,9 +383,12 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
-  `data/leads-shortlist.md` if it changed (see "BD lead shortlisting" above), then runs
-  `digest.py` and commits `data/digest.md`
-- `digest.py` — 1 / 2 / 4-week digest built from the git history of the health and
+  `data/leads-shortlist.md` to `reports` if it changed (see "BD lead shortlisting"
+  above), then runs `digest.py` and commits `data/digest.md` the same way
+- `report_commit.py` — commits generated reports to the `reports` branch without
+  touching the checkout (git plumbing); used by the health check and the weekly
+  wrapper, and by hand after a manual re-run
+- `digest.py` — 1 / 2 / 4-week digest built from the `reports` branch history of the health and
   shortlist reports (no API calls); `--dashboard DIR` writes the row tables behind the
   published digest page
 - `data/digest.md` — generated digest, rewritten every Monday

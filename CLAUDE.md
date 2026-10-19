@@ -8,6 +8,28 @@ Follow this order at the end of a session, or after a meaningful chunk of work:
 4. Commit — code changes and any doc updates together, in the same commit, with a message describing what changed and why (not just "update").
 5. Ask before pushing ("push too?") rather than assuming — pushing is a separate, explicit step from committing.
 
+### Two branches: `main` for changes, `reports` for automation output (since 2026-10-19)
+- **`main`** holds code, docs and deliberate data changes only.
+- **`reports`** holds the generated reports: `data/base-health.md` (nightly),
+  `data/leads-shortlist.md` and `data/digest.md` (Mondays). Cron commits them there
+  through `report_commit.py`, which uses git plumbing so it never switches branches or
+  touches the checkout, index or working tree. **Never merge `reports` into `main`**
+  and never check it out to work on; it is an append-only log.
+- On `main` those three files are git-ignored. The scripts still write them into
+  `data/` locally, so the latest copy is always on disk; their history is
+  `git log reports -- data/base-health.md` or `git show reports:data/base-health.md`.
+- A **manual** re-run commits the same way, e.g.
+  `python report_commit.py -m "Shortlist re-run - … (Orgs:+N/-M …)" data/leads-shortlist.md`.
+  Keep the `Orgs:+N/-M` form in shortlist subjects; `digest.py` parses it.
+- `data/base-health-baseline.json` stays on `main`: it changes only on a deliberate
+  `--update-baseline`, which is a real decision, not automation output.
+- **Push both:** `git push origin main reports` (still only when asked).
+- **`main` was rewritten on 2026-10-19** to move the 61 old automated commits off it
+  (127 → 66 commits; the 7 commits that mixed a report with real changes kept their real
+  changes). The original history is intact on `reports` and the tag
+  `pre-reports-split`, so commit IDs quoted before that date (e.g. `954df9f`,
+  `f351219`) still resolve with `git show`; they are just not on `main`.
+
 ## Remote
 Private GitHub repo: `github.com/khanzuhair55/airotone-api`. Push/pull via the
 `github-khanzuhair55` SSH host alias (see `~/.ssh/config`) — not plain `github.com`,
@@ -119,7 +141,7 @@ that got all the way through.
   They never change the sync's exit status: the sync has already written
   `sync_state.json` by then, and a checker problem must not retroactively turn a good
   sync into a failed one. Read-only; report in `data/base-health.md`
-  (committed on change), comparison point in `data/base-health-baseline.json`
+  (committed on change, to the `reports` branch), comparison point in `data/base-health-baseline.json`
   (refresh only via `--update-baseline`, never automatically — a self-updating
   baseline absorbs the drift it exists to detect).
   **Two tiers, and the split is load-bearing.** ERROR (exit 1) is structural: a state
@@ -201,7 +223,7 @@ that got all the way through.
   mean a hung run, not a missed cron.** Check `ps` for a live `sync.py` before
   suspecting cron or sleep.
 - **Weekly digest (2026-10-19).** `digest.py` builds `data/digest.md` (1 / 2 / 4-week
-  windows) from the git history of `data/base-health.md` and `data/leads-shortlist.md`,
+  windows) from the `reports` branch's history of `data/base-health.md` and `data/leads-shortlist.md`,
   with no API calls. `run_shortlist_weekly.sh` runs it after the shortlist and commits it
   locally. A night with no health commit is reported as missed, which is how a hung or
   crashed sync shows up. The same history also feeds a published dashboard

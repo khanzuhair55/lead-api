@@ -674,33 +674,24 @@ def run(update_baseline: bool = False, quiet: bool = False,
 
 
 def commit_report() -> bool:
-    """Commit data/base-health.md if it changed. Commit only — never push.
+    """Commit data/base-health.md to the `reports` branch if it changed. Never pushes.
 
-    `git status --porcelain`, not `git diff`: diff reports no change for a file git is
-    not yet tracking, which would silently skip the very first report.
+    Goes through report_commit.py, which commits without touching the checkout, so
+    `main` only ever holds real changes (see that module, and CLAUDE.md's Git workflow).
     """
-    rel = os.path.relpath(REPORT_PATH, HERE)
+    from report_commit import commit_files
+    status_line = ""
     try:
-        changed = subprocess.run(["git", "status", "--porcelain", "--", rel],
-                                 cwd=HERE, capture_output=True, text=True, timeout=30)
-        if not changed.stdout.strip():
-            return False
-        status_line = ""
         with open(REPORT_PATH) as f:
             for line in f:
                 if line.startswith("**Status:**"):
                     status_line = line.replace("**Status:**", "").strip()
                     break
-        subprocess.run(["git", "add", rel], cwd=HERE, check=True, timeout=30)
-        subprocess.run(
-            ["git", "commit", "-m",
-             f"Base health {datetime.now().strftime('%Y-%m-%d')}: {status_line or 'updated'}"],
-            cwd=HERE, check=True, capture_output=True, timeout=30)
-        return True
-    except (subprocess.SubprocessError, OSError) as exc:
-        # Never let a git problem take down a sync that otherwise succeeded.
-        print(f"  ! could not commit {rel}: {exc}")
-        return False
+    except OSError:
+        pass
+    return commit_files(
+        [os.path.relpath(REPORT_PATH, HERE)],
+        f"Base health {datetime.now().strftime('%Y-%m-%d')}: {status_line or 'updated'}")
 
 
 def main() -> None:

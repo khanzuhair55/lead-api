@@ -7,3 +7,8 @@ sync_state.json
 shortlist.log
 .claude/settings.local.json
 data/digest.json
+
+# Generated reports: committed to the `reports` branch by report_commit.py, not to main
+data/base-health.md
+data/leads-shortlist.md
+data/digest.md

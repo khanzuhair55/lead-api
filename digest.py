@@ -28,6 +28,10 @@ import sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Report history lives on the `reports` branch (report_commit.py); main holds only real
+# changes, which is where the "Changes" list comes from.
+REPORTS_REF = "reports"
+MAIN_REF = "main"
 HEALTH = "data/base-health.md"
 SHORTLIST = "data/leads-shortlist.md"
 OUT_MD = os.path.join(HERE, "data", "digest.md")
@@ -47,7 +51,7 @@ def git(*args: str) -> str:
 def history(path: str) -> list[tuple[str, dt.datetime]]:
     """(commit, commit time) for every commit touching `path`, oldest first."""
     out = []
-    for line in git("log", "--reverse", "--format=%H %cI", "--", path).splitlines():
+    for line in git("log", "--reverse", "--format=%H %cI", REPORTS_REF, "--", path).splitlines():
         sha, when = line.split(" ", 1)
         out.append((sha, dt.datetime.fromisoformat(when)))
     return out
@@ -132,7 +136,7 @@ def window(days: int, end: dt.date, health: dict, runs: list[dict]) -> dict:
     gone = sorted(n for n in then_rows if n not in now_rows)
 
     commits = [line.split(" ", 2) for line in git(
-        "log", f"--since={start.isoformat()} 23:59", f"--until={end.isoformat()} 23:59",
+        "log", MAIN_REF, f"--since={start.isoformat()} 23:59", f"--until={end.isoformat()} 23:59",
         "--format=%h %cs %s").splitlines()]
     notable = [{"sha": c[0], "date": c[1], "subject": c[2]}
                for c in commits if not AUTOMATED.match(c[2])]
@@ -294,7 +298,7 @@ def export_tables(out_dir: str) -> None:
 
     changes = [{"day": c[1], "sha": c[0], "subject": c[2]}
                for c in (line.split(" ", 2) for line in git(
-                   "log", f"--since={(last - dt.timedelta(days=56)).isoformat()}",
+                   "log", MAIN_REF, f"--since={(last - dt.timedelta(days=56)).isoformat()}",
                    "--format=%h %cs %s").splitlines())
                if not AUTOMATED.match(c[2])]
 

@@ -47,10 +47,11 @@ The recurring loop — sync first so new awardees are in the base — now runs o
 night's sync), via `run_shortlist_weekly.sh` and its own crontab line. See the "BD lead
 shortlisting" section of `README.md` for the exact cron entries.
 
-The wrapper commits `data/leads-shortlist.md` when it changes (never pushes), with the
+The wrapper commits `data/leads-shortlist.md` to the `reports` branch when it changes
+(never pushes; see `report_commit.py`), with the
 per-table added/removed counts folded into the commit message — because "removed" is the
 half of the previous paragraph's on-or-off behavior a human doesn't see happen when nobody's
-watching a terminal. So `git log --oneline -- data/leads-shortlist.md` doubles as a weekly
+watching a terminal. So `git log --oneline reports -- data/leads-shortlist.md` doubles as a weekly
 audit trail: expect a new commit most Mondays even though nobody ran anything by hand, and
 read the commit message before assuming a change to the file was a manual edit.
 
@@ -74,7 +75,7 @@ SRHAS :  22 shortlisted  (+0 new, -0 removed, 17 skipped — already decided)  [
 The connector tables look short only because so much of them is already decided —
 33 + 18 is all 51 state offices, 22 + 17 is all 39 associations.
 
-It also regenerates `data/leads-shortlist.md` in full — committed, so `git diff` on it shows
+It also regenerates `data/leads-shortlist.md` in full — committed to the `reports` branch, so `git log -p reports --` on it shows
 exactly what a criteria change did.
 
 ## Tuning
