@@ -24,11 +24,14 @@ Follow this order at the end of a session, or after a meaningful chunk of work:
 - `data/base-health-baseline.json` stays on `main`: it changes only on a deliberate
   `--update-baseline`, which is a real decision, not automation output.
 - **Push both:** `git push origin main reports` (still only when asked).
-- **`main` was rewritten on 2026-10-19** to move the 61 old automated commits off it
-  (127 → 66 commits; the 7 commits that mixed a report with real changes kept their real
-  changes). The original history is intact on `reports` and the tag
+- **Both branches were rewritten on 2026-10-19.** `main` dropped the 61 old automated
+  commits (127 → 66; the 7 commits that mixed a report with real changes kept their real
+  changes). `reports` holds **only** the three report files and only commits that
+  changed them: 69, of which 6 are early snapshots labelled "Report snapshot from: …"
+  (the report half of a code commit). The untouched original history is kept on the tag
   `pre-reports-split`, so commit IDs quoted before that date (e.g. `954df9f`,
-  `f351219`) still resolve with `git show`; they are just not on `main`.
+  `f351219`) still resolve with `git show`; they are on neither branch. (The tag
+  `reports-before-cleanup` is the intermediate state and can be ignored.)
 
 ## Remote
 Private GitHub repo: `github.com/khanzuhair55/airotone-api`. Push/pull via the

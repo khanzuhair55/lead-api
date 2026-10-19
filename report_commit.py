@@ -5,9 +5,9 @@ Commit generated reports to the `reports` branch, without touching the checkout.
 
 The nightly health report, the weekly shortlist and the weekly digest are automation
 output, and since 2026-10-19 they live on `reports`, not `main`, so `main`'s history is
-only real changes. (The 61 older report commits were moved there too: `main` was
-rewritten, and the original history is kept on `reports` and the `pre-reports-split`
-tag.)
+only real changes. The branch holds nothing but the report files, and every commit on
+it changes one. (The older report commits were moved there too, both branches being
+rewritten; the untouched original history is kept on the `pre-reports-split` tag.)
 
 Cron runs these scripts inside the normal checkout, which sits on `main`. Switching
 branches at 2am would collide with whatever is open in it, and a failed checkout would
@@ -51,25 +51,28 @@ def commit_files(paths: list[str], message: str) -> bool:
         try:
             parent = _git("rev-parse", "--verify", "-q", REF)
         except subprocess.CalledProcessError:
-            # Fresh clone or a deleted branch: start it from HEAD, as it was first made.
-            parent = _git("rev-parse", "HEAD")
-            _git("update-ref", REF, parent, "")
-            print(f"  created branch {REPORTS_BRANCH} at {parent[:7]}")
+            # Fresh clone without the branch: start a new history holding only these
+            # files, never one from HEAD, which would drag main's code in with it.
+            # (After a fresh clone, `git branch reports origin/reports` is better.)
+            parent = None
+            print(f"  ! branch {REPORTS_BRANCH} not found locally; starting a new one")
 
         with tempfile.TemporaryDirectory() as tmp:
             env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
-            _git("read-tree", REF, env=env)
+            if parent:
+                _git("read-tree", REF, env=env)
             for rel in paths:
                 blob = _git("hash-object", "-w", "--", os.path.join(HERE, rel))
                 _git("update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
             tree = _git("write-tree", env=env)
 
-        if tree == _git("rev-parse", f"{REF}^{{tree}}"):
+        if parent and tree == _git("rev-parse", f"{REF}^{{tree}}"):
             return False
-        commit = _git("commit-tree", tree, "-p", parent, "-m", message)
+        commit = _git("commit-tree", tree, *(["-p", parent] if parent else []), "-m", message)
         # The old value makes this a compare-and-swap: if something else moved the
         # branch meanwhile, this fails loudly instead of silently dropping that commit.
-        _git("update-ref", "-m", f"report_commit: {message[:60]}", REF, commit, parent)
+        # "" as the old value means "must not exist yet".
+        _git("update-ref", "-m", f"report_commit: {message[:60]}", REF, commit, parent or "")
         return True
     except (subprocess.SubprocessError, OSError) as exc:
         detail = getattr(exc, "stderr", "") or exc
