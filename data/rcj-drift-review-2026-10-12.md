@@ -97,13 +97,25 @@ day would have removed ~400 AL/MS/GA/OR awards that RCJ may return the next day.
   apostrophe, `Mach Investments LLC` vs `… , Smyrna`, a `(USNH)` suffix). The rest
   have no live match.
 
-## Recommended next step (not done)
+## What was done (2026-10-19)
 
-1. Extend `prune_awards.py::superseded()` to accept "N dead vs 1 live" when every dead
-   row's `title_of(programDescription)` matches the live one. Title agreement replaces
-   count balance as the guard; unequal titles still skip, which keeps the OHCA-style
-   same-amount pairs and the Girdwood / Arctic Slope multi-project pairs safe.
-2. `--generate`, review the plan by hand, `--apply` only on explicit approval.
-   Deletion is irreversible; the backup file is the only way back.
-3. `python check_base_health.py --update-baseline` once the base is clean, and commit.
-4. Optionally merge the ~16 Org name-variant pairs with `merge_orgs.py`.
+The recommendation above was carried out, in a stricter form than proposed:
+
+1. **Prune rule.** Instead of matching on description *titles*, `prune_awards.py` got a
+   new default `--rule exact`. By October RCJ was reissuing ids with the text unchanged,
+   so it could require the **full** description, state and fiscal year to match the one
+   live award with the same name and amount. The OHCA, Girdwood, Arctic Slope and
+   Southern Inyo cases are excluded by construction, so no `--states` restriction is
+   needed.
+2. **Applied.** 1195 records deleted (AK 979, MS 160, SD 40, KS 15, OK 1), folding onto
+   438 live awards; Awards 5654 → 4459. Plan: `data/award-prune-plan-2026-10-19.json`.
+   Backup, the only way back: `data/award-prune-backup-20261019-101401.json`.
+3. **Baseline re-recorded** from a full sync straight after, with stale counts for the
+   first time (Awards 1814 / 40.7%, Orgs 725). Base health went from WARN to OK.
+4. **Kept from recurring.** The nightly health check now flags any stale award that is an
+   exact copy of a live one (a WARN means RCJ reissued ids again). The sync stamps
+   `Awards.lastSeenInRCJ`, so the remaining stale awards can be told apart by how long
+   they've been gone. That is the evidence a future "gone 30+ days" rule would need.
+5. **Not done.** The Org name variants turned out to be 27 groups, not ~16. The
+   shortlist's duplicate guard keeps them from being double-listed, but they are not
+   merged.
