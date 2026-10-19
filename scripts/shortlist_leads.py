@@ -15,8 +15,8 @@ Undecided records are recomputed every run, so `BD Shortlisted` can go on *or of
 as criteria change. That's what makes this rerunnable rather than a one-time tag:
 the review queue always reflects the criteria currently in shortlist_criteria.py.
 
-Usage:  python shortlist_leads.py
-        python shortlist_leads.py --dry-run     # report only, no Airtable writes
+Usage:  python scripts/shortlist_leads.py
+        python scripts/shortlist_leads.py --dry-run     # report only, no Airtable writes
 """
 
 import math
@@ -30,6 +30,7 @@ from dotenv import load_dotenv
 from airtable_client import make_api
 from run_guard import guard_run
 
+from paths import ROOT, DATA
 from shortlist_criteria import (
     COUNTS,
     DESCRIPTION_KEYWORDS,
@@ -57,7 +58,7 @@ FLAG_FIELD  = "BD Shortlisted"      # code-owned, user-created
 NOTES_FIELD = "BD Shortlist Notes"  # code-owned, code-created
 OWNER_FIELD = "Target Status"       # human-owned, never written here
 
-REPORT_PATH = os.path.join(os.path.dirname(__file__), "data", "leads-shortlist.md")
+REPORT_PATH = os.path.join(DATA, "leads-shortlist.md")
 
 
 # ── schema guard ──────────────────────────────────────────────────────────────
@@ -557,7 +558,7 @@ def main() -> None:
 
     print("\n[4/4] Writing report …")
     write_report(results, duplicates)
-    print(f"  ✓ {os.path.relpath(REPORT_PATH, os.path.dirname(__file__))}")
+    print(f"  ✓ {os.path.relpath(REPORT_PATH, ROOT)}")
 
     print("\n" + "=" * 64)
     print("SUMMARY" + ("  (dry run — no writes made)" if dry_run else ""))

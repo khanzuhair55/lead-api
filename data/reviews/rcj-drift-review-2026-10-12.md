@@ -85,7 +85,7 @@ day would have removed ~400 AL/MS/GA/OR awards that RCJ may return the next day.
 
 ## 2026-09-19 — why the prune tool can't keep up
 
-`python prune_awards.py --generate --states ALL` (plan written outside the repo):
+`python scripts/prune_awards.py --generate --states ALL` (plan written outside the repo):
 
 - 70 records cleanly superseded (balanced counts): AK 27, KS 15, MI 9, PA 5, WV 4,
   SC 4, MO 2, OK 2, NH 1, HI 1. 47 of 70 titles match.
@@ -108,8 +108,8 @@ The recommendation above was carried out, in a stricter form than proposed:
    Southern Inyo cases are excluded by construction, so no `--states` restriction is
    needed.
 2. **Applied.** 1195 records deleted (AK 979, MS 160, SD 40, KS 15, OK 1), folding onto
-   438 live awards; Awards 5654 → 4459. Plan: `data/award-prune-plan-2026-10-19.json`.
-   Backup, the only way back: `data/award-prune-backup-20261019-101401.json`.
+   438 live awards; Awards 5654 → 4459. Plan: `data/audit/award-prune-plan-2026-10-19.json`.
+   Backup, the only way back: `data/audit/award-prune-backup-20261019-101401.json`.
 3. **Baseline re-recorded** from a full sync straight after, with stale counts for the
    first time (Awards 1814 / 40.7%, Orgs 725). Base health went from WARN to OK.
 4. **Kept from recurring.** The nightly health check now flags any stale award that is an

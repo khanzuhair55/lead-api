@@ -1,6 +1,6 @@
 """
 Airotone — value-level base health checks
-Usage:  python check_base_health.py [--update-baseline] [--quiet]
+Usage:  python scripts/check_base_health.py [--update-baseline] [--quiet]
 
 sync.py's preflights check that fields *exist*; nothing checked what was *in* them.
 That gap cost twice:
@@ -27,16 +27,17 @@ from datetime import date, datetime, timezone
 
 from dotenv import load_dotenv
 from airtable_client import make_api
+from paths import ROOT, DATA
 
 load_dotenv()
 
 AIRTABLE_TOKEN = os.environ["AIRTABLE_TOKEN"]
 AIRTABLE_BASE_ID = os.environ["AIRTABLE_BASE_ID"]
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-BASELINE_PATH = os.path.join(HERE, "data", "base-health-baseline.json")
-REPORT_PATH = os.path.join(HERE, "data", "base-health.md")
-SYNC_STATE_PATH = os.path.join(HERE, "sync_state.json")
+HERE = ROOT  # repo root: report paths, relpaths and git all work from here
+BASELINE_PATH = os.path.join(DATA, "base-health-baseline.json")
+REPORT_PATH = os.path.join(DATA, "base-health.md")
+SYNC_STATE_PATH = os.path.join(ROOT, "sync_state.json")
 
 ERROR, WARN, OK = "ERROR", "WARN", "OK"
 

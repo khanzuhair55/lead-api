@@ -1,9 +1,9 @@
 """
 Delete Airtable Award records that RCJ has replaced under a new id.
 
-    python prune_awards.py --generate --plan P   # derive a plan from RCJ + Airtable
-    python prune_awards.py --plan P              # dry run against the plan, writes nothing
-    python prune_awards.py --plan P --apply      # execute (writes a backup first)
+    python scripts/prune_awards.py --generate --plan P   # derive a plan from RCJ + Airtable
+    python scripts/prune_awards.py --plan P              # dry run against the plan, writes nothing
+    python scripts/prune_awards.py --plan P --apply      # execute (writes a backup first)
 
 `sync.py` only upserts; it has no delete path. So when RCJ reissues an award under a
 new id — as it did for Utah, on 2026-08-31 for Alaska, and repeatedly since — the sync
@@ -66,15 +66,15 @@ import sys
 from dotenv import load_dotenv
 from airtable_client import make_api
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sync  # noqa: E402
+from paths import ROOT, AUDIT
 
 load_dotenv()
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = ROOT
 # Dated per day, so --generate can never overwrite an earlier plan: those, with their
 # backups, are the audit trail for what was deleted and why.
-DEFAULT_PLAN = os.path.join(HERE, "data",
+DEFAULT_PLAN = os.path.join(AUDIT,
                             f"award-prune-plan-{datetime.date.today().isoformat()}.json")
 
 FIELDS = ["id", "state", "awardeeName", "federalAmount", "programDescription",
@@ -237,7 +237,7 @@ def main() -> None:
         if held:
             by_state = collections.Counter(e["state"] for e in held)
             print(f"  held back by --states {args.states}: {len(held)} "
-                  f"({dict(by_state)}) — unreviewed, see data/award-prune-review-*.md")
+                  f"({dict(by_state)}) — unreviewed, see data/reviews/award-prune-review-*.md")
 
     if args.generate:
         plan = {
@@ -300,7 +300,7 @@ def main() -> None:
         return
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup = os.path.join(HERE, "data", f"award-prune-backup-{stamp}.json")
+    backup = os.path.join(AUDIT, f"award-prune-backup-{stamp}.json")
     with open(backup, "w") as fh:
         json.dump({"created": datetime.datetime.now().isoformat(),
                    "plan": os.path.basename(args.plan),

@@ -74,7 +74,7 @@ keeper column is what survives.
 | `recwF1ceXE2SA4t7h` | Wyoming County Healthcare Center II dba Wyoming County Healthcare Center | `recpYeP3kXRJoaHU9` | Wyoming County Healthcare Center |
 
 Plus the 7 already merged onto their keepers on 2026-08-24, backed up in
-`data/org-merge-backup-2026-08-24.json`: `recGGO9NhCrhtvSzc`, `recw1Zl3Pohr6iRQL`,
+`data/audit/org-merge-backup-2026-08-24.json`: `recGGO9NhCrhtvSzc`, `recw1Zl3Pohr6iRQL`,
 `recwRLw83pkx6irGS`, `recCqB6YbILpT1DNU`, `recHc749h2EVwiyh4`, `recrcsLHTR1aVbfwl`,
 `recUdzcC0F1kiMEXn`. (Three overlap with the table above.)
 

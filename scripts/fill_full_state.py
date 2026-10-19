@@ -19,8 +19,8 @@ Writing a derived display field onto a `Target` record is contact-enrichment-cla
 work and is explicitly allowed: it can neither un-target nor resurface anything.
 Rows already holding the right value are skipped, so a re-run writes nothing.
 
-Usage:  python fill_full_state.py              # write
-        python fill_full_state.py --dry-run    # report only
+Usage:  python scripts/fill_full_state.py              # write
+        python scripts/fill_full_state.py --dry-run    # report only
 """
 
 import os

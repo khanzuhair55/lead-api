@@ -1,12 +1,12 @@
 """
 Apply a reviewed Orgs merge plan: fold duplicate records into a keeper, then delete them.
 
-    python merge_orgs.py                      # dry run — prints the plan, writes nothing
-    python merge_orgs.py --apply              # execute
-    python merge_orgs.py --plan other.json    # use a different plan file
+    python scripts/merge_orgs.py                      # dry run — prints the plan, writes nothing
+    python scripts/merge_orgs.py --apply              # execute
+    python scripts/merge_orgs.py --plan other.json    # use a different plan file
 
-Default plan: data/org-merge-plan-2026-08-31.json, generated from the triage in
-data/org-triage-2026-08-31.md. Read the plan before applying it — deletion is permanent.
+Default plan: data/audit/org-merge-plan-2026-08-31.json, generated from the triage in
+data/reviews/org-triage-2026-08-31.md. Read the plan before applying it — deletion is permanent.
 
 For each group the script moves the absorbed records' `orgKeys` and `linkedAwards` onto
 the keeper, recomputes `awardCount`, optionally renames the keeper, and only then deletes
@@ -33,13 +33,13 @@ import sys
 from dotenv import load_dotenv
 from airtable_client import make_api
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import ORG_KEYS_FIELD, parse_org_keys  # noqa: E402
+from paths import ROOT, AUDIT
 
 load_dotenv()
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_PLAN = os.path.join(HERE, "data", "org-merge-plan-2026-08-31.json")
+HERE = ROOT
+DEFAULT_PLAN = os.path.join(AUDIT, "org-merge-plan-2026-08-31.json")
 
 
 def validate(groups: list[dict]) -> list[str]:
@@ -157,7 +157,7 @@ def main() -> None:
         return
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup_path = os.path.join(HERE, "data", f"org-merge-backup-{stamp}.json")
+    backup_path = os.path.join(AUDIT, f"org-merge-backup-{stamp}.json")
     with open(backup_path, "w") as fh:
         json.dump({"created": datetime.datetime.now().isoformat(),
                    "plan": os.path.basename(args.plan),

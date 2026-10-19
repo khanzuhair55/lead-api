@@ -215,7 +215,7 @@ a visible error, and `run_full_state_fill()` is wrapped so it can never fail the
 nightly sync. That is the right trade — a display field must not turn a good sync
 into a failed one — but it means **State silently going back to codes is a possible
 outcome that no exit status will report**. The check is
-`python fill_full_state.py --dry-run`: on a healthy base it writes 0 and reports
+`python scripts/fill_full_state.py --dry-run`: on a healthy base it writes 0 and reports
 every row already correct. Note too that a *missing* field and an *empty* field are
 identical to `fields.get()`, so pointing the sync at a base without these columns
 (the `Rural Pipeline` staging base, for instance) would lose all enrichment silently

@@ -4,7 +4,7 @@ in the base specified by AIRTABLE_BASE_ID.
 
 Run before the first sync. Safe to rerun: existing tables are skipped, and
 missing fields (e.g. dateAdded) are added to them.
-    python setup_airtable.py
+    python scripts/oneoff/setup_airtable.py
 """
 
 import os

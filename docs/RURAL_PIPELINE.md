@@ -112,8 +112,8 @@ Salesforce at once. Two things changed that:
    the same base the other scripts already use.
 
 So `Rural Pipeline` stays what its name says: a human review/staging surface.
-No code reads it. The actual sync is [`sf_lead_sync.py`](sf_lead_sync.py) +
-[`sf_lead_mappings.py`](sf_lead_mappings.py), reading the main base — see
+No code reads it. The actual sync is [`sf_lead_sync.py`](../scripts/sf_lead_sync.py) +
+[`sf_lead_mappings.py`](../scripts/sf_lead_mappings.py), reading the main base — see
 "Salesforce lead sync" in `README.md`.
 
 ### Row-count discrepancy — resolved: this base goes stale

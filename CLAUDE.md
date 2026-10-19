@@ -19,7 +19,7 @@ Follow this order at the end of a session, or after a meaningful chunk of work:
   `data/` locally, so the latest copy is always on disk; their history is
   `git log reports -- data/base-health.md` or `git show reports:data/base-health.md`.
 - A **manual** re-run commits the same way, e.g.
-  `python report_commit.py -m "Shortlist re-run - … (Orgs:+N/-M …)" data/leads-shortlist.md`.
+  `python scripts/report_commit.py -m "Shortlist re-run - … (Orgs:+N/-M …)" data/leads-shortlist.md`.
   Keep the `Orgs:+N/-M` form in shortlist subjects; `digest.py` parses it.
 - `data/base-health-baseline.json` stays on `main`: it changes only on a deliberate
   `--update-baseline`, which is a real decision, not automation output.
@@ -38,24 +38,42 @@ Private GitHub repo: `github.com/khanzuhair55/airotone-api`. Push/pull via the
 `github-khanzuhair55` SSH host alias (see `~/.ssh/config`) — not plain `github.com`,
 which resolves to a different account's key on this machine.
 
+## Repo layout (since 2026-10-19)
+- `scripts/` — everything that runs regularly plus shared helpers; `scripts/oneoff/` —
+  scripts that built the base once. Run them as `python scripts/<name>.py` from anywhere.
+- Every path goes through `scripts/paths.py` (`ROOT`, `DATA`, `SEEDS`, `AUDIT`,
+  `REVIEWS`, `EXPORTS`). **Never build a path from a script's own `__file__`**: that
+  points inside `scripts/`, and a script would quietly look for `scripts/data/`.
+- `sync.py` and `run_shortlist_weekly.sh` at the root are **forwarders the crontab calls**
+  (the crontab can't be edited from the automation environment). They `exec` the real
+  scripts in `scripts/`. Don't put logic in them, and don't delete them unless the
+  crontab is changed by hand to call `scripts/` directly.
+- `docs/` — the detailed write-ups below; `docs/reference/` — original overview .docx/.pdf.
+- `data/` — the three generated reports (git-ignored on `main`, history on `reports`)
+  and `base-health-baseline.json`; `data/seeds/` input CSVs; `data/audit/` prune and
+  merge plans and backups; `data/reviews/` written analyses; `data/exports/` one-off CSVs.
+  New plans and backups go to `data/audit/`, new write-ups to `data/reviews/`.
+- `sf_auth_test.py` lives in `scripts/`, not `oneoff/`: `sf_lead_sync.py` imports its
+  login function.
+
 ## Docs to keep in sync
 When a change affects any of these, update it as part of the same commit:
 - `README.md` — setup and usage instructions
-- `SCHEMA.md` — live Airtable schema snapshot. This is a point-in-time reference,
+- `docs/SCHEMA.md` — live Airtable schema snapshot. This is a point-in-time reference,
   not auto-generated — re-query the Airtable meta API
   (`GET /v0/meta/bases/{AIRTABLE_BASE_ID}/tables`) if it might be stale before
   trusting it.
-- `SHORTLISTING.md` — the BD lead shortlisting workflow: field ownership, tuning
+- `docs/SHORTLISTING.md` — the BD lead shortlisting workflow: field ownership, tuning
   knobs, data quirks, and how to verify a change.
-- `SALESFORCE.md` — the Airtable → Salesforce lead sync: Salesforce-side setup
+- `docs/SALESFORCE.md` — the Airtable → Salesforce lead sync: Salesforce-side setup
   (External Client App, FLS, custom fields), the per-segment rollout and what
   each blocked segment is waiting on, and the open decisions (enrichment
   precedence, duplicate records, cadence).
-- `RURAL_PIPELINE.md` — the `Rural Pipeline` Airtable base (separate from the
+- `docs/RURAL_PIPELINE.md` — the `Rural Pipeline` Airtable base (separate from the
   main base `AIRTABLE_BASE_ID` points to): how its two tables are synced from
   the main base's four target views, the Salesforce-staging role it plays, and
   the read-only-synced-field constraint on contact enrichment.
-- `FIXES.md` — log of silent-failure bugs. Add an entry when fixing a bug that
+- `docs/FIXES.md` — log of silent-failure bugs. Add an entry when fixing a bug that
   failed quietly rather than erroring.
 
 ## Field ownership (hard rule)
@@ -199,14 +217,14 @@ that got all the way through.
 - **Duplicate Orgs cleanup is done (2026-08-31).** The legacy duplicates left by the
   orgName-keyed upsert (`FIXES.md`) were triaged and merged in two passes via
   `merge_orgs.py`: Orgs 1295 → 1237, 58 records removed, shared-award groups 49 → 2.
-  Plans and per-run backups are in `data/org-merge-plan-2026-08-31*.json` and
-  `data/org-merge-backup-*.json`; the reasoning is in `data/org-triage-2026-08-31.md`.
+  Plans and per-run backups are in `data/audit/org-merge-plan-2026-08-31*.json` and
+  `data/audit/org-merge-backup-*.json`; the reasoning is in `data/reviews/org-triage-2026-08-31.md`.
   Three records remain with empty `orgKeys` **and this is correct**: `ORCHWA`,
   `Oregon Wellness Network (OWN)` and `Kent Health Department` are real orgs that share
   a joint award with a keyed partner. They are inert — the sync will never update them —
   because one award naming several organisations cannot be expressed by a model that
   derives one Org per `awardeeName`. Update them by hand if their awards ever change.
-  The `Molina Healthcare of Texas` pair staged in `data/org-merge-plan-2026-08-31c.json`
+  The `Molina Healthcare of Texas` pair staged in `data/audit/org-merge-plan-2026-08-31c.json`
   **is already merged** (checked 2026-10-19): the keeper holds both aliases in `orgKeys`
   and the absorbed record no longer exists. This item had simply not been updated.
 - **Verification found what the triage missed.** The triage inspected only stranded
@@ -230,7 +248,7 @@ that got all the way through.
   with no API calls. `run_shortlist_weekly.sh` runs it after the shortlist and commits it
   locally. A night with no health commit is reported as missed, which is how a hung or
   crashed sync shows up. The same history also feeds a published dashboard
-  (`python digest.py --dashboard DIR` writes its row tables). That page is
+  (`python scripts/digest.py --dashboard DIR` writes its row tables). That page is
   https://claude.ai/artifact/7EiSA4JEenoj2r4cHcudap, pinned in the claude.ai sidebar, and
   is refreshed by the Claude desktop scheduled task `weekly-digest-page-refresh`
   (Mondays ~09:07, after the 03:00 cron), not by cron: cron cannot upload to claude.ai.
@@ -283,26 +301,26 @@ that got all the way through.
   delete live records that the next sync then recreates. Deletion is irreversible, so
   **ask before pruning anything**. `prune_awards.py` implements this, and **the Alaska
   prune was applied on 2026-08-31 19:00 — 152 records deleted, not staged.** Plan in
-  `data/award-prune-plan-2026-08-31.json`, recovery backup in
-  `data/award-prune-backup-20260831-190058.json` (the only way back: RCJ no longer
+  `data/audit/award-prune-plan-2026-08-31.json`, recovery backup in
+  `data/audit/award-prune-backup-20260831-190058.json` (the only way back: RCJ no longer
   returns those ids, so the sync cannot recreate them).
   **Now measured nightly** — see the `## Stale records` section of
   `data/base-health.md` and its git history for the trend (334 Awards / 84 Orgs on
   2026-09-02). The numbers no longer require an ad-hoc script.
   **By 2026-10-12 this is the dominant WARN source** — 55% of Awards stale, AK reissued
   repeatedly, and `prune_awards.py` cannot handle "N dead vs 1 live" groups. Per-state
-  breakdown and the proposed fix are in `data/rcj-drift-review-2026-10-12.md`.
+  breakdown and the proposed fix are in `data/reviews/rcj-drift-review-2026-10-12.md`.
   **`--rule exact` added 2026-10-19 and is now the default.** By October RCJ reissued
   ids without touching the text, so an orphan qualifies only when RCJ returns exactly
   one award with its (awardeeName, federalAmount) *and* the same state, fiscalYear and
   full programDescription. That rule excludes Girdwood, Arctic Slope, the OHCA pair and
   Southern Inyo by construction, so it runs on ALL states. The old count-balancing rule
   is `--rule balanced` and keeps its `--states AK` default. Plans are now dated per day
-  (`data/award-prune-plan-YYYY-MM-DD.json`) so `--generate` cannot overwrite an old one.
+  (`data/audit/award-prune-plan-YYYY-MM-DD.json`) so `--generate` cannot overwrite an old one.
   **Applied 2026-10-19: 1195 records deleted** (AK 979, MS 160, SD 40, KS 15, OK 1),
   folding onto 438 live awards; Awards 5654 → 4459. Plan in
-  `data/award-prune-plan-2026-10-19.json`, recovery backup in
-  `data/award-prune-backup-20261019-101401.json` (the only way back). Verified after:
+  `data/audit/award-prune-plan-2026-10-19.json`, recovery backup in
+  `data/audit/award-prune-backup-20261019-101401.json` (the only way back). Verified after:
   zero deleted ids present, all 438 live counterparts present, shortlist scores
   unchanged. **The base-health baseline was re-recorded right after**, from a full sync
   so stale counts are included. Expect RCJ to keep reissuing ids: re-run
@@ -320,7 +338,7 @@ that got all the way through.
   the OHCA $800,000 pair that `sync.py` documents as deliberately *not* a duplicate
   (a community care referral platform and a maternal remote-monitoring award that merely
   share an amount). Pruning those would delete a live record. Read
-  `data/award-prune-review-2026-08-31.md` before widening `--states`.
+  `data/reviews/award-prune-review-2026-08-31.md` before widening `--states`.
 - **RCJ is publishing awards with an empty `activityType` (noticed 2026-09-01).** The
   2026-09-01 sync created 213 records and **198 of them have no `activityType`**;
   base-wide it is now 214 of 1841 (12%), concentrated in AK (185) and SD (13). Every

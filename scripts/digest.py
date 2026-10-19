@@ -1,9 +1,9 @@
 """
 1 / 2 / 4-week digest of the pipeline, built from git history alone.
 
-    python digest.py            # writes data/digest.md
-    python digest.py --json     # also writes data/digest.json
-    python digest.py --dashboard DIR   # row tables for the published digest page
+    python scripts/digest.py            # writes data/digest.md
+    python scripts/digest.py --json     # also writes data/digest.json
+    python scripts/digest.py --dashboard DIR   # row tables for the published digest page
 
 Run by `run_shortlist_weekly.sh` right after the Monday shortlist, so each digest
 includes that morning's shortlist.
@@ -26,16 +26,17 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from paths import ROOT, DATA
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = ROOT  # git runs from the repo root; report paths are root-relative
 # Report history lives on the `reports` branch (report_commit.py); main holds only real
 # changes, which is where the "Changes" list comes from.
 REPORTS_REF = "reports"
 MAIN_REF = "main"
 HEALTH = "data/base-health.md"
 SHORTLIST = "data/leads-shortlist.md"
-OUT_MD = os.path.join(HERE, "data", "digest.md")
-OUT_JSON = os.path.join(HERE, "data", "digest.json")
+OUT_MD = os.path.join(DATA, "digest.md")
+OUT_JSON = os.path.join(DATA, "digest.json")
 WINDOWS = (7, 14, 28)
 TABLES = ("Awards", "Orgs", "Opportunities", "Events")
 # Commits written by cron. Everything else in a window is a human (or Claude) change

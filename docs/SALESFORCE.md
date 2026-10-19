@@ -66,25 +66,25 @@ main-base IDs (matched on `orgName`, 51/51 exact) before the source switch.
 
 ## The scripts
 
-- [`sf_auth_test.py`](sf_auth_test.py) — handshake test, and the de-facto auth
+- [`sf_auth_test.py`](../scripts/sf_auth_test.py) — handshake test, and the de-facto auth
   module the sync imports (`sf_authenticate`, `SF_API_VERSION`).
-- [`sf_auth_dryrun.py`](sf_auth_dryrun.py) — read-only handshake that resolves
+- [`sf_auth_dryrun.py`](../scripts/oneoff/sf_auth_dryrun.py) — read-only handshake that resolves
   *which user* the token runs as (`preferred_username` from `/services/oauth2/userinfo`),
   asserted against `EXPECTED_USERNAME`. Written when the integration user was renamed
   `zuhair@` → `airtable@airotone.com` on 2026-09-02; Client Credentials never sends a
   username, so the rename was a no-op, and this is how that was confirmed rather than
   assumed. Prints the raw Salesforce body on any failure and exits 1. Writes nothing.
-- [`sf_lead_sync.py`](sf_lead_sync.py) — mechanics: fetch, map, upsert.
-- [`sf_lead_mappings.py`](sf_lead_mappings.py) — the tuning surface: per-segment
+- [`sf_lead_sync.py`](../scripts/sf_lead_sync.py) — mechanics: fetch, map, upsert.
+- [`sf_lead_mappings.py`](../scripts/sf_lead_mappings.py) — the tuning surface: per-segment
   table, field mapping, `Description` composition, enabled/blocked state. Same
   split as `shortlist_leads.py` / `shortlist_criteria.py`.
 
 ```bash
-python sf_auth_test.py                   # PASS/FAIL for both connections
-python sf_auth_dryrun.py                 # read-only: prove token + resolve Run As user
-python sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
-python sf_lead_sync.py sorhs             # create/update Leads
-python sf_lead_sync.py srhas             # same, for the SRHAS segment
+python scripts/sf_auth_test.py                   # PASS/FAIL for both connections
+python scripts/oneoff/sf_auth_dryrun.py                 # read-only: prove token + resolve Run As user
+python scripts/sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
+python scripts/sf_lead_sync.py sorhs             # create/update Leads
+python scripts/sf_lead_sync.py srhas             # same, for the SRHAS segment
 ```
 
 A failed upsert (an Email Salesforce rejects, say) is printed as `FAILED` and the
@@ -185,7 +185,7 @@ contact-bearing twins were the ones pushed. What this means later on:
 - If you tick `sfready` on any of the three skipped twins, that pushes a second Lead
   for the same org.
 **Michigan RHC outreach targets were pushed from a CSV, not from Airtable (2026-10-13).**
-`data/mi-rhc-outreach-targets-2026-10-13.csv` groups 210 MI `Facilities` RHC rows into
+`data/exports/mi-rhc-outreach-targets-2026-10-13.csv` groups 210 MI `Facilities` RHC rows into
 65 outreach targets (a system, hospital or practice). It also carries contact research
 — name, title, confidence — which exists nowhere in Airtable, because `Facilities` has
 no person fields. Each target became one Lead (65 in all, waves 1–3), so the CSV is

@@ -38,8 +38,8 @@ decided on it yet" — not "was surfaced once."
 ## Running it
 
 ```bash
-python shortlist_leads.py              # score, tick, write the report
-python shortlist_leads.py --dry-run    # report only, no Airtable writes
+python scripts/shortlist_leads.py              # score, tick, write the report
+python scripts/shortlist_leads.py --dry-run    # report only, no Airtable writes
 ```
 
 The recurring loop — sync first so new awardees are in the base — now runs on its own:
@@ -59,8 +59,8 @@ To run it by hand instead of waiting for the cron:
 
 ```bash
 ./run_shortlist_weekly.sh              # same as the cron: score, tick, commit if changed
-python shortlist_leads.py              # score + tick, no commit
-python shortlist_leads.py --dry-run    # report only, no Airtable writes, no commit
+python scripts/shortlist_leads.py              # score + tick, no commit
+python scripts/shortlist_leads.py --dry-run    # report only, no Airtable writes, no commit
 ```
 
 Every run prints a per-table delta, so a no-op run is visibly a no-op rather than a silent

@@ -182,7 +182,7 @@ create views, so these aren't reproducible from any script):
 Both arranged by state, as a recent-additions digest.
 
 ### Facilities
-Created and one-time seeded by `seed_facilities.py` from `data/facilities_merged.csv`
+Created and one-time seeded by `seed_facilities.py` from `data/seeds/facilities_merged.csv`
 (9,804 rows: RHC/CAH/FQHC facility roster). Unlike every other table in this section,
 it is not touched by `sync.py` — there's no upstream API for this data, so nothing
 re-syncs it after the initial load. See [`FACILITIES.md`](FACILITIES.md) for the
@@ -205,7 +205,7 @@ before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
 | Email | multilineText | added 2026-08-13, empty on every row (source CSV has no email column). No script writes it — matches the `Orgs`/`SORHS` convention |
 | BD Shortlisted | checkbox | added 2026-08-13, empty on every row. No scoring logic exists for Facilities yet — field added ahead of that work, same as it started on Orgs before `shortlist_leads.py` existed |
 | BD Shortlist Notes | singleLineText | added 2026-08-13, empty on every row. Reserved for `shortlist_leads.py` once Facilities scoring is built |
-| Target Status | singleSelect (Candidate/Target/Passed) | added 2026-08-13. As of 2026-10-13 all 210 Michigan RHCs are `Target` (171 of them bulk-set by a one-off at the owner's explicit request; backup in `data/facilities-mi-rhc-target-backup-2026-10-13.json`). **Hand-owned per the field-ownership hard rule in `CLAUDE.md` — no script may ever write this field**, same as on Orgs/SORHS/SRHAS |
+| Target Status | singleSelect (Candidate/Target/Passed) | added 2026-08-13. As of 2026-10-13 all 210 Michigan RHCs are `Target` (171 of them bulk-set by a one-off at the owner's explicit request; backup in `data/audit/facilities-mi-rhc-target-backup-2026-10-13.json`). **Hand-owned per the field-ownership hard rule in `CLAUDE.md` — no script may ever write this field**, same as on Orgs/SORHS/SRHAS |
 
 ## BD shortlisting fields (Orgs, SORHS, SRHAS)
 
@@ -241,16 +241,16 @@ were likewise done by hand in the UI, so the CSVs no longer match the live colum
 names. As of 2026-07-08, the underlying source CSVs for 3
 of them (SORHS, SORH Contacts, SRHAS) have been added to `data/` so at least the
 source data itself is version-controlled, even though the import step isn't:
-- `data/sorh_organizations copy.csv` — source for SORHS
-- `data/sorh_contacts copy.csv` — source for SORH Contacts
-- `data/state_rural_health_associations copy.csv` — source for SRHAS
+- `data/seeds/sorh_organizations.csv` — source for SORHS
+- `data/seeds/sorh_contacts.csv` — source for SORH Contacts
+- `data/seeds/state_rural_health_associations.csv` — source for SRHAS
 
-`rhtp spotlight 50`'s source (`data/rhtp_50state_airotone_bd.csv`) is also the
+`rhtp spotlight 50`'s source (`data/seeds/rhtp_50state_airotone_bd.csv`) is also the
 same CSV that `enrich_states_rhtp.py` uses to enrich the States table directly —
 the two are duplicative outputs of the same source data, one merged into States,
 one kept as its own standalone table.
 
-Separately, `data/rht_abstracts_50state.csv` is a second-source enrichment input
+Separately, `data/seeds/rht_abstracts_50state.csv` is a second-source enrichment input
 (used by `enrich_states_abstracts.py`, not by any standalone table) — hand-tagged
 from the official RHT Program State Project Abstracts (Dec 2025 PDF). It drives the
 `mentionsRespiratory` / `mentionsRemoteMonitoring` / `mentionsValueBasedPayment`,

@@ -23,9 +23,9 @@ import sys
 from collections import defaultdict
 
 from dotenv import load_dotenv
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
 from airtable_client import make_api
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync import ORG_KEYS_FIELD, parse_org_keys  # noqa: E402
 
 load_dotenv()

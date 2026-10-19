@@ -5,7 +5,7 @@ base, and the data-quality quirks worth knowing before trusting NPI/CCN as keys.
 
 ## Source
 
-`data/facilities_merged.csv` — a roster of 9,804 RHC/CAH/FQHC facilities (Rural
+`data/seeds/facilities_merged.csv` — a roster of 9,804 RHC/CAH/FQHC facilities (Rural
 Health Clinics, Critical Access Hospitals, Federally Qualified Health Centers),
 pre-merged from multiple source rosters before it reached this repo. Seeded into
 Airtable once by `seed_facilities.py`; unlike States/Awards/Opportunities/Events,

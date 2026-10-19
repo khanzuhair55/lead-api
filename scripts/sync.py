@@ -15,12 +15,13 @@ import requests
 from dotenv import load_dotenv
 from airtable_client import make_api
 from run_guard import guard_run
+from paths import ROOT
 
 load_dotenv()
 
 # ── delta tracking ────────────────────────────────────────────────────────────
 
-DELTA_STATE_PATH = os.path.join(os.path.dirname(__file__), "sync_state.json")
+DELTA_STATE_PATH = os.path.join(ROOT, "sync_state.json")
 
 
 def load_previous_counts() -> dict[str, int]:

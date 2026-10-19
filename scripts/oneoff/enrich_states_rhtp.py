@@ -1,20 +1,10 @@
 """
-Airotone — Enrich Airtable States table from rht_abstracts_50state.csv
+Airotone — Enrich Airtable States table from rhtp_50state_airotone_bd.csv
 
-Second-source enrichment derived from the official RHT Program State Project
-Abstracts (Dec 2025). Whereas enrich_states_rhtp.py loads the single
-rhtp_50state_airotone_bd.csv, this script layers on signals read directly from
-each state's one-page funded-plan abstract:
-  - respiratory / remote-monitoring / value-based-payment mentions (Airotone's
-    RTM/MTM lanes),
-  - the named funded initiative Airotone rides (rhtpLane),
-  - a second-source fit tier to corroborate airotoneFitTier, and
-  - a quotable outreach hook + the buyer archetypes each abstract names.
-
-Step 1: Create new fields on States (skip if already exist)
+Step 1: Create 9 new fields on States (skip if already exist)
 Step 2: Patch each State record matched by stateCode → code
 
-Usage:  python enrich_states_abstracts.py
+Usage:  python scripts/oneoff/enrich_states_rhtp.py
 """
 
 import csv
@@ -23,29 +13,31 @@ import time
 import requests
 from dotenv import load_dotenv
 from pyairtable import Api as AirtableApi
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import SEEDS  # noqa: E402
 
 load_dotenv()
 
 TOKEN        = os.environ["AIRTABLE_TOKEN"]
 BASE_ID      = os.environ["AIRTABLE_BASE_ID"]
-CSV_PATH     = os.path.join(os.path.dirname(__file__), "data", "rht_abstracts_50state.csv")
+CSV_PATH     = os.path.join(SEEDS, "rhtp_50state_airotone_bd.csv")
 TABLE_NAME   = "States"
 META_BASE    = f"https://api.airtable.com/v0/meta/bases/{BASE_ID}/tables"
 HEADERS      = {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}
 
 # ── field definitions ─────────────────────────────────────────────────────────
 
-YN = {"choices": [{"name": "Y"}, {"name": "N"}]}
-
 NEW_FIELDS = [
-    {"name": "mentionsRespiratory",       "type": "singleSelect", "options": YN},
-    {"name": "mentionsRemoteMonitoring",  "type": "singleSelect", "options": YN},
-    {"name": "mentionsValueBasedPayment", "type": "singleSelect", "options": YN},
-    {"name": "rhtpLane",                  "type": "singleLineText"},
-    {"name": "abstractFitTier",           "type": "singleSelect",
-        "options": {"choices": [{"name": "High"}, {"name": "Med"}, {"name": "Low"}]}},
-    {"name": "abstractOutreachHook",      "type": "multilineText"},
-    {"name": "subrecipientTypes",         "type": "multilineText"},
+    {"name": "fundingFY26_M",          "type": "number",       "options": {"precision": 1}},
+    {"name": "airotoneFitScore",        "type": "number",       "options": {"precision": 0}},
+    {"name": "airotoneFitTier",         "type": "singleSelect", "options": {"choices": [{"name": "High"}, {"name": "Med"}, {"name": "Low"}]}},
+    {"name": "rpmPolicyCommitment",     "type": "singleSelect", "options": {"choices": [{"name": "Y"}, {"name": "N"}]}},
+    {"name": "techStartupFund",         "type": "singleSelect", "options": {"choices": [{"name": "Y"}, {"name": "N"}]}},
+    {"name": "mentionsTelehealth",      "type": "singleSelect", "options": {"choices": [{"name": "Y"}, {"name": "N"}]}},
+    {"name": "mentionsRPM",             "type": "singleSelect", "options": {"choices": [{"name": "Y"}, {"name": "N"}]}},
+    {"name": "mentionsChronicDisease",  "type": "singleSelect", "options": {"choices": [{"name": "Y"}, {"name": "N"}]}},
+    {"name": "airotoneFitNotes",        "type": "multilineText"},
 ]
 
 # ── Step 1: create fields ─────────────────────────────────────────────────────
@@ -90,6 +82,13 @@ def read_csv() -> dict[str, dict]:
     return rows
 
 
+def coerce_number(val: str):
+    try:
+        return float(val) if val.strip() else None
+    except ValueError:
+        return None
+
+
 def build_patch(row: dict) -> dict:
     """Map CSV columns to Airtable field values."""
     def yn(col):
@@ -98,20 +97,27 @@ def build_patch(row: dict) -> dict:
 
     fields = {}
 
-    for col in ("mentionsRespiratory", "mentionsRemoteMonitoring",
-                "mentionsValueBasedPayment"):
+    n = coerce_number(row.get("fundingFY26_M", ""))
+    if n is not None:
+        fields["fundingFY26_M"] = n * 1_000_000
+
+    s = coerce_number(row.get("airotoneFitScore", ""))
+    if s is not None:
+        fields["airotoneFitScore"] = int(s)
+
+    tier = row.get("airotoneFitTier", "").strip()
+    if tier in ("High", "Med", "Low"):
+        fields["airotoneFitTier"] = tier
+
+    for col in ("rpmPolicyCommitment", "techStartupFund",
+                "mentionsTelehealth", "mentionsRPM", "mentionsChronicDisease"):
         v = yn(col)
         if v:
             fields[col] = v
 
-    tier = row.get("abstractFitTier", "").strip()
-    if tier in ("High", "Med", "Low"):
-        fields["abstractFitTier"] = tier
-
-    for col in ("rhtpLane", "abstractOutreachHook", "subrecipientTypes"):
-        v = row.get(col, "").strip()
-        if v:
-            fields[col] = v
+    notes = row.get("airotoneFitNotes", "").strip()
+    if notes:
+        fields["airotoneFitNotes"] = notes
 
     return fields
 
@@ -156,7 +162,7 @@ def main():
     table_id = next(t["id"] for t in r.json()["tables"] if t["name"] == TABLE_NAME)
 
     print("=" * 60)
-    print("Airotone — States enrichment (RHT abstracts)")
+    print("Airotone — States enrichment")
     print("=" * 60)
 
     print(f"\n[1/2] Creating fields on '{TABLE_NAME}' …")

@@ -1,7 +1,7 @@
 """
 Commit generated reports to the `reports` branch, without touching the checkout.
 
-    python report_commit.py -m "Base health 2026-10-20: OK" data/base-health.md
+    python scripts/report_commit.py -m "Base health 2026-10-20: OK" data/base-health.md
 
 The nightly health report, the weekly shortlist and the weekly digest are automation
 output, and since 2026-10-19 they live on `reports`, not `main`, so `main`'s history is
@@ -30,8 +30,9 @@ import os
 import subprocess
 import sys
 import tempfile
+from paths import ROOT
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = ROOT  # paths passed in are relative to the repo root
 REPORTS_BRANCH = "reports"
 REF = f"refs/heads/{REPORTS_BRANCH}"
 

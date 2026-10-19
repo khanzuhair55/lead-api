@@ -30,8 +30,8 @@ queue; a placeholder there would erase the only thing separating "researched,
 nobody found" from "not yet researched". The `Unknown` literal is substituted at
 Salesforce payload time instead — see sf_lead_mappings.py.
 
-Usage:  python derive_sorhs_names.py            # report only (default)
-        python derive_sorhs_names.py --apply    # write the blanks
+Usage:  python scripts/derive_sorhs_names.py            # report only (default)
+        python scripts/derive_sorhs_names.py --apply    # write the blanks
 """
 
 import os
@@ -41,6 +41,7 @@ from collections import defaultdict
 
 from dotenv import load_dotenv
 from airtable_client import make_api
+from paths import REVIEWS
 
 load_dotenv()
 
@@ -50,7 +51,7 @@ CONTACTS_TABLE = "SORH Contacts"
 FIRST_FIELD = "firstName"
 LAST_FIELD = "lastName"
 
-REPORT_PATH = os.path.join(os.path.dirname(__file__), "data", "sorhs-name-derivation.md")
+REPORT_PATH = os.path.join(REVIEWS, "sorhs-name-derivation.md")
 
 
 def norm(text: str) -> str:

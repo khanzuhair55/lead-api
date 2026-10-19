@@ -8,7 +8,7 @@ resolves the Run As identity from Salesforce rather than assuming it.
 Writes nothing. Token grant, a Lead describe, and a userinfo lookup, all GETs.
 
 Usage:
-    python sf_auth_dryrun.py
+    python scripts/oneoff/sf_auth_dryrun.py
 
 Exit 0 = token granted and the resolved username matches EXPECTED_USERNAME.
 Exit 1 = anything else; the raw Salesforce response is printed verbatim.
@@ -18,7 +18,9 @@ import sys
 
 import requests
 
-from sf_auth_test import SF_API_VERSION, sf_authenticate
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from sf_auth_test import SF_API_VERSION, sf_authenticate  # noqa: E402
 
 EXPECTED_USERNAME = "airtable@airotone.com"
 

@@ -1,12 +1,12 @@
 """
 One-time seed: creates the Facilities table and loads it from
-data/facilities_merged.csv (RHC/CAH/FQHC roster, ~9,804 rows).
+data/seeds/facilities_merged.csv (RHC/CAH/FQHC roster, ~9,804 rows).
 
 Not part of the nightly sync — this table has no upstream source that changes,
 so there's nothing to re-sync. Safe to rerun: refuses to touch the table if it
 already exists rather than inserting duplicates. See FACILITIES.md for the
 column-merge rationale and known data-quality quirks in the source CSV.
-    python seed_facilities.py
+    python scripts/oneoff/seed_facilities.py
 """
 
 import csv
@@ -16,6 +16,8 @@ import sys
 import requests
 from dotenv import load_dotenv
 from pyairtable import Api as AirtableApi
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # scripts/
+from paths import SEEDS  # noqa: E402
 
 load_dotenv()
 
@@ -28,7 +30,7 @@ HEADERS = {
 }
 
 META_URL = f"https://api.airtable.com/v0/meta/bases/{BASE_ID}/tables"
-CSV_PATH = os.path.join(os.path.dirname(__file__), "data", "facilities_merged.csv")
+CSV_PATH = os.path.join(SEEDS, "facilities_merged.csv")
 
 TABLE_NAME = "Facilities"
 
@@ -51,7 +53,7 @@ def single_select(name, choices: list[str]):
 
 FACILITIES_TABLE = {
     "name": TABLE_NAME,
-    "description": "RHC/CAH/FQHC facility roster, seeded from data/facilities_merged.csv",
+    "description": "RHC/CAH/FQHC facility roster, seeded from data/seeds/facilities_merged.csv",
     "fields": [
         text("orgName"),        # primary field
         text("Legal Name"),

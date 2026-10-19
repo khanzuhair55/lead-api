@@ -5,8 +5,8 @@ to `Target Status = "Target"`, and upserts each row into Salesforce as a Lead
 keyed on `Airtable_Record_Id__c`. Safe to re-run: the external-ID upsert
 updates existing Leads rather than duplicating them.
 
-    python sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
-    python sf_lead_sync.py sorhs             # create/update Leads
+    python scripts/sf_lead_sync.py sorhs --dry-run   # print payloads, no writes
+    python scripts/sf_lead_sync.py sorhs             # create/update Leads
 
 Segments are rolled out one at a time as contact data becomes available — see
 `sf_lead_mappings.py` for which are enabled and what the rest are blocked on.
@@ -34,7 +34,7 @@ AIRTABLE_BASE_ID = os.environ["AIRTABLE_BASE_ID"]
 def parse_args():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1 or args[0] not in SEGMENTS:
-        print(f"usage: python sf_lead_sync.py <segment> [--dry-run]")
+        print(f"usage: python scripts/sf_lead_sync.py <segment> [--dry-run]")
         print(f"segments: {', '.join(SEGMENTS)}")
         sys.exit(1)
     return args[0], "--dry-run" in sys.argv

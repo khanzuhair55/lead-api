@@ -11,7 +11,7 @@ wide and sifted by hand, so nothing good gets dropped just for placing 76th.
 Geography no longer weights the score (see below), so ranking comes from what an award
 was actually funded for plus the Phase A state abstract tags.
 
-After editing anything here, re-run:  python shortlist_leads.py
+After editing anything here, re-run:  python scripts/shortlist_leads.py
 """
 
 # ── geography: national, deliberately unweighted ──────────────────────────────

@@ -28,22 +28,22 @@ the base with supplementary state-level data.
 Run to create the Airtable base structure (safe to re-run — existing tables are
 skipped, and missing fields like `dateAdded` are added to them):
 ```
-python setup_airtable.py
+python scripts/oneoff/setup_airtable.py
 ```
 Creates the 5 Airtable tables (States, Awards, Opportunities, Events, Orgs) in the
 base specified by `AIRTABLE_BASE_ID`.
 
-Run once, to enrich the States table with supplementary data from `data/rhtp_50state_airotone_bd.csv`:
+Run once, to enrich the States table with supplementary data from `data/seeds/rhtp_50state_airotone_bd.csv`:
 ```
-python enrich_states_rhtp.py
+python scripts/oneoff/enrich_states_rhtp.py
 ```
 
 Run once, to layer on second-source enrichment from the RHT Program state abstracts
-(`data/rht_abstracts_50state.csv`) — adds respiratory / remote-monitoring /
+(`data/seeds/rht_abstracts_50state.csv`) — adds respiratory / remote-monitoring /
 value-based-payment signals, the funded `rhtpLane`, a corroborating `abstractFitTier`,
 and per-state outreach hooks to the States table (safe to re-run — existing fields are skipped):
 ```
-python enrich_states_abstracts.py
+python scripts/oneoff/enrich_states_abstracts.py
 ```
 
 Run to sync data from RCJ into Airtable (safe to re-run — tracks deltas in `sync_state.json`):
@@ -67,7 +67,7 @@ stale gap are in [`data/base-health.md`](data/base-health.md).
 Run to check the *contents* of the base, not just that its fields exist (read-only, no
 writes to Airtable):
 ```
-python check_base_health.py
+python scripts/check_base_health.py
 ```
 `sync.py` runs this itself at the end of each nightly sync. It has two tiers: **ERROR** for
 structural damage — a state code that is neither a `States.code` nor a known territory,
@@ -93,7 +93,7 @@ rather than buried in `sync.log`, without filling `main`'s history.
 Null rates and row counts are compared against `data/base-health-baseline.json`. Refresh
 it *deliberately*, after confirming a change is expected and not a regression:
 ```
-python check_base_health.py --update-baseline
+python scripts/check_base_health.py --update-baseline
 ```
 Never automate that flag — a baseline that updates itself absorbs the very drift it
 exists to detect.
@@ -179,7 +179,7 @@ Phase 1 — handshake test (still separate from `sync.py`, which neither script
 touches): authenticates to Salesforce (OAuth2 Client Credentials Flow) and to
 Airtable, makes one trivial authenticated call to each, and prints PASS/FAIL.
 ```
-python sf_auth_test.py
+python scripts/sf_auth_test.py
 ```
 
 Phase 2 — the actual sync. Reads one segment's table from the **main** base
@@ -188,14 +188,14 @@ row into Salesforce as a `Lead` keyed on the Airtable record ID
 (`Airtable_Record_Id__c`), so re-running updates existing Leads rather than
 duplicating them:
 ```
-python sf_lead_sync.py sorhs --dry-run   # print what would be sent, no writes
-python sf_lead_sync.py sorhs             # actually create/update Leads
+python scripts/sf_lead_sync.py sorhs --dry-run   # print what would be sent, no writes
+python scripts/sf_lead_sync.py sorhs             # actually create/update Leads
 ```
 
 **Segments roll out one at a time**, as each one's contact data lands. `sorhs`
 (51 Leads) and `srhas` (34 Leads — 5 of its 39 rows are skipped as SORHS
 duplicates, see `SALESFORCE.md`) are enabled today; `orgs` and `facilities`
-are defined but refuse to run, printing what they're blocked on. Enable a segment in [`sf_lead_mappings.py`](sf_lead_mappings.py) once its
+are defined but refuse to run, printing what they're blocked on. Enable a segment in [`sf_lead_mappings.py`](scripts/sf_lead_mappings.py) once its
 contact data is sorted — that file is the tuning surface (which table, which
 fields map to which Lead fields, what goes in `Description`), and
 `sf_lead_sync.py` holds the mechanics, the same split as
@@ -218,8 +218,8 @@ URL, `BD Shortlist Notes`, and per-segment extras) are folded into the Lead's
 each holds the spelled-out name, joined from `States.name` — the base's own
 source of truth for the pair, so nothing hardcodes a state list:
 ```
-python fill_full_state.py --dry-run   # report only
-python fill_full_state.py             # write
+python scripts/fill_full_state.py --dry-run   # report only
+python scripts/fill_full_state.py             # write
 ```
 `sync.py` runs this itself after the Orgs upsert, so orgs created overnight get
 a `fullState` the same night; `--no-full-state` skips it. Like the health
@@ -233,10 +233,10 @@ those (territory codes), and it has no `fullState` column.
 `SORHS` carries the email but no name; `SORH Contacts` carries names but no
 email. Crossing them recovers the person:
 ```
-python derive_sorhs_names.py            # report only (default)
-python derive_sorhs_names.py --apply    # write the blanks
+python scripts/derive_sorhs_names.py            # report only (default)
+python scripts/derive_sorhs_names.py --apply    # write the blanks
 ```
-Two tiers, written to `data/sorhs-name-derivation.md` for review before you
+Two tiers, written to `data/reviews/sorhs-name-derivation.md` for review before you
 apply. **Tier 1** (40 rows): the email local part matches exactly one person in
 `SORH Contacts` for that org — `dderksen@arizona.edu` → Daniel Derksen. An
 ambiguous match is rejected rather than broken by a tiebreak, and the name
@@ -252,7 +252,7 @@ only; a blank `lastName` here is what makes the research queue meaningful.
 The source is the main base, *not* the `Rural Pipeline` staging base, even
 though that base holds the same vetted records: its synced fields are
 read-only, so contact enrichment has nowhere to write. See
-[`RURAL_PIPELINE.md`](RURAL_PIPELINE.md). Created Leads are owned by the
+[`RURAL_PIPELINE.md`](docs/RURAL_PIPELINE.md). Created Leads are owned by the
 `Airtable Sync` integration user, so they won't appear under "My Leads" in
 the Salesforce UI — use the **All Leads** list view.
 
@@ -261,7 +261,7 @@ in `CLAUDE.md`.
 
 Full detail — Salesforce-side setup, per-segment status, and the open
 decisions (contact enrichment, duplicate records, cadence) — is in
-[`SALESFORCE.md`](SALESFORCE.md).
+[`SALESFORCE.md`](docs/SALESFORCE.md).
 
 ### BD lead shortlisting
 
@@ -269,8 +269,8 @@ Scores Orgs / SORHS / SRHAS and ticks `BD Shortlisted` on everything scoring at 
 above that table's `MIN_SCORE`, so there's a reviewable queue instead of a whole base
 to sort through:
 ```
-python shortlist_leads.py
-python shortlist_leads.py --dry-run    # report only, no Airtable writes
+python scripts/shortlist_leads.py
+python scripts/shortlist_leads.py --dry-run    # report only, no Airtable writes
 ```
 
 **Field ownership is the rule everything else follows:** code owns `BD Shortlisted`
@@ -279,7 +279,7 @@ and `BD Shortlist Notes`; you own `Target Status`. The script never writes
 frozen. Records still undecided are recomputed each run, so the flag goes on *or off*
 as criteria change, and the queue always reflects the current criteria.
 
-Tune the criteria in [`shortlist_criteria.py`](shortlist_criteria.py) — score gate,
+Tune the criteria in [`shortlist_criteria.py`](scripts/shortlist_criteria.py) — score gate,
 scoring weights, award-text keywords, noise filters — then re-run. Scoring is national:
 there is no geographic weighting, so an org is judged on what its awards fund and on its
 state's RHT abstract signals. It reads both `Awards.activityType` (a coarse bucket) and
@@ -294,7 +294,7 @@ prints a per-table delta
 `git log -p reports -- data/leads-shortlist.md` shows what a criteria change did.
 
 The recurring loop — `sync.py` runs nightly via cron, and `shortlist_leads.py` runs
-weekly via cron using [`run_shortlist_weekly.sh`](run_shortlist_weekly.sh):
+weekly via cron using [`run_shortlist_weekly.sh`](scripts/run_shortlist_weekly.sh):
 ```
 0 2 * * *  cd "…/airo api" && python sync.py >> sync.log 2>&1
 0 3 * * 1  cd "…/airo api" && ./run_shortlist_weekly.sh >> shortlist.log 2>&1
@@ -330,11 +330,11 @@ After either run, work the `Shortlist Review` view in each table and set
 `Target Status`. To run shortlisting by hand instead of waiting for Monday:
 ```
 ./run_shortlist_weekly.sh          # scores + writes + commits, same as the cron
-python shortlist_leads.py --dry-run  # report only, no writes, no commit
+python scripts/shortlist_leads.py --dry-run  # report only, no writes, no commit
 ```
 
 Full workflow — tuning knobs, scoring, data quirks, how to verify a change — is in
-[`SHORTLISTING.md`](SHORTLISTING.md).
+[`SHORTLISTING.md`](docs/SHORTLISTING.md).
 
 ### Seeing recent additions
 
@@ -356,64 +356,90 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 
 ## Files
 
+```
+README.md  CLAUDE.md  requirements.txt  .env.example
+sync.py  run_shortlist_weekly.sh     ← forwarders: cron calls these paths; the real scripts are in scripts/
+scripts/          everything that runs regularly, plus shared helpers
+scripts/oneoff/   scripts that built the base once; kept for the record and for re-seeding
+docs/             the detailed write-ups (FIXES, SCHEMA, SHORTLISTING, SALESFORCE, …)
+docs/reference/   original technical overview documents (.docx / .pdf)
+data/             generated reports + the health baseline
+data/seeds/       input CSVs the base was seeded from
+data/audit/       prune and merge plans with their backups (the only way back after a delete)
+data/reviews/     written analyses: triage, drift review, SORHS name derivation
+data/exports/     one-off CSV exports
+```
+
+Run scripts from the repo root as `python scripts/<name>.py` (one-offs:
+`python scripts/oneoff/<name>.py`). Every script finds `data/`, `.env` and
+`sync_state.json` through `scripts/paths.py`, so the working directory doesn't matter.
+`python sync.py` at the root still works too; it hands over to `scripts/sync.py`.
+
+### `scripts/`
 - `sync.py` — main RCJ → Airtable sync pipeline
-- `setup_airtable.py` — Airtable table/field setup (idempotent)
-- `backfill_org_keys.py` — one-time `Orgs.orgKeys` seeding (idempotent; `--apply` to write)
-- `merge_orgs.py` — applies a reviewed Orgs merge plan, then deletes the absorbed
-  records (dry run by default; `--apply` to write, backing up every deletion first)
+- `fill_full_state.py` — fills `fullState` on Orgs/SORHS/SRHAS from `States.name`; run by `sync.py` after each sync
+- `check_base_health.py` — value-level base health checks: state-code shape/membership/
+  name-agreement, blank or duplicated match keys, row-count movement, null rates on
+  scoring fields, stale drift (base rows the sync did not touch), duplicate awards
+  (stale exact copies of a live one), and how long stale awards have been missing
+  (from `Awards.lastSeenInRCJ`). Read-only; `--update-baseline` to re-record the
+  comparison point. Run by `sync.py` after each sync
+- `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
+- `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
+- `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
+  `data/leads-shortlist.md` to `reports` if it changed (see "BD lead shortlisting"
+  above), then runs `digest.py` and commits `data/digest.md` the same way
+- `digest.py` — 1 / 2 / 4-week digest built from the `reports` branch history of the health and
+  shortlist reports (no API calls); `--dashboard DIR` writes the row tables behind the
+  published digest page
+- `sf_lead_sync.py` — Airtable → Salesforce lead sync mechanics, one segment per run (see "Salesforce lead sync" above)
+- `sf_lead_mappings.py` — the tuning surface for the above: per-segment table, field mapping, and enabled/blocked state
+- `sf_auth_test.py` — Salesforce + Airtable auth handshake; also provides the login `sf_lead_sync.py` uses
 - `prune_awards.py` — deletes Award records RCJ has reissued under a new id
   (`--generate` to derive a dated plan, dry run by default, `--apply` to delete, backing
   up every record first). Selects on *positive supersession*, never absence: RCJ's award
   count swings by hundreds within a day, so a record missing from one pull is not
   evidence it is dead. `--rule exact` (default) needs a single live award with the same
   name, amount, state, fiscal year and description; `--rule balanced` is the older
-  count-matching rule for reviewed states only.
-  `--states` defaults to `AK` — the only state whose supersession has been reviewed —
-  see `data/award-prune-review-2026-08-31.md` before widening it
-- `enrich_states_rhtp.py` — one-time States table enrichment from CSV
-- `data/rhtp_50state_airotone_bd.csv` — static input data used by the enrichment script
-- `enrich_states_abstracts.py` — one-time second-source States enrichment from the RHT abstracts
-- `data/rht_abstracts_50state.csv` — hand-tagged signals from the RHT Program State Project Abstracts (Dec 2025)
-- `sf_auth_test.py` — Salesforce + Airtable auth handshake test (phase 1 of the lead sync, auth only)
-- `sf_lead_sync.py` — Airtable → Salesforce lead sync mechanics, one segment per run (see "Salesforce lead sync" above)
-- `sf_lead_mappings.py` — the tuning surface for the above: per-segment table, field mapping, and enabled/blocked state
-- `fill_full_state.py` — fills `fullState` on Orgs/SORHS/SRHAS from `States.name`; run by `sync.py` after each sync
-- `derive_sorhs_names.py` — derives SORHS `firstName`/`lastName` by crossing the email local part with `SORH Contacts`
-- `data/sorhs-name-derivation.md` — the review surface for the above: per-row tier, derived name, and evidence
-- `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
-- `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
-- `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
-  `data/leads-shortlist.md` to `reports` if it changed (see "BD lead shortlisting"
-  above), then runs `digest.py` and commits `data/digest.md` the same way
+  count-matching rule for reviewed states only, and its `--states` defaults to `AK` —
+  see `data/reviews/award-prune-review-2026-08-31.md` before widening it
+- `merge_orgs.py` — applies a reviewed Orgs merge plan, then deletes the absorbed
+  records (dry run by default; `--apply` to write, backing up every deletion first)
+- `derive_sorhs_names.py` — derives SORHS `firstName`/`lastName` by crossing the email
+  local part with `SORH Contacts`; review surface in `data/reviews/sorhs-name-derivation.md`
+- `airtable_client.py` — `make_api()`, the only way scripts here build an Airtable client (a timeout pyairtable actually applies)
+- `run_guard.py` — `guard_run()`: 30-minute run cap and line-buffered output for the cron scripts
 - `report_commit.py` — commits generated reports to the `reports` branch without
   touching the checkout (git plumbing); used by the health check and the weekly
   wrapper, and by hand after a manual re-run
-- `digest.py` — 1 / 2 / 4-week digest built from the `reports` branch history of the health and
-  shortlist reports (no API calls); `--dashboard DIR` writes the row tables behind the
-  published digest page
-- `data/digest.md` — generated digest, rewritten every Monday
-- `check_base_health.py` — value-level base health checks: state-code shape/membership/
-  name-agreement, blank or duplicated match keys, row-count movement, null rates on
-  scoring fields, stale drift (base rows the sync did not touch), duplicate awards
-  (stale exact copies of a live one), and how long stale awards have been missing
-  (from `Awards.lastSeenInRCJ`). Read-only;
-  `--update-baseline` to re-record the comparison point
-- `data/base-health.md` — generated health report, rewritten on every run
+- `paths.py` — where the repo root, `data/` and its subfolders are; every script builds paths from it
+
+### `scripts/oneoff/`
+- `setup_airtable.py` — Airtable table/field setup (idempotent)
+- `seed_facilities.py` — one-time Facilities table creation + load from `data/seeds/facilities_merged.csv`
+  (RHC/CAH/FQHC, 9,804 rows)
+- `enrich_states_rhtp.py` — one-time States enrichment from `data/seeds/rhtp_50state_airotone_bd.csv`
+- `enrich_states_abstracts.py` — one-time second-source States enrichment from
+  `data/seeds/rht_abstracts_50state.csv` (hand-tagged signals from the RHT Program
+  State Project Abstracts, Dec 2025)
+- `backfill_org_keys.py` — one-time `Orgs.orgKeys` seeding (idempotent; `--apply` to write)
+- `sf_auth_dryrun.py` — read-only Salesforce auth check: confirms the token still works and which user it runs as
+
+### Generated and local files
+- `data/base-health.md`, `data/leads-shortlist.md`, `data/digest.md` — generated reports,
+  rewritten on every run. Git-ignored on `main`; their history is on the `reports` branch
 - `data/base-health-baseline.json` — recorded null rates, row counts and stale counts
-  the checks compare against; updated only via `--update-baseline`
-- `data/leads-shortlist.md` — generated shortlist report, regenerated on every run
-- `seed_facilities.py` — one-time Facilities table creation + load from CSV
-- `data/facilities_merged.csv` — source roster for the Facilities table (RHC/CAH/FQHC, 9,804 rows)
-- `airtable_client.py` — `make_api()`, the only way scripts here build an Airtable client (a timeout pyairtable actually applies)
-- `run_guard.py` — `guard_run()`: 30-minute run cap and line-buffered output for the cron scripts
-- `sync_state.json` — delta-tracking state written by `sync.py` (git-ignored, regenerated on each run)
-- `sync.log` — log output from `sync.py` (git-ignored)
-- `shortlist.log` — log output from `run_shortlist_weekly.sh` (git-ignored)
-- [`FIXES.md`](FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
-- [`SHORTLISTING.md`](SHORTLISTING.md) — the BD lead shortlisting workflow in full
-- [`FACILITIES.md`](FACILITIES.md) — the Facilities table: column merge, transformations, data quirks
-- [`SALESFORCE.md`](SALESFORCE.md) — the Airtable → Salesforce lead sync in full, plus its open decisions
-- [`RURAL_PIPELINE.md`](RURAL_PIPELINE.md) — the `Rural Pipeline` staging base and why no code reads it
+  the health checks compare against; updated only via `--update-baseline`
+- `sync_state.json`, `sync.log`, `shortlist.log` — sync delta state and cron logs at the
+  repo root (git-ignored)
+
+### `docs/`
+- [`FIXES.md`](docs/FIXES.md) — log of silent-failure bugs found and fixed, and what to watch for
+- [`SCHEMA.md`](docs/SCHEMA.md) — live Airtable schema snapshot
+- [`SHORTLISTING.md`](docs/SHORTLISTING.md) — the BD lead shortlisting workflow in full
+- [`FACILITIES.md`](docs/FACILITIES.md) — the Facilities table: column merge, transformations, data quirks
+- [`SALESFORCE.md`](docs/SALESFORCE.md) — the Airtable → Salesforce lead sync in full, plus its open decisions
+- [`RURAL_PIPELINE.md`](docs/RURAL_PIPELINE.md) — the `Rural Pipeline` staging base and why no code reads it
 
 ## Known gaps
 
@@ -421,13 +447,13 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
   in this repo create (several rollup/formula fields on States and Awards), plus
   4 entirely separate tables — `SORHS`, `SORH Contacts`, `SRHAS`, `rhtp spotlight 50`
   — that were manually seeded and have no code managing them at all. See
-  [`SCHEMA.md`](SCHEMA.md) for the full live schema snapshot and a field-by-field
+  [`SCHEMA.md`](docs/SCHEMA.md) for the full live schema snapshot and a field-by-field
   breakdown of what's script-managed vs. not.
 - **Orgs table TODO fields**: `fitScore`, `connectorValue`, and `rhtpLane` on the
   Orgs table are not computed by any script yet — the logic for these hasn't been
   defined. See `SCHEMA.md`'s Orgs section. Note that until 2026-07-24 these could
   not have held a value even if written: `sync.py` cleared them on every run. See
-  [`FIXES.md`](FIXES.md).
+  [`FIXES.md`](docs/FIXES.md).
 - **Duplicate award skiplist**: `sync.py` maintains a manually-audited list of known
   duplicate award records (`KNOWN_DUPLICATE_AWARD_IDS`) that are permanently excluded
   from every sync. Each entry has an inline comment explaining why it was flagged —
