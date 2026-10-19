@@ -1,29 +1,29 @@
 {
   "null_rates": {
     "Awards.activityType": {
-      "empty": 214,
-      "pct": 11.62,
-      "total": 1841
+      "empty": 714,
+      "pct": 16.01,
+      "total": 4459
     },
     "Awards.federalAmount": {
       "empty": 0,
       "pct": 0.0,
-      "total": 1841
+      "total": 4459
     },
     "Awards.fiscalYear": {
       "empty": 0,
       "pct": 0.0,
-      "total": 1841
+      "total": 4459
     },
     "Awards.programDescription": {
-      "empty": 145,
-      "pct": 7.88,
-      "total": 1841
+      "empty": 312,
+      "pct": 7.0,
+      "total": 4459
     },
     "Awards.state": {
       "empty": 0,
       "pct": 0.0,
-      "total": 1841
+      "total": 4459
     },
     "SORHS.Contact Count": {
       "empty": 1,
@@ -57,16 +57,30 @@
     }
   },
   "row_counts": {
-    "Awards": 1841,
-    "Events": 328,
+    "Awards": 4459,
+    "Events": 508,
     "Facilities": 9804,
-    "Opportunities": 369,
-    "Orgs": 1271,
+    "Opportunities": 459,
+    "Orgs": 2771,
     "SORH Contacts": 416,
     "SORHS": 51,
     "SRHAS": 39,
     "States": 51,
     "rhtp spotlight 50": 50
   },
-  "updated": "2026-09-01T20:35:02+00:00"
+  "stale_counts": {
+    "Awards": {
+      "base": 4459,
+      "pct": 40.68,
+      "stale": 1814,
+      "touched": 2645
+    },
+    "Orgs": {
+      "base": 2771,
+      "pct": 26.16,
+      "stale": 725,
+      "touched": 2046
+    }
+  },
+  "updated": "2026-10-19T15:17:56+00:00"
 }

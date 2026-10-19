@@ -261,6 +261,14 @@ that got all the way through.
   Southern Inyo by construction, so it runs on ALL states. The old count-balancing rule
   is `--rule balanced` and keeps its `--states AK` default. Plans are now dated per day
   (`data/award-prune-plan-YYYY-MM-DD.json`) so `--generate` cannot overwrite an old one.
+  **Applied 2026-10-19: 1195 records deleted** (AK 979, MS 160, SD 40, KS 15, OK 1),
+  folding onto 438 live awards; Awards 5654 → 4459. Plan in
+  `data/award-prune-plan-2026-10-19.json`, recovery backup in
+  `data/award-prune-backup-20261019-101401.json` (the only way back). Verified after:
+  zero deleted ids present, all 438 live counterparts present, shortlist scores
+  unchanged. **The base-health baseline was re-recorded right after**, from a full sync
+  so stale counts are included. Expect RCJ to keep reissuing ids: re-run
+  `--generate` and review when the stale numbers in `data/base-health.md` climb again.
   **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
   duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
   do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native
