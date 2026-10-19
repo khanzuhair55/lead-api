@@ -8,22 +8,22 @@ number here is something one of those reports recorded at the time.
 
 ## Last week (2026-10-12 → 2026-10-19)
 
-**Nightly runs:** 7 of 7 reported (WARN 7). Missed: none.
+**Nightly runs:** 7 of 7 reported (OK 1, WARN 6). Missed: none.
 
 **Base** (compared with 2026-10-12):
 
 | table | rows |
 |---|---|
-| Awards | 5227 → 5654 (+427, +8%) |
+| Awards | 5227 → 4459 (-768, -15%) |
 | Orgs | 2600 → 2771 (+171, +7%) |
 | Opportunities | 443 → 459 (+16, +4%) |
-| Events | 480 → 507 (+27, +6%) |
+| Events | 480 → 508 (+28, +6%) |
 
-Stale awards 55.0% → 53.2% (-1.8pp); stale orgs 29.4% → 26.2% (-3.2pp); empty `activityType` 33.1% → 30.6% (-2.5pp).
+Stale awards 55.0% → 40.7% (-14.3pp); stale orgs 29.4% → 26.2% (-3.2pp); empty `activityType` 33.1% → 16.0% (-17.1pp).
 
-**Shortlist:** 1214 → 1350 Orgs. Runs: 2026-10-19 +136/-0.
+**Shortlist:** 1214 → 1310 Orgs. Runs: 2026-10-19 +136/-0, 2026-10-19 +0/-42.
 
-136 new; by state: TX 80, MN 19, NV 12, OK 4, DE 4, NC 4, WV 3, HI 3.
+134 new; by state: TX 78, MN 19, NV 12, OK 4, DE 4, NC 4, WV 3, HI 3.
 
 | top new | state | score |
 |---|---|---|
@@ -36,10 +36,15 @@ Stale awards 55.0% → 53.2% (-1.8pp); stale orgs 29.4% → 26.2% (-3.2pp); empt
 | Bluebonnet Trails Community MHMR Center | TX | 62.3 |
 | Coryell County Memorial Hospital Authority | TX | 62.3 |
 | Frontera Healthcare Network | TX | 62.3 |
-| Mid Coast Medical Center - Bellville | TX | 62.3 |
+| West Texas Centers For MHMR | TX | 62.3 |
+
+38 dropped: 15 selected CAHs; 24 Alaska-based entities and organizations (see linked award notice); 32 projects (community organizations selected via RHTP); 85 Rhode Island Primary Care Practices; 85 Rhode Island primary care practices; 85 primary care practices; 85 primary care practices (names in linked list per document); 85 primary care practices (not individually specified); 85 primary care practices (see awarded list); 85 primary care practices (see awarded practices list linked in document); 85 primary care practices (see linked list of awarded practices); 85 primary care practices in Rhode Island; 87 rural Georgia hospitals; Alabama EMS Treat-in-Place Pilot Program; CREOKS Mental Health Services, Inc. DBA CREOKS Health Services, Inc. … and 23 more.
 
 **Changes** (excluding nightly and weekly automation):
 
+- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
+- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
 - 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
 - 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
 - 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
@@ -48,22 +53,22 @@ Stale awards 55.0% → 53.2% (-1.8pp); stale orgs 29.4% → 26.2% (-3.2pp); empt
 
 ## Last 2 weeks (2026-10-05 → 2026-10-19)
 
-**Nightly runs:** 14 of 14 reported (WARN 14). Missed: none.
+**Nightly runs:** 14 of 14 reported (OK 1, WARN 13). Missed: none.
 
 **Base** (compared with 2026-10-05):
 
 | table | rows |
 |---|---|
-| Awards | 4468 → 5654 (+1186, +27%) |
+| Awards | 4468 → 4459 (-9, -0%) |
 | Orgs | 2438 → 2771 (+333, +14%) |
 | Opportunities | 428 → 459 (+31, +7%) |
-| Events | 446 → 507 (+61, +14%) |
+| Events | 446 → 508 (+62, +14%) |
 
-Stale awards 38.5% → 53.2% (+14.8pp); stale orgs 13.1% → 26.2% (+13.0pp); empty `activityType` 31.9% → 30.6% (-1.2pp).
+Stale awards 38.5% → 40.7% (+2.2pp); stale orgs 13.1% → 26.2% (+13.0pp); empty `activityType` 31.9% → 16.0% (-15.9pp).
 
-**Shortlist:** 1130 → 1350 Orgs. Runs: 2026-10-12 +84/-0, 2026-10-19 +136/-0.
+**Shortlist:** 1130 → 1310 Orgs. Runs: 2026-10-12 +84/-0, 2026-10-19 +136/-0, 2026-10-19 +0/-42.
 
-220 new; by state: TX 85, MN 19, WV 14, NV 13, OK 10, NY 10, WY 9, AR 7.
+216 new; by state: TX 83, MN 19, WV 13, NV 13, OK 10, NY 10, WY 9, AR 7.
 
 | top new | state | score |
 |---|---|---|
@@ -74,12 +79,17 @@ Stale awards 38.5% → 53.2% (+14.8pp); stale orgs 13.1% → 26.2% (+13.0pp); em
 | West Virginia Primary Care Association | WV | 98.8 |
 | Vandalia Health Mon Stonewall Jackson Memorial Hospital | WV | 89.9 |
 | Vandalia Health Webster Memorial Hospital | WV | 89.9 |
-| Various West Virginia rural hospitals and providers | WV | 89.4 |
 | West Virginia University | WV | 87.9 |
 | WVHIN | WV | 87.4 |
+| Rural Specialty Care on Command | AR | 81.3 |
+
+36 dropped: 15 selected CAHs; 24 Alaska-based entities and organizations (see linked award notice); 32 projects (community organizations selected via RHTP); 85 Rhode Island Primary Care Practices; 85 Rhode Island primary care practices; 85 primary care practices; 85 primary care practices (names in linked list per document); 85 primary care practices (not individually specified); 85 primary care practices (see awarded list); 85 primary care practices (see awarded practices list linked in document); 85 primary care practices in Rhode Island; 87 rural Georgia hospitals; Alabama EMS Treat-in-Place Pilot Program; CREOKS Mental Health Services, Inc. DBA CREOKS Health Services, Inc.; Cancer Centers of Southwest Oklahoma LLC … and 21 more.
 
 **Changes** (excluding nightly and weekly automation):
 
+- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
+- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
 - 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
 - 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
 - 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
@@ -89,7 +99,7 @@ Stale awards 38.5% → 53.2% (+14.8pp); stale orgs 13.1% → 26.2% (+13.0pp); em
 
 ## Last 4 weeks (2026-09-21 → 2026-10-19)
 
-**Nightly runs:** 27 of 28 reported (WARN 27). Missed: 2026-10-01.
+**Nightly runs:** 27 of 28 reported (OK 1, WARN 26). Missed: 2026-10-01.
 
 A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
 
@@ -97,16 +107,16 @@ A missed night means no health report was committed: the sync hung, died before 
 
 | table | rows |
 |---|---|
-| Awards | 3450 → 5654 (+2204, +64%) |
+| Awards | 3450 → 4459 (+1009, +29%) |
 | Orgs | 2075 → 2771 (+696, +34%) |
 | Opportunities | 407 → 459 (+52, +13%) |
-| Events | 412 → 507 (+95, +23%) |
+| Events | 412 → 508 (+96, +23%) |
 
-Stale awards 27.5% → 53.2% (+25.7pp); stale orgs 7.7% → 26.2% (+18.5pp); empty `activityType` 20.9% → 30.6% (+9.7pp).
+Stale awards 27.5% → 40.7% (+13.2pp); stale orgs 7.7% → 26.2% (+18.5pp); empty `activityType` 20.9% → 16.0% (-4.9pp).
 
-**Shortlist:** 845 → 1350 Orgs. Runs: 2026-09-28 +64/-0, 2026-10-05 +249/-0, 2026-10-12 +84/-0, 2026-10-19 +136/-0.
+**Shortlist:** 845 → 1310 Orgs. Runs: 2026-09-28 +64/-0, 2026-10-05 +249/-0, 2026-10-12 +84/-0, 2026-10-19 +136/-0, 2026-10-19 +0/-42.
 
-533 new; by state: TX 123, CO 96, NY 53, OK 43, WV 33, AR 32, MN 25, RI 16.
+524 new; by state: TX 120, CO 96, NY 53, OK 41, WV 32, AR 32, MN 25, RI 14.
 
 | top new | state | score |
 |---|---|---|
@@ -121,10 +131,13 @@ Stale awards 27.5% → 53.2% (+25.7pp); stale orgs 7.7% → 26.2% (+18.5pp); emp
 | Pioneers Medical Center | CO | 103.6 |
 | Hope Christian Health Center | NV | 103.4 |
 
-28 dropped: Bond Community Health Center; Broward Community & Family Health Centers; Calhoun Liberty Hospital Association; Calhoun-Liberty Hospital; Central Florida Health Care; CommunityHealth IT; Complete Care Management Services ACO; Empowerq Health Care; Escambia Community Clinics (Community Health Northwest Florida); Florida Agricultural and Mechanical University; Florida Community Health Centers; Florida State University; Holmes County Hospital Corporation (Doctors Memorial Hospital); MCR Health; Madison County Hospital Health System … and 13 more.
+59 dropped: 15 selected CAHs; 24 Alaska-based entities and organizations (see linked award notice); 32 projects (community organizations selected via RHTP); 85 Rhode Island Primary Care Practices; 85 primary care practices; 85 primary care practices (names in linked list per document); 85 primary care practices (not individually specified); 85 primary care practices (see awarded list); 85 primary care practices (see awarded practices list linked in document); 85 primary care practices in Rhode Island; 87 rural Georgia hospitals; Alabama EMS Treat-in-Place Pilot Program; Bond Community Health Center; Broward Community & Family Health Centers; Calhoun Liberty Hospital Association … and 44 more.
 
 **Changes** (excluding nightly and weekly automation):
 
+- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
+- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
 - 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
 - 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
 - 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
@@ -133,11 +146,3 @@ Stale awards 27.5% → 53.2% (+25.7pp); stale orgs 7.7% → 26.2% (+18.5pp); emp
 - 2026-10-12 `a64b70f` Document RCJ drift behind the base-health WARNs; correct shortlist scoring note
 - 2026-10-02 `954df9f` Dedupe upsert payloads by key so a repeated RCJ row can't abort the sync
 - 2026-10-01 `e8798ed` Gate the Orgs Salesforce segment on the hand-owned sfready checkbox
-
-## Current warnings
-
-- row counts: Awards: 1841 → 5654 (+207%)
-- row counts: Events: 328 → 507 (+55%)
-- row counts: Opportunities: 369 → 459 (+24%)
-- row counts: Orgs: 1271 → 2771 (+118%)
-- null rates: Awards.activityType: 11.62% → 30.65% empty (+19.0pp) — 1733 of 5654 rows
