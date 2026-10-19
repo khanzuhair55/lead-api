@@ -42,14 +42,14 @@ Stale awards 55.0% → 40.7% (-14.3pp); stale orgs 29.4% → 26.2% (-3.2pp); emp
 
 **Changes** (excluding nightly and weekly automation):
 
-- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
-- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
-- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
-- 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
-- 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
-- 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
-- 2026-10-13 `6bf4018` Document Facilities.orgType rename and MI RHC bulk Target
-- 2026-10-13 `f351219` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
+- 2026-10-19 `9da19da` Track how long stale awards have been gone, and check nightly for duplicates
+- 2026-10-19 `719ce4b` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `531e2f2` Add exact-match award prune, shortlist duplicate guard, and weekly digest
+- 2026-10-13 `a9f7e86` Push 65 Michigan RHC outreach targets to Salesforce as Leads
+- 2026-10-13 `a0e5bec` Record one-off FL Orgs push to Salesforce outside the sfready gate
+- 2026-10-13 `2f6b1e5` Add export of all 210 Michigan RHC targets from Facilities
+- 2026-10-13 `1c58312` Document Facilities.orgType rename and MI RHC bulk Target
+- 2026-10-13 `e3c0240` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
 
 ## Last 2 weeks (2026-10-05 → 2026-10-19)
 
@@ -87,15 +87,15 @@ Stale awards 38.5% → 40.7% (+2.2pp); stale orgs 13.1% → 26.2% (+13.0pp); emp
 
 **Changes** (excluding nightly and weekly automation):
 
-- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
-- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
-- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
-- 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
-- 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
-- 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
-- 2026-10-13 `6bf4018` Document Facilities.orgType rename and MI RHC bulk Target
-- 2026-10-13 `f351219` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
-- 2026-10-12 `a64b70f` Document RCJ drift behind the base-health WARNs; correct shortlist scoring note
+- 2026-10-19 `9da19da` Track how long stale awards have been gone, and check nightly for duplicates
+- 2026-10-19 `719ce4b` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `531e2f2` Add exact-match award prune, shortlist duplicate guard, and weekly digest
+- 2026-10-13 `a9f7e86` Push 65 Michigan RHC outreach targets to Salesforce as Leads
+- 2026-10-13 `a0e5bec` Record one-off FL Orgs push to Salesforce outside the sfready gate
+- 2026-10-13 `2f6b1e5` Add export of all 210 Michigan RHC targets from Facilities
+- 2026-10-13 `1c58312` Document Facilities.orgType rename and MI RHC bulk Target
+- 2026-10-13 `e3c0240` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
+- 2026-10-12 `0bc32f0` Document RCJ drift behind the base-health WARNs; correct shortlist scoring note
 
 ## Last 4 weeks (2026-09-21 → 2026-10-19)
 
@@ -135,14 +135,14 @@ Stale awards 27.5% → 40.7% (+13.2pp); stale orgs 7.7% → 26.2% (+18.5pp); emp
 
 **Changes** (excluding nightly and weekly automation):
 
-- 2026-10-19 `ae0a93c` Shortlist re-run with duplicate guard and new exclusions - 2026-10-19 (Orgs:+0/-42 SORHS:+0/-0 SRHAS:+0/-0)
-- 2026-10-19 `5cca9c4` Prune 1195 superseded award copies and re-record the health baseline
-- 2026-10-19 `16291bf` Add exact-match award prune, shortlist duplicate guard, and weekly digest
-- 2026-10-13 `194f05e` Push 65 Michigan RHC outreach targets to Salesforce as Leads
-- 2026-10-13 `5611163` Record one-off FL Orgs push to Salesforce outside the sfready gate
-- 2026-10-13 `5e9e905` Add export of all 210 Michigan RHC targets from Facilities
-- 2026-10-13 `6bf4018` Document Facilities.orgType rename and MI RHC bulk Target
-- 2026-10-13 `f351219` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
-- 2026-10-12 `a64b70f` Document RCJ drift behind the base-health WARNs; correct shortlist scoring note
-- 2026-10-02 `954df9f` Dedupe upsert payloads by key so a repeated RCJ row can't abort the sync
-- 2026-10-01 `e8798ed` Gate the Orgs Salesforce segment on the hand-owned sfready checkbox
+- 2026-10-19 `9da19da` Track how long stale awards have been gone, and check nightly for duplicates
+- 2026-10-19 `719ce4b` Prune 1195 superseded award copies and re-record the health baseline
+- 2026-10-19 `531e2f2` Add exact-match award prune, shortlist duplicate guard, and weekly digest
+- 2026-10-13 `a9f7e86` Push 65 Michigan RHC outreach targets to Salesforce as Leads
+- 2026-10-13 `a0e5bec` Record one-off FL Orgs push to Salesforce outside the sfready gate
+- 2026-10-13 `2f6b1e5` Add export of all 210 Michigan RHC targets from Facilities
+- 2026-10-13 `1c58312` Document Facilities.orgType rename and MI RHC bulk Target
+- 2026-10-13 `e3c0240` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
+- 2026-10-12 `0bc32f0` Document RCJ drift behind the base-health WARNs; correct shortlist scoring note
+- 2026-10-02 `91f6783` Dedupe upsert payloads by key so a repeated RCJ row can't abort the sync
+- 2026-10-01 `184a273` Gate the Orgs Salesforce segment on the hand-owned sfready checkbox
