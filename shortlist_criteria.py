@@ -165,6 +165,30 @@ EXCLUDE_NAME_PATTERNS = [
     "orprn, orchwa",         # the ORCHWA joint award listed as one combined row
     "familias en acción,",   # same award, long form. The trailing comma is what keeps
                              # this off the standalone "Familias en Acción" record
+    # Added 2026-10-19. Each was checked against all 2771 org names; every hit is a
+    # program, bucket or aggregate, and none is a buyer. Hit counts in brackets.
+    "various ",              # [2] "Various West Virginia rural hospitals and providers"
+    "subgrants",             # [9] "Rural EHR Program Subgrants", "Maternal & Child Health Subgrants"
+    "performance monitoring contract",  # [1] "Performance Monitoring Contract, BRFSS"
+    "grant program",         # [3] "Rural Health Innovation & Technology (RHIT) Grant Program"
+    "rural strong grants",   # [3] South Dakota's grant pool, under three spellings
+    "state health program",  # [1] "West Virginia State Health Program"
+    "accelerator program",   # [1] "Rural Health Outcomes Accelerator Program (RHOAP)"
+    "pilot program",         # [1] "Alabama EMS Treat-in-Place Pilot Program"
+    "hub program",           # [1] "Combat Cancer Health Hub Program"
+    "health workers program",  # [2] the DSHS Community Health Workers Program, twice
+    "wellness program",      # [1] a school district's wellness program line item
+    # Deliberately NOT patterns: "program" alone would catch "BAART Community Healthcare
+    # DBA BAART Programs Omaha"; "council" would catch the Statewide Independent Living
+    # Council, a real org.
+]
+
+# Regexes for what a substring can't express. A name that *starts* with a number is a
+# count of recipients, not a recipient: all 27 such names on 2026-10-19 were aggregates
+# ("87 rural Georgia hospitals", "85 primary care practices (see awarded list)",
+# "33 Immediate Impact Award projects"). A number inside a name ("Region 4 ...") is fine.
+EXCLUDE_NAME_REGEXES = [
+    r"^\d+\s",
 ]
 # This list is load-bearing now. With no rank cap, junk names are no longer quietly
 # out-ranked off the bottom of the list — they get ticked. Add a pattern whenever one

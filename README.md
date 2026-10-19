@@ -361,9 +361,12 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `merge_orgs.py` — applies a reviewed Orgs merge plan, then deletes the absorbed
   records (dry run by default; `--apply` to write, backing up every deletion first)
 - `prune_awards.py` — deletes Award records RCJ has reissued under a new id
-  (`--generate` to derive the plan, dry run by default, `--apply` to delete). Selects
-  on *positive supersession*, never absence: RCJ's award count swings by hundreds
-  within a day, so a record missing from one pull is not evidence it is dead.
+  (`--generate` to derive a dated plan, dry run by default, `--apply` to delete, backing
+  up every record first). Selects on *positive supersession*, never absence: RCJ's award
+  count swings by hundreds within a day, so a record missing from one pull is not
+  evidence it is dead. `--rule exact` (default) needs a single live award with the same
+  name, amount, state, fiscal year and description; `--rule balanced` is the older
+  count-matching rule for reviewed states only.
   `--states` defaults to `AK` — the only state whose supersession has been reviewed —
   see `data/award-prune-review-2026-08-31.md` before widening it
 - `enrich_states_rhtp.py` — one-time States table enrichment from CSV
@@ -379,7 +382,12 @@ whose upsert key changed upstream (an org rename, a new award `id`) appears as
 - `shortlist_leads.py` — BD lead shortlisting: scores Orgs/SORHS/SRHAS, writes `BD Shortlisted`
 - `shortlist_criteria.py` — the tuning surface for the above (states, weights, counts, filters)
 - `run_shortlist_weekly.sh` — cron wrapper: runs `shortlist_leads.py`, then commits
-  `data/leads-shortlist.md` if it changed (see "BD lead shortlisting" above)
+  `data/leads-shortlist.md` if it changed (see "BD lead shortlisting" above), then runs
+  `digest.py` and commits `data/digest.md`
+- `digest.py` — 1 / 2 / 4-week digest built from the git history of the health and
+  shortlist reports (no API calls); `--dashboard DIR` writes the row tables behind the
+  published digest page
+- `data/digest.md` — generated digest, rewritten every Monday
 - `check_base_health.py` — value-level base health checks: state-code shape/membership/
   name-agreement, blank or duplicated match keys, row-count movement, null rates on
   scoring fields, and stale drift (base rows the sync did not touch). Read-only;

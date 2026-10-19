@@ -6,6 +6,43 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-10-19 — excluded names stayed ticked in Airtable; decided orgs came back as their twins
+
+**Commit:** this one.
+
+**Symptom.** Two ways the shortlist said one thing while Airtable said another.
+
+1. A name matched by `EXCLUDE_NAME_PATTERNS` vanished from `data/leads-shortlist.md`
+   but kept `BD Shortlisted` ticked in Airtable, if it had been ticked before its
+   pattern was added. Found because the first dry run with new patterns shrank the
+   report by 40 rows but planned only 11 writes. With the fix it plans 42: the 40, plus
+   2 records earlier patterns had already hidden from the report and left ticked.
+2. Falls Community Hospital and Mid Coast Medical Center are `Target`, yet each sat on
+   the shortlist as a new lead under a second spelling ("And" vs "and", "-" vs "–").
+   Nemours and UETN are `Target` on one record and `Passed` on the other.
+
+**Cause.** 1: `score_orgs()` dropped excluded names with `continue`, before
+`apply_table()`, which is the only place a flag gets cleared, ever saw them. Removing a
+record from the candidate list is not the same as un-shortlisting it. 2: RCJ spells one
+awardee several ways and the sync makes one Org per exact spelling. The decided-record
+freeze protects a *record*, and the twin is a different record with no `Target Status`,
+so it was scored and ticked as fresh.
+
+**Fix.** Excluded names now stay in the candidate list as never-selected entries, so
+the flag sync clears them. New `mark_duplicates()` groups Orgs by name (case,
+punctuation and spacing ignored) and state; one record per group can be shortlisted,
+and none at all if any record in the group is decided. Suppressed twins are listed at
+the end of the report.
+
+**Not fixed.** The sync still creates the duplicates (27 groups on 2026-10-19). Merging
+them, or normalising the key the sync matches on, is the real fix.
+
+**Verified.** Dry run against the live base: 19 twins suppressed, Falls and Mid Coast
+among them; 1350 → 1310 on the report with 42 planned writes, which reconciles; the 40
+removed names were read one by one and none is a real buyer.
+
+---
+
 ## 2026-10-13 — pyairtable silently ignored our timeout; the nightly sync hung for 8.5h
 
 **Commit:** this one.
