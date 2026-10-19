@@ -59,7 +59,7 @@ flowchart LR
    - `SF_CLIENT_ID`, `SF_CLIENT_SECRET`, `SF_LOGIN_URL`: the Salesforce External Client
      App (Client Credentials Flow). `SF_LOGIN_URL` must be the org's My Domain URL, e.g.
      `https://airotoneinc.my.salesforce.com`.
-   - `AIRTABLE_TARGETS_BASE_ID` is in `.env.example` but **no code uses it**. It names
+   - `AIRTABLE_TARGETS_BASE_ID` is optional and **no code uses it**: it records the id of
      the separate `Rural Pipeline` base; see [RURAL_PIPELINE.md](docs/RURAL_PIPELINE.md).
 3. The base already exists. To rebuild one from scratch, run these once, in order
    (each is safe to re-run; the enrichment scripts update State rows the first sync creates):
