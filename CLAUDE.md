@@ -73,6 +73,10 @@ When a change affects any of these, update it as part of the same commit:
   main base `AIRTABLE_BASE_ID` points to): how its two tables are synced from
   the main base's four target views, the Salesforce-staging role it plays, and
   the read-only-synced-field constraint on contact enrichment.
+- `docs/OPERATIONS.md` — the human-facing runbook: schedule, running by hand, every
+  base-health check and what to do about it, the prune and merge workflow,
+  troubleshooting, branches. Update it with any change to those; the README only
+  summarises and links here.
 - `docs/FIXES.md` — log of silent-failure bugs. Add an entry when fixing a bug that
   failed quietly rather than erroring.
 

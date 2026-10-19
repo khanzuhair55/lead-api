@@ -86,18 +86,11 @@ flowchart LR
 0 3 * * 1  cd "…/airo api" && ./run_shortlist_weekly.sh >> shortlist.log 2>&1
 ```
 
-- Cron calls `sync.py` and `run_shortlist_weekly.sh` at the repo root. Those two files
-  only forward to the real scripts in `scripts/`; they exist so the crontab never has
-  to change.
-- **Guardrails.** Every run is capped at 30 minutes, and every Airtable call has a
-  real timeout. A stalled run ends with a traceback in its log instead of hanging until
-  the next night (a normal sync takes about 4 minutes). Output is written line by
-  line, so the log always shows the last step reached.
-- **Running the sync by hand:** always `python sync.py >> sync.log 2>&1`. A bare run
-  leaves the log showing whatever failed last. If the log and the base disagree,
-  `sync_state.json` is the tiebreaker: it is written only when a run finishes.
-- Nothing automated ever pushes to GitHub. Push both branches yourself:
-  `git push origin main reports`.
+Cron calls the two forwarders at the repo root, which hand over to `scripts/`. Every
+run is capped at 30 minutes and every Airtable call has a real timeout. Run the sync by
+hand as `python sync.py >> sync.log 2>&1`. Nothing automated pushes to GitHub: push
+with `git push origin main reports`. Logs, guardrails, manual runs and how to tell
+whether a run finished: [OPERATIONS.md](docs/OPERATIONS.md#what-runs-and-when).
 
 ## The pipeline, stage by stage
 
@@ -114,29 +107,19 @@ night RCJ returned it. `--no-health-check` and `--no-full-state` skip the post-s
 steps.
 
 ### Base health — `check_base_health.py`
-Runs after every sync and writes `data/base-health.md`. Two tiers:
-- **ERROR** (exit 1): structural damage. A state code that isn't real or doesn't match
-  its row's name, an unexpected blank or shared match key, a table that collapsed,
-  `States` not at 51 rows.
-- **WARN**: drift. Null rates more than 5 points above baseline, row counts moving
-  more than 10%, stale records growing more than 10%, and any **duplicate award** (a
-  stale award that's an exact copy of a live one, meaning RCJ reissued its id).
-
-It also reports how long stale awards have been missing from RCJ (1–6, 7–29, 30+
-days). Absence from one pull proves nothing, because RCJ withdraws and republishes whole
-states. Checks never change the sync's exit status. The comparison point,
-`data/base-health-baseline.json`, changes only when you decide it should:
-`python scripts/check_base_health.py --update-baseline`. Never automate that, or the
-baseline absorbs the drift it exists to catch.
+Runs after every sync and writes `data/base-health.md`: **ERROR** for structural damage
+(bad state codes, broken or shared match keys, a collapsed table), **WARN** for drift
+(rising null rates, row-count swings, growing stale records, and any **duplicate
+award**, meaning RCJ reissued an id). It also tracks how long stale awards have been
+missing from RCJ. The comparison baseline changes only when you decide:
+`--update-baseline`. Every check and what to do about it:
+[OPERATIONS.md](docs/OPERATIONS.md#base-health).
 
 ### Cleanup tools (run by hand, review before applying)
-- `scripts/prune_awards.py` deletes awards RCJ has reissued under a new id: only an
-  exact copy (same name, amount, state, fiscal year and description) of the single live
-  award it duplicates, never on absence. `--generate` writes a dated plan to
-  `data/audit/`, a plain run is a dry run, and `--apply` deletes after writing a backup.
-  Ask before applying.
-- `scripts/merge_orgs.py` applies a reviewed Orgs merge plan, moving `orgKeys` first.
-  It is a dry run by default; `--apply` writes, with a backup.
+`scripts/prune_awards.py` deletes awards RCJ reissued under a new id (exact copies of a
+live award only, never on absence). `scripts/merge_orgs.py` merges duplicate Org
+records. Both are dry runs until `--apply`, write a backup to `data/audit/` first, and
+need a yes before applying. Workflow: [OPERATIONS.md](docs/OPERATIONS.md#cleanup-pruning-awards-and-merging-orgs).
 
 ### BD shortlisting — `shortlist_leads.py`
 Scores on what each org's awards fund (`activityType` and keywords in the award
@@ -184,24 +167,12 @@ exports the tables behind the [digest page](https://claude.ai/artifact/7EiSA4JEe
 
 ## Troubleshooting
 
-- **Sync stops at `[0/5] Checking schema`.** A field was renamed in the Airtable UI.
-  Nothing has been written. The message names the field and lists the table's live
-  fields; update the record builder and `WRITTEN_FIELDS` in `scripts/sync.py` together.
-  Run `python scripts/shortlist_leads.py --dry-run` too, since a rename breaks it as well.
-- **Sync stops at `Match-key check failed`.** Two records claim the same key (usually
-  two Orgs with the same `orgKeys` line). Decide which survives, move the other's keys
-  onto it and delete it. It's a BD decision, so nothing merges automatically.
-- **RCJ returns 403.** Look at the body. An HTML nginx page means the edge blocked the
-  request's User-Agent; `sync.py` sends its own, and any new RCJ client must too. JSON
-  `{"error":"Invalid or revoked API key."}` is a real key problem.
-- **A day is missing from `sync.log`** (or from the digest's nightly runs). The sync
-  probably hung or crashed. Check `ps -axo pid,etime,command | grep sync.py`.
-  Since 2026-10-13 a hang ends itself after 30 minutes with a traceback.
-- **Seeing what's new in Airtable:** Awards and Orgs have `added last 7 days` /
-  `added in last 14 days` views on `dateAdded` (see [SCHEMA.md](docs/SCHEMA.md)).
-
-The stories behind these, and every other silent failure fixed so far, are in
-[FIXES.md](docs/FIXES.md).
+Runbook in [OPERATIONS.md](docs/OPERATIONS.md#troubleshooting): the sync stopping at
+`Checking schema` (a field renamed in Airtable) or `Match-key check failed` (two
+records claiming one key), RCJ returning 403, and a day missing from `sync.log` (check
+`ps` for a hung sync). To see what's new in Airtable, use the `added last 7 days` /
+`added in last 14 days` views on Awards and Orgs ([SCHEMA.md](docs/SCHEMA.md)). The
+story behind each silent failure fixed so far is in [FIXES.md](docs/FIXES.md).
 
 ## Repo layout
 
@@ -258,6 +229,7 @@ working timeouts, the only way to build one) · `run_guard.py` (30-minute cap) �
   scoring lives in the shortlist instead.
 
 ## Docs
+- [OPERATIONS.md](docs/OPERATIONS.md): running and repairing the pipeline: schedule, health checks, cleanups, troubleshooting
 - [FIXES.md](docs/FIXES.md): silent-failure bugs, what broke and how it was fixed
 - [SCHEMA.md](docs/SCHEMA.md): the live Airtable schema, field by field
 - [SHORTLISTING.md](docs/SHORTLISTING.md): BD scoring, tuning knobs, data quirks
