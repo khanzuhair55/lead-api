@@ -4,139 +4,118 @@ Written by `digest.py` after each Monday shortlist run, from the git history of
 `data/base-health.md` and `data/leads-shortlist.md`. No API calls, so every
 number here is something one of those reports recorded at the time.
 
-**As of:** 2026-11-09 (latest nightly health report)
+**As of:** 2026-11-16 (latest nightly health report)
 
-## Last week (2026-11-02 → 2026-11-09)
+## Last week (2026-11-09 → 2026-11-16)
 
 **Nightly runs:** 7 of 7 reported (WARN 7). Missed: none.
+
+**Base** (compared with 2026-11-09):
+
+| table | rows |
+|---|---|
+| Awards | 6106 → 7173 (+1067, +17%) |
+| Orgs | 3626 → 4201 (+575, +16%) |
+| Opportunities | 483 → 497 (+14, +3%) |
+| Events | 565 → 574 (+9, +2%) |
+
+Stale awards 47.3% → 45.5% (-1.8pp); stale orgs 29.3% → 27.0% (-2.4pp); empty `activityType` 23.3% → 32.6% (+9.3pp).
+
+**Shortlist:** 1988 → 2167 Orgs. Runs: 2026-11-16 +185/-6.
+
+185 new; by state: MD 51, WV 25, NE 21, ND 18, TN 15, ID 12, AL 9, NC 9.
+
+| top new | state | score |
+|---|---|---|
+| Community Health IT | ND | 120.6 |
+| Marshall University Research Corporation | WV | 104.8 |
+| Valley Health Systems | WV | 104 |
+| Rainelle Medical Center | WV | 102.9 |
+| West Virginia School of Osteopathic Medicine (WVSOM) and Vandalia Health | WV | 88.3 |
+| Clair Community Health Clinic | AL | 80.7 |
+| Nebraska High Value Network | NE | 80.1 |
+| CHI St. Mary’s | NE | 78.4 |
+| CHI Health Schuyler | NE | 78.3 |
+| Regional West Medical Center | NE | 78.3 |
+
+6 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
+
+## Last 2 weeks (2026-11-02 → 2026-11-16)
+
+**Nightly runs:** 14 of 14 reported (WARN 14). Missed: none.
 
 **Base** (compared with 2026-11-02):
 
 | table | rows |
 |---|---|
-| Awards | 4840 → 6106 (+1266, +26%) |
-| Orgs | 2974 → 3626 (+652, +22%) |
-| Opportunities | 479 → 483 (+4, +1%) |
-| Events | 533 → 565 (+32, +6%) |
+| Awards | 4840 → 7173 (+2333, +48%) |
+| Orgs | 2974 → 4201 (+1227, +41%) |
+| Opportunities | 479 → 497 (+18, +4%) |
+| Events | 533 → 574 (+41, +8%) |
 
-Stale awards 43.7% → 47.3% (+3.7pp); stale orgs 28.4% → 29.3% (+1.0pp); empty `activityType` 15.0% → 23.3% (+8.4pp).
+Stale awards 43.7% → 45.5% (+1.9pp); stale orgs 28.4% → 27.0% (-1.4pp); empty `activityType` 15.0% → 32.6% (+17.7pp).
 
-**Shortlist:** 1459 → 1988 Orgs. Runs: 2026-11-09 +530/-1.
+**Shortlist:** 1459 → 2167 Orgs. Runs: 2026-11-09 +530/-1, 2026-11-16 +185/-6.
 
-530 new; by state: TX 219, NV 88, MI 67, MD 37, MO 36, WV 24, WA 15, OK 11.
-
-| top new | state | score |
-|---|---|---|
-| Minnie Hamilton Health System (under Vandalia Health) | WV | 127.8 |
-| Cabell Huntington Hospital Foundation (under Marshall Health Network) | WV | 115.2 |
-| Potomac Highlands Guild | WV | 111.1 |
-| Box Butte General Hospital | NE | 108.6 |
-| West Virginia School of Osteopathic Medicine | WV | 106.3 |
-| Charleston Area Medical Center (under Vandalia Health) | WV | 99.2 |
-| Broaddus Hospital (under Vandalia Health) | WV | 99.1 |
-| Spotted Owl | WV | 95.6 |
-| West Virginia United Health System | WV | 92 |
-| IBM | WV | 88.5 |
-
-1 dropped: Seminole Hospital District of Gaines County, Texas.
-
-## Last 2 weeks (2026-10-26 → 2026-11-09)
-
-**Nightly runs:** 11 of 14 reported (WARN 11). Missed: 2026-10-27, 2026-10-28, 2026-10-29.
-
-A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
-
-**Base** (compared with 2026-10-26):
-
-| table | rows |
-|---|---|
-| Awards | 4749 → 6106 (+1357, +29%) |
-| Orgs | 2943 → 3626 (+683, +23%) |
-| Opportunities | 471 → 483 (+12, +3%) |
-| Events | 521 → 565 (+44, +8%) |
-
-Stale awards 41.0% → 47.3% (+6.4pp); stale orgs 25.6% → 29.3% (+3.7pp); empty `activityType` 15.0% → 23.3% (+8.3pp).
-
-**Shortlist:** 1436 → 1988 Orgs. Runs: 2026-11-02 +24/-1, 2026-11-09 +530/-1.
-
-554 new; by state: TX 223, NV 88, MI 67, MD 37, MO 37, WV 25, WA 15, OK 11.
+715 new; by state: TX 219, NV 88, MD 88, MI 67, WV 49, MO 37, NE 28, ND 18.
 
 | top new | state | score |
 |---|---|---|
 | Minnie Hamilton Health System (under Vandalia Health) | WV | 127.8 |
+| West Virginia United Health System | WV | 124 |
+| Community Health IT | ND | 120.6 |
 | Cabell Huntington Hospital Foundation (under Marshall Health Network) | WV | 115.2 |
 | Potomac Highlands Guild | WV | 111.1 |
 | Box Butte General Hospital | NE | 108.6 |
 | West Virginia School of Osteopathic Medicine | WV | 106.3 |
-| Charleston Area Medical Center (under Vandalia Health) | WV | 99.2 |
-| Broaddus Hospital (under Vandalia Health) | WV | 99.1 |
-| Spotted Owl | WV | 95.6 |
-| West Virginia United Health System | WV | 92 |
-| IBM | WV | 88.5 |
+| Marshall University Research Corporation | WV | 104.8 |
+| Valley Health Systems | WV | 104 |
+| Rainelle Medical Center | WV | 102.9 |
 
-2 dropped: Palo Pinto County Hospital District; Seminole Hospital District of Gaines County, Texas.
+7 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Seminole Hospital District of Gaines County, Texas; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
 
-## Last 4 weeks (2026-10-12 → 2026-11-09)
+## Last 4 weeks (2026-10-19 → 2026-11-16)
 
-**Nightly runs:** 25 of 28 reported (OK 3, WARN 22). Missed: 2026-10-27, 2026-10-28, 2026-10-29.
+**Nightly runs:** 25 of 28 reported (OK 2, WARN 23). Missed: 2026-10-27, 2026-10-28, 2026-10-29.
 
 A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
 
-**Base** (compared with 2026-10-12):
+**Base** (compared with 2026-10-19):
 
 | table | rows |
 |---|---|
-| Awards | 5227 → 6106 (+879, +17%) |
-| Orgs | 2600 → 3626 (+1026, +39%) |
-| Opportunities | 443 → 483 (+40, +9%) |
-| Events | 480 → 565 (+85, +18%) |
+| Awards | 4459 → 7173 (+2714, +61%) |
+| Orgs | 2771 → 4201 (+1430, +52%) |
+| Opportunities | 459 → 497 (+38, +8%) |
+| Events | 508 → 574 (+66, +13%) |
 
-Stale awards 55.0% → 47.3% (-7.7pp); stale orgs 29.4% → 29.3% (-0.1pp); empty `activityType` 33.1% → 23.3% (-9.8pp).
+Stale awards 40.7% → 45.5% (+4.8pp); stale orgs 26.2% → 27.0% (+0.8pp); empty `activityType` 16.0% → 32.6% (+16.6pp).
 
-**Shortlist:** 1214 → 1988 Orgs. Runs: 2026-10-19 +136/-0, 2026-10-19 +0/-42, 2026-10-26 +130/-0, 2026-11-02 +24/-1, 2026-11-09 +530/-1.
+**Shortlist:** 1310 → 2167 Orgs. Runs: 2026-10-26 +130/-0, 2026-11-02 +24/-1, 2026-11-09 +530/-1, 2026-11-16 +185/-6.
 
-815 new; by state: TX 304, NV 99, CA 89, MI 73, MD 44, MO 38, WV 28, OK 24.
+869 new; by state: TX 226, MD 95, CA 90, NV 88, MI 72, WV 52, MO 38, NE 28.
 
 | top new | state | score |
 |---|---|---|
 | Minnie Hamilton Health System (under Vandalia Health) | WV | 127.8 |
 | West Virginia United (WVU) Health System | WV | 124.2 |
+| West Virginia United Health System | WV | 124 |
+| Community Health IT | ND | 120.6 |
 | Cabell Huntington Hospital Foundation (under Marshall Health Network) | WV | 115.2 |
 | Potomac Highlands Guild | WV | 111.1 |
 | Box Butte General Hospital | NE | 108.6 |
 | West Virginia School of Osteopathic Medicine | WV | 106.3 |
-| Charleston Area Medical Center (under Vandalia Health) | WV | 99.2 |
-| Broaddus Hospital (under Vandalia Health) | WV | 99.1 |
-| Monongahela Valley Association of Health Centers | WV | 96.1 |
-| Spotted Owl | WV | 95.6 |
+| Marshall University Research Corporation | WV | 104.8 |
+| Valley Health Systems | WV | 104 |
 
-41 dropped: 15 selected CAHs; 24 Alaska-based entities and organizations (see linked award notice); 32 projects (community organizations selected via RHTP); 85 Rhode Island Primary Care Practices; 85 Rhode Island primary care practices; 85 primary care practices; 85 primary care practices (names in linked list per document); 85 primary care practices (not individually specified); 85 primary care practices (see awarded list); 85 primary care practices (see awarded practices list linked in document); 85 primary care practices (see linked list of awarded practices); 85 primary care practices in Rhode Island; 87 rural Georgia hospitals; Alabama EMS Treat-in-Place Pilot Program; CREOKS Mental Health Services, Inc. DBA CREOKS Health Services, Inc. … and 26 more.
-
-**Changes** (excluding nightly and weekly automation):
-
-- 2026-10-19 `88dd8eb` Add docs/OPERATIONS.md and point the README's operations sections at it
-- 2026-10-19 `2160eed` Correct .env.example: AIRTABLE_TARGETS_BASE_ID is unused
-- 2026-10-19 `a91fca8` Rewrite README around the end-to-end pipeline
-- 2026-10-19 `aa8649c` Add root forwarders for the two scripts cron calls
-- 2026-10-19 `dc3c152` Organise the repo into scripts/, docs/ and data subfolders
-- 2026-10-19 `068c723` Keep the reports branch to report files only
-- 2026-10-19 `a1358f4` Close out the RCJ drift review with what was actually done
-- 2026-10-19 `383993b` Commit generated reports to a separate `reports` branch, not main
-- 2026-10-19 `9da19da` Track how long stale awards have been gone, and check nightly for duplicates
-- 2026-10-19 `719ce4b` Prune 1195 superseded award copies and re-record the health baseline
-- 2026-10-19 `531e2f2` Add exact-match award prune, shortlist duplicate guard, and weekly digest
-- 2026-10-13 `a9f7e86` Push 65 Michigan RHC outreach targets to Salesforce as Leads
-- 2026-10-13 `a0e5bec` Record one-off FL Orgs push to Salesforce outside the sfready gate
-- 2026-10-13 `2f6b1e5` Add export of all 210 Michigan RHC targets from Facilities
-- 2026-10-13 `1c58312` Document Facilities.orgType rename and MI RHC bulk Target
-- 2026-10-13 `e3c0240` Fix silent no-op Airtable timeout that hung the nightly sync for 8.5h
+12 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Hope Christian Health Center; La Red Health Center; Palo Pinto County Hospital District; Seminole Hospital District of Gaines County, Texas; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair; West Virginia Primary Care Association; West Virginia University.
 
 ## Current warnings
 
-- row counts: Awards: 4459 → 6106 (+37%)
-- row counts: Events: 508 → 565 (+11%)
-- row counts: Orgs: 2771 → 3626 (+31%)
-- null rates: Awards.activityType: 16.01% → 23.32% empty (+7.3pp) — 1424 of 6106 rows
-- stale drift: Awards: 2889 of 6106 rows (47.31%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
-- stale drift: Orgs: 1063 of 3626 rows (29.32%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
-- duplicate awards: 3 stale awards are exact copies of a live one (RCJ reissued their ids): DE 2, KS 1 — review `prune_awards.py --generate`, then --apply
+- row counts: Awards: 4459 → 7173 (+61%)
+- row counts: Events: 508 → 574 (+13%)
+- row counts: Orgs: 2771 → 4201 (+52%)
+- null rates: Awards.activityType: 16.01% → 32.62% empty (+16.6pp) — 2340 of 7173 rows
+- stale drift: Awards: 3265 of 7173 rows (45.52%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
+- stale drift: Orgs: 1133 of 4201 rows (26.97%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
+- duplicate awards: 60 stale awards are exact copies of a live one (RCJ reissued their ids): WV 57, DE 2, KS 1 — review `prune_awards.py --generate`, then --apply
