@@ -329,6 +329,11 @@ that got all the way through.
   unchanged. **The base-health baseline was re-recorded right after**, from a full sync
   so stale counts are included. Expect RCJ to keep reissuing ids: re-run
   `--generate` and review when the stale numbers in `data/base-health.md` climb again.
+  **Applied 2026-11-17: 60 records deleted** (WV 57, DE 2, KS 1; all one-for-one onto
+  60 distinct live awards, 60/60 titles matching), clearing the nightly "duplicate
+  awards" WARN; Awards 7180 → 7120. Plan `data/audit/award-prune-plan-2026-11-17.json`,
+  backup `data/audit/award-prune-backup-20261117-091256.json`. Verified after: zero
+  deleted ids present, all 60 live counterparts present. Baseline not re-recorded.
   **Verified holding after the 2026-09-01 sync**: zero pruned ids present again, zero
   duplicate upstream ids in the base. Three Alaska `(awardeeName, federalAmount)` pairs
   do appear more than once — Girdwood Health Clinic 3×$100k, Arctic Slope Native

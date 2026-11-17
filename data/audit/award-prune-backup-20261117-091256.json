@@ -1,0 +1,729 @@
+{
+  "created": "2026-11-17T09:12:56.747464",
+  "plan": "award-prune-plan-2026-11-17.json",
+  "deleted": [
+    {
+      "id": "recvLK3DgnH3wVOnE",
+      "createdTime": "2026-10-17T07:00:40.000Z",
+      "fields": {
+        "federalAmount": 1290000,
+        "awardeeName": "Henrietta Johnson Medical Center",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2026-2030",
+        "programDescription": "Henrietta Johnson Medical Center will use its funding to expand its care team and enhance chronic disease management and patient access. The award will support population health and data tools, cybersecurity, technology to support care delivery and remote patient monitoring, with a focus on underserved populations.",
+        "id": "66cb8d14-d389-41ab-aa17-631c097e1b2d",
+        "state": "DE"
+      }
+    },
+    {
+      "id": "recnRVkppi8eeXHKv",
+      "createdTime": "2026-10-17T07:00:40.000Z",
+      "fields": {
+        "federalAmount": 11300000,
+        "awardeeName": "Westside Family Healthcare",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2026-2030",
+        "programDescription": "Westside will use its funding to modernize its clinical and operational infrastructure. The award will support implementation of the Epic electronic medical record system, expanded care coordination, population health and chronic disease technology, cybersecurity and workforce needs. Funding will also support two mobile health units and a passenger van to help serve rural and agricultural communities.",
+        "id": "214e076d-0e46-4f54-bac4-2db457ca5bb0",
+        "state": "DE"
+      }
+    },
+    {
+      "id": "reclaONwyDh7rHLFe",
+      "createdTime": "2026-10-22T07:01:56.000Z",
+      "fields": {
+        "federalAmount": 544502,
+        "awardeeName": "AllWays Community Health Center",
+        "activityType": "HEALTH_INFORMATION_TECHNOLOGY",
+        "fiscalYear": "2025",
+        "programDescription": "Reduces missed appointments and strengthens referral coordination across care services.",
+        "id": "77b237ce-12de-4343-85ff-7cd1f52b2ee5",
+        "state": "KS"
+      }
+    },
+    {
+      "id": "recbVsqlI1IxZG8bY",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "22nd Century Tech",
+        "fiscalYear": "2026",
+        "programDescription": "Workforce Catalyst Program (Initiative: Health To Prosperity (HTP))",
+        "id": "0d678ec3-25f5-4740-be55-64b24ee78a20",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recn7EHUodHOwSreN",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 2399990,
+        "awardeeName": "ASCEND (under WVU Research Corporation)",
+        "fiscalYear": "2026",
+        "programDescription": "Recruitment & Relocation Efforts (Initiative: Mountain State Care Force (MSCF))",
+        "id": "74a6ed54-7b45-4e39-89e6-7c06959cd7eb",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recB1NVXypTGAaSBV",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 400000,
+        "awardeeName": "American College of Lifestyle Medicine",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Upskilling (Initiative: Mountain State Care Force (MSCF))",
+        "id": "1792918f-d91a-438e-bdbd-ae6db374d09a",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recOfzptWNrmCVQy6",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 1500000,
+        "awardeeName": "Ascension Recovery Services",
+        "fiscalYear": "2026",
+        "programDescription": "Restoring West Virginia’s Workforce through Health-to-Work (Initiative: Health To Prosperity (HTP))",
+        "id": "49d4cf6c-7c38-4278-b4e7-46b39be79122",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recAsiuJ4Fz8cxOaC",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 1500000,
+        "awardeeName": "Bowling Business",
+        "fiscalYear": "2026",
+        "programDescription": "Implementation Support for Value-Based Care Participation (Initiative: SmartCare Catalyst (SCC))",
+        "id": "8cf708d3-6515-49da-9c2e-75f021bf6b27",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "rec07erO0kbhbkYZq",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Broaddus Hospital (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "4f86506b-659b-4ba2-8b13-5e095adbcf89",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recSXTlr8fQUbP3ge",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 1693946,
+        "awardeeName": "CAMC (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Graduate Medical Education & Training Capacity (Initiative: Mountain State Care Force (MSCF))",
+        "id": "8fa7c19d-4a79-4f86-936c-3891210593bb",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recaD19o78dTxfhQl",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "CAMC (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Upskilling (Initiative: Mountain State Care Force (MSCF))",
+        "id": "2dc37698-f34d-4427-81a4-e2743a5406b5",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recdV4BiyqlvmnNkH",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 1736320,
+        "awardeeName": "CAMC (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Restoring West Virginia’s Workforce through Health-to-Work Programs for Chronic Conditions (Initiative: Health To Prosperity (HTP))",
+        "id": "5e3a918d-26e4-46ea-b033-f0209843f98d",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recGbIlRRHnrONIqo",
+      "createdTime": "2026-11-10T08:02:10.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "CHANGE",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "1a7e9cfb-02d3-46ae-874c-fb150e581adb",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "receZ71hQwm3jzL4D",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 612000,
+        "awardeeName": "Cabell Huntington Hospital Foundation (under Marshall Health Network)",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding Worksite Clinics for On-the-Job Support (Initiative: Health To Prosperity (HTP))",
+        "id": "1ec1773b-9dff-439e-a25f-bcf8af427264",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "reccVPpVM1mWdyeWt",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1497999,
+        "awardeeName": "CaringWire (MountainConnect)",
+        "fiscalYear": "2026",
+        "programDescription": "Regional Hubs and Mobility Coordinators (Initiative: Rural Health Link (RHL))",
+        "id": "0fb4c84d-8973-4759-b7a9-17c62edf2b38",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recAl6Pg582lsCbZT",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1945599,
+        "awardeeName": "Cartwheel Health Services",
+        "fiscalYear": "2026",
+        "programDescription": "Hub & Spoke Model Care Delivery (Initiative: Connected Care Grid (CCG))",
+        "id": "18deeedf-1ccf-410a-830f-153de2c52a0a",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recELABia2jhU3TAD",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 612000,
+        "awardeeName": "Charleston Area Medical Center (CAMC) (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding Worksite Clinics for On-the-Job Support (Initiative: Health To Prosperity (HTP))",
+        "id": "d394dd86-425c-45a5-a20b-2fdc9e57a12d",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recNJG0pF09F8lC86",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 92736,
+        "awardeeName": "Community Care of West Virginia",
+        "fiscalYear": "2026",
+        "programDescription": "Bring Providers Online – Telehealth Upgrades (Initiative: Connected Care Grid (CCG))",
+        "id": "67678597-40b6-46c9-94d2-248f43e979e7",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recR4lWbqSxHf2fAs",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 354364,
+        "awardeeName": "Community Care of West Virginia",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Healthcare Apprenticeships (Initiative: Mountain State Care Force (MSCF))",
+        "id": "cea63411-fbb0-42cd-a6be-e5ff8e5815c5",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recpcMyOXGf2jd4t9",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 574082,
+        "awardeeName": "Community Care of West Virginia",
+        "fiscalYear": "2026",
+        "programDescription": "Equip Hub & Spoke Mobile Units (Initiative: Connected Care Grid (CCG))",
+        "id": "ab4728b7-9388-4919-8100-bc1f18f09111",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recyB9QghdCCpwnCR",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 82432,
+        "awardeeName": "Community Care of West Virginia",
+        "fiscalYear": "2026",
+        "programDescription": "Career Ladder Advancement Programs (Initiative: Mountain State Care Force (MSCF))",
+        "id": "a7c4dd0b-c186-42e7-a35a-55ec98cc5f61",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recd0J5ADMbfPXHnM",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 3200000,
+        "awardeeName": "Department of Environmental Protection",
+        "fiscalYear": "2026",
+        "programDescription": "Water Is Medicine (Initiative: Personal Health Accelerator (PHA))",
+        "id": "5ad87513-47f5-4976-b175-b7cb90d478c3",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recTNIoHESf8Ra4z7",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 714531,
+        "awardeeName": "Grant Town Emergency Medical Services",
+        "fiscalYear": "2026",
+        "programDescription": "Vehicle Acquisition and Service Operations (Initiative: Rural Health Link (RHL))",
+        "id": "f6227d1a-95bf-4e62-87d3-a29fce5a46ba",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recTi9E8GMnVGzFE0",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 495775,
+        "awardeeName": "HealthCorps",
+        "fiscalYear": "2026",
+        "programDescription": "Early Outreach & Exposure to Healthcare Career (Initiative: Mountain State Care Force (MSCF))",
+        "id": "5484f15d-1ae6-42aa-8fa7-3168817a951a",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recmaSRcmLEOL3RQb",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1000000,
+        "awardeeName": "Hospice of Huntington",
+        "fiscalYear": "2026",
+        "programDescription": "Program of All-Inclusive Care for the Elderly (PACE)-Aligned Care Models (Initiative: SmartCare Catalyst (SCC))",
+        "id": "7c916b46-65dc-4330-944f-98290e70d78f",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recn9BvNSyX0HhqhD",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 6623398,
+        "awardeeName": "IBM",
+        "fiscalYear": "2026",
+        "programDescription": "Data Spine Enterprise Architecture (Initiative: Connected Care Grid (CCG))",
+        "id": "d6c53b86-a062-426b-8ca3-4cc464e9727b",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "reciqjv7eTvTcfWOz",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 649340,
+        "awardeeName": "Kesher-A-Kesher",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Healthcare Apprenticeships (Initiative: Mountain State Care Force (MSCF))",
+        "id": "f7bd0245-9ce0-4072-bc83-6179d0b6edb6",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recnpWZYP6Aiyr57j",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1704771,
+        "awardeeName": "Minnie Hamilton Health System (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Equip Hub & Spoke Mobile Units (Initiative: Connected Care Grid (CCG))",
+        "id": "4946af44-4cc0-433e-bc73-83f4b55f1b7e",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recreDvIKfPGBHoWG",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 2363000,
+        "awardeeName": "Minnie Hamilton Health System (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "7e15d2b6-56c7-4d0d-8c6c-3591a5bb4758",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recScA1QzhQXkSpfS",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 363000,
+        "awardeeName": "Mon Health Marion Neighborhood Hospital (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "a53fd324-0b66-44df-89e0-2affb5e6da9b",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recXPIScVQN89t4Yv",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Monongahela Valley Association of Health Centers",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "4d0a5fc0-1651-4f92-8408-82edceb30927",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recSRY0pC8utt2ngw",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 990000,
+        "awardeeName": "My3Tech",
+        "fiscalYear": "2026",
+        "programDescription": "Rural Mobility Technology Platform (Initiative: Rural Health Link (RHL))",
+        "id": "5180c558-fc90-4e17-9451-b8e4ed0efa37",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recFQDTEQZDlqkzpL",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 363000,
+        "awardeeName": "Plateau Medical Center (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "36e1cfd4-38ce-4634-960d-8102632c81ab",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "reczmOf2jFMo1e9oU",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 203275,
+        "awardeeName": "Pleasant Valley Hospital Foundation (under Rivers Health Foundation)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "86be6717-c118-450c-bb77-d31898410f3b",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recT4VbYst1cH29Ni",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Potomac Highlands Guild",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "a5f96938-0ab7-4317-813c-99fc9317abbd",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "reciIAZJpuzPzOhJF",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 440000,
+        "awardeeName": "Prestera Health Services",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "bb0dbfba-e84c-4950-bbf3-8b7fa8bee625",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recziMGsOxxTuTkCz",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 363000,
+        "awardeeName": "Preston Memorial Hospital (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "d5a8d40f-8f92-4eee-83c1-28e573f83695",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recKoRLpYdg8hBoXU",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 357235.68,
+        "awardeeName": "Rainelle Medical Center",
+        "fiscalYear": "2026",
+        "programDescription": "Outpatient - Remote Patient Monitoring (Initiative: Connected Care Grid (CCG))",
+        "id": "d12ccad5-91e1-46a8-a734-f8cb6e50f722",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "rec6RdHLUFx9mnP6E",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 497809,
+        "awardeeName": "Seneca Health Services",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "964e9ccd-61cf-4c3a-b99a-79a17344aec5",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recgHMkZ5uiBCHg88",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1174000,
+        "awardeeName": "Spotted Owl",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding Worksite Clinics for On-the-Job Support (Initiative: Health To Prosperity (HTP))",
+        "id": "adbfa61f-5235-49cd-8cb8-74a1031c2006",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recJJ84GBCTGhP8LO",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 363000,
+        "awardeeName": "Stonewall Jackson Memorial (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "20304cd5-7ae1-48a3-b56d-cd3a67307ff5",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recOpeirPJM6xYkZ2",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 1270000,
+        "awardeeName": "Unite Us",
+        "fiscalYear": "2026",
+        "programDescription": "Integration Wellness (Closed Loop Referrals) (Initiative: Personal Health Accelerator (PHA))",
+        "id": "f103a3dd-9dad-4693-bc11-f017fefe7645",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recVwGPGBwnFur2vk",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 500000,
+        "awardeeName": "Valley Health Systems",
+        "fiscalYear": "2026",
+        "programDescription": "Outpatient - Remote Patient Monitoring (Initiative: Connected Care Grid (CCG))",
+        "id": "01e9cf39-6df9-4095-8acf-3e1bb8e6a635",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recm1WaYhZ6Gkxiik",
+      "createdTime": "2026-11-10T08:02:11.000Z",
+      "fields": {
+        "federalAmount": 2474487,
+        "awardeeName": "Valley Health Systems",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "6de35fbf-694b-41da-a720-7824dd362ada",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recKKrUY4AF3pJLMf",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 900000,
+        "awardeeName": "Vandalia Health",
+        "fiscalYear": "2026",
+        "programDescription": "Rotational Staffing (Initiative: Mountain State Care Force (MSCF))",
+        "id": "cd29498c-676e-48fa-a9ea-ec9191fe318e",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recOoQhvSDSrHyRR8",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 2295885,
+        "awardeeName": "VeeOne Health",
+        "fiscalYear": "2026",
+        "programDescription": "Hub & Spoke Model Care Delivery (Initiative: Connected Care Grid (CCG))",
+        "id": "f3de106a-65d3-4a02-b781-5e2817f3d3bd",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recQyHTMB24HM6IF4",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 1339077,
+        "awardeeName": "WVU Cancer Institute (under WVU Health System)",
+        "fiscalYear": "2026",
+        "programDescription": "Equip Hub & Spoke Mobile Units (Initiative: Connected Care Grid (CCG))",
+        "id": "8fe13009-a81b-48e0-84fb-fcedebee2daf",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recEvYAyGe4qP1b2V",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 2000026,
+        "awardeeName": "WVU Eye Institute (under WVU Hospitals)",
+        "fiscalYear": "2026",
+        "programDescription": "Hub & Spoke Model Care Delivery (Initiative: Connected Care Grid (CCG))",
+        "id": "38abee23-b53d-4279-b313-cfb2eb4cdfa6",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "rec4NZn38u5jWPfVX",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 291403,
+        "awardeeName": "WVU Hospitals Center for Nursing Education (under WVU)",
+        "fiscalYear": "2026",
+        "programDescription": "Career Ladder Advancement Programs (Initiative: Mountain State Care Force (MSCF))",
+        "id": "ae2bda61-ea79-42ea-8958-feda840fb8e9",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recdAtWNpkU14FIcp",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 363000,
+        "awardeeName": "Webster Memorial Hospital (under Vandalia Health)",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "36d4bf4a-be96-48d9-a6ac-12fb25801cf4",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recNlCwt0GoQGR1k3",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 300000,
+        "awardeeName": "West Virginia Department of Health Facilities",
+        "fiscalYear": "2026",
+        "programDescription": "Public Education and Clinical Recruitment (Initiative: Mountain State Care Force (MSCF))",
+        "id": "7a0bfc12-46f2-43d1-9423-c04b64db43a0",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recTcSlvxSrxKWlOc",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 855400,
+        "awardeeName": "West Virginia Health Information Network",
+        "fiscalYear": "2026",
+        "programDescription": "Expanding Health Information Exchange (Initiative: Connected Care Grid (CCG))",
+        "id": "044c52e4-19aa-45f2-ae85-7edb70efd740",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recr8FI8O0sasfcI4",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 1000000,
+        "awardeeName": "West Virginia Higher Education Policy Commission",
+        "fiscalYear": "2026",
+        "programDescription": "Early Outreach & Exposure to Healthcare Career (Initiative: Mountain State Care Force (MSCF))",
+        "id": "211f8eed-e1b8-48c1-b4e3-04115f7b5aae",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "rec6OkEVcbHEWWLkD",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 18800000,
+        "awardeeName": "West Virginia Jobs Investment Trust",
+        "fiscalYear": "2026",
+        "programDescription": "Administrator of Incubation and Accelerator Programs (Initiative: HealthTech Appalachia (HTA))",
+        "id": "2c2c3817-7aa9-4839-8080-cabfe5dc9265",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recuTeMcWNQ0x2rq1",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 1897109,
+        "awardeeName": "West Virginia Primary Care Association",
+        "fiscalYear": "2026",
+        "programDescription": "Provider Productivity Support Fund (Initiative: SmartCare Catalyst (SCC))",
+        "id": "fb2f00ee-e87b-4fe3-a0a2-41083f85549c",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recwjNj3QacQuZbPQ",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 1903835,
+        "awardeeName": "West Virginia Public Transit Association",
+        "fiscalYear": "2026",
+        "programDescription": "Vehicle Acquisition and Service Operations (Initiative: Rural Health Link (RHL))",
+        "id": "62a812da-a07e-4e69-8e5c-e020b114857b",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "reccfDJU0B9MiYfKF",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 3999993,
+        "awardeeName": "West Virginia School of Osteopathic Medicine",
+        "fiscalYear": "2026",
+        "programDescription": "Birthing Center (Initiative: SmartCare Catalyst (SCC))",
+        "id": "de0a5822-14c4-410b-a942-37239736cdde",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "rec3UIoXwnnh6DbGS",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 899952,
+        "awardeeName": "West Virginia United Health System",
+        "fiscalYear": "2026",
+        "programDescription": "Pools (Initiative: Mountain State Care Force (MSCF))",
+        "id": "f67d77d7-dc43-4d3c-b8b4-9a709d54ff10",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recrBGxiCXZXg2gvn",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 2551145,
+        "awardeeName": "West Virginia United Health System",
+        "fiscalYear": "2026",
+        "programDescription": "Outpatient - Remote Patient Monitoring (Initiative: Connected Care Grid (CCG))",
+        "id": "00e65417-ba23-4286-a314-c88fcac7defc",
+        "state": "WV"
+      }
+    },
+    {
+      "id": "recHO1lprKABBiICb",
+      "createdTime": "2026-11-10T08:02:12.000Z",
+      "fields": {
+        "federalAmount": 250000,
+        "awardeeName": "Williamson Health & Wellness Center",
+        "fiscalYear": "2026",
+        "programDescription": "Programs for Substance Use Disorder (Initiative: Health To Prosperity (HTP))",
+        "id": "81806e26-60bb-415c-95a2-b38d8427176f",
+        "state": "WV"
+      }
+    }
+  ]
+}
