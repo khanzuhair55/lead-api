@@ -93,6 +93,10 @@ SEGMENTS = {
         "lead_fields": _CORE_LEAD_FIELDS,
         "description_parts": [
             ("Org type", "orgType"),
+            # Code-owned shortlist lane(s): "RPM", "Fire/EMS" or both (2026-11-17).
+            # Kept current on decided rows too, so a Target fire department still
+            # reads "Lane: Fire/EMS" in Salesforce.
+            ("Lane", "BD Lanes"),
             (None, "BD Shortlist Notes"),
         ],
     },

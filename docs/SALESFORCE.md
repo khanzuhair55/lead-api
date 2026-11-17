@@ -163,7 +163,7 @@ deliberate pacing, not a limitation to fix by enabling everything.
 |---------|---------|-------------|-------|-------|-------|
 | `sorhs` | **yes** | 51 | 51 | 51 | live in Salesforce — 51 Leads, 47 with a real person name |
 | `srhas` | **yes** | 39 | 39 | 27 | live since 2026-09-19 — **34 Leads, not 39**: 5 rows skipped as SORHS duplicates (below); 32 with a real person name |
-| `orgs` | no | 420 | 13 rows with Email or Phone | | gated on `sfready` — 9 ticked as of 2026-10-01; enrichment in progress. **25 FL Leads already pushed outside the gate** (below) |
+| `orgs` | no | 420 | 13 rows with Email or Phone | | gated on `sfready` — 9 ticked as of 2026-10-01; enrichment in progress. **25 FL Leads and 23 fire Leads already pushed outside the gate** (below) |
 | `facilities` | no | 105 | 0 | 75 | deferred by choice despite phone coverage |
 
 SORHS counts as of 2026-08-24, SRHAS as of 2026-09-19. Enable a segment by
@@ -184,6 +184,41 @@ contact-bearing twins were the ones pushed. What this means later on:
   id. It does not create duplicates.
 - If you tick `sfready` on any of the three skipped twins, that pushes a second Lead
   for the same org.
+**Fire orgs were pushed once, bypassing `sfready` and `Target` (2026-11-17).** At the
+owner's request, every fire department and fire-related Org in Airtable went in as a Lead,
+whatever its `Target Status`. The script is committed:
+[`scripts/oneoff/sf_push_fire_orgs.py`](../scripts/oneoff/sf_push_fire_orgs.py). It
+picks orgs with the Fire/EMS shortlist lane's own rule (`fire_score()` labels `fire
+dept` or `fire`), so standalone EMS agencies were **not** pushed. It reuses
+`build_lead_payload` with the `orgs` segment and `upsert_lead`, so the payloads match
+what the segment sends.
+- **23 Leads were created.** Six were already `Target` + `sfready` with contacts. Nenana
+  was `Target` without a contact. Sixteen were undecided, Yakutat among them, which
+  qualifies through "EMS and Fire Response" in its award text.
+- **Rows with no named person** went in as `LastName = "Unknown"`, 18 of the 23.
+- **Description:** every Lead carries `Lane: Fire/EMS`. Rows pushed outside the gate
+  also say `Pushed outside Target/sfready gate (fire batch 2026-11-17)`.
+- **Skipped**, pinned by record id in the script's `SKIP`:
+  - Pulsara, a vendor that serves Fire/EMS rather than a fire org.
+  - The empty Ponca City twin (`reciInrv1QCHqxDHm`). Its twin was pushed.
+  - Red White & Blue Fire Protection District. A Lead already existed for it, created
+    by hand on 2026-11-04: `Red White & Blue Fire`, `00QVq00000wfQa2MAE`, with no
+    `Airtable_Record_Id__c`. Pushing would have duplicated it.
+- **Re-running** the script is safe: it was verified to give 0 created, 23 updated.
+- **Carlin's email** had a trailing `/` in Airtable. It was corrected there before the
+  push, since Salesforce rejects it.
+- **What this means later, as with Florida:**
+  - 17 of these Leads come from Airtable rows that are not `sfready`. When the `orgs`
+    segment is enabled, it won't touch them until they're ticked. Ticking them updates
+    the Leads in place.
+  - Ticking `sfready` on the Ponca City twin or on Red White & Blue would create a
+    second Lead for that org.
+
+**`Lane` line in `Description` (since 2026-11-17).** The `orgs` segment's
+`description_parts` include `("Lane", "BD Lanes")`. `BD Lanes` is the code-owned
+shortlist lane (`RPM`, `Fire/EMS`), kept current on decided rows too, so a Target fire
+department reads `Lane: Fire/EMS` in Salesforce.
+
 **Michigan RHC outreach targets were pushed from a CSV, not from Airtable (2026-10-13).**
 `data/exports/mi-rhc-outreach-targets-2026-10-13.csv` groups 210 MI `Facilities` RHC rows into
 65 outreach targets (a system, hospital or practice). It also carries contact research
