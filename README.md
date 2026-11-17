@@ -124,6 +124,9 @@ need a yes before applying. Workflow: [OPERATIONS.md](docs/OPERATIONS.md#cleanup
 ### BD shortlisting — `shortlist_leads.py`
 Scores on what each org's awards fund (`activityType` and keywords in the award
 descriptions) plus its state's RHTP plan signals. There's no geographic weighting.
+Orgs are scored in two lanes, RPM and Fire/EMS (fire departments, EMS agencies,
+paramedics and their workforce). An org is shortlisted if either lane clears its gate,
+and `Orgs.BD Lanes` records which one.
 Ticks `BD Shortlisted` at or above each table's score gate, filters non-organisations
 (program line items, "85 primary care practices"…), and shortlists one record per
 duplicate-spelling group. **Code owns `BD Shortlisted` / `BD Shortlist Notes`; you own

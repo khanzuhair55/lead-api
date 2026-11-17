@@ -31,6 +31,12 @@ write other fields on a decided record — contact enrichment fills `Email`/`Pho
 changing `Target Status`, or changing `BD Shortlisted`/`BD Shortlist Notes` on a record
 you've ruled on. See the field-ownership rule in `CLAUDE.md`.
 
+**`BD Lanes` (Orgs only) is the one shortlist field written on decided records too.** It
+says which lane(s) an Org qualifies for (`RPM`, `Fire/EMS`, or both). It's a
+classification, not a decision: it can't un-target or resurface anything, so it's kept
+current everywhere. That is what lets the Salesforce push and an Airtable view filter fire
+orgs that are already `Target`.
+
 Records still undecided *are* recomputed every run, so `BD Shortlisted` can go **on or off**
 as criteria change. The flag means "matches the criteria we currently have, and you haven't
 decided on it yet" — not "was surfaced once."
@@ -85,7 +91,7 @@ mechanics and shouldn't need editing. Edit criteria, re-run, read the delta.
 
 | Knob | What it does |
 |---|---|
-| `MIN_SCORE` | **The gate.** Score at or above which a candidate is ticked. Per table. |
+| `MIN_SCORE` | **The gate.** Score at or above which a candidate is ticked. Per table, plus `Orgs_fire` for the Fire/EMS lane. |
 | `DESCRIPTION_KEYWORDS` | Regex → points against `Awards.programDescription`. The sharpest signal. |
 | `RELEVANT_ACTIVITY` | `Awards.activityType` buckets that plausibly fund an RTM purchase. |
 | `WEIGHTS` | Points for fit tier, respiratory/RM state tags, activity, award size. |
@@ -94,6 +100,44 @@ mechanics and shouldn't need editing. Edit criteria, re-run, read the delta.
 | `EXCLUDE_NAME_PATTERNS` | Substring matches that drop non-organizations. Expect to grow. |
 | `EXCLUDE_NAME_REGEXES` | Regexes for what a substring can't say. Today one: a name that *starts* with a number is a count of recipients ("87 rural Georgia hospitals"). |
 | `MAX_PER_STATE` | Cap per state. Currently `None` — the list is meant to be inclusive. |
+
+### Two lanes on Orgs: RPM and Fire/EMS (since 2026-11-17)
+
+Orgs are scored twice, independently:
+
+- **RPM**: everything else in this document. Respiratory, remote monitoring, chronic care,
+  telehealth, plus the state abstract tags.
+- **Fire/EMS**: fire departments, EMS agencies, paramedic and first-responder programs, and
+  the workforce that trains them. Its own knobs, all prefixed `FIRE_` in
+  `shortlist_criteria.py`, and its own gate, `MIN_SCORE["Orgs_fire"]` (30).
+
+An undecided Org is shortlisted if **either** score clears its gate. Adding the lane changed
+no RPM score and dropped nothing. On 2026-11-17 it put 206 Orgs in the lane, 113 of them
+shortlisted only because of it. The report lists them in a "Fire / EMS lane" section, and
+they're also in the buyer table so `digest.py` counts them.
+
+| Knob | What it does |
+|---|---|
+| `FIRE_NAME_PATTERNS` | Org name → points; the highest match wins. **Any name containing "fire"** scores 40, so a fire department with a blank award description still clears the gate on its own. A named EMS agency (EMS, ambulance, paramedic, rescue squad, emergency services district, RETAC, MIH) scores 30. |
+| `FIRE_NOISE_CONTEXT` | Phrases stripped from award text first: fire sprinkler/door/suppression/alarm, firewall, firearm, and Pennsylvania's "Initiative: EMS & Transportation" label on bus grants. |
+| `FIRE_DESCRIPTION_KEYWORDS` | Award text → points, unioned per org: fire, EMS, paramedic, ambulance, community paramedicine/MIH, EMT, first responder, prehospital, treat-in-place, air medical, 911, trauma, stroke. |
+| `FIRE_WORKFORCE_KEYWORDS` | workforce, training, certification, recruitment, simulation, EMS education, fire academy. **Counts only for an org that already has a fire/EMS signal.** On its own `workforce` hits ~500 nursing schools, AHECs and hospitals. |
+| `FIRE_RELEVANT_ACTIVITY` / `FIRE_WEIGHTS` | +20 for an `EMS_DEVELOPMENT` award; +10 for a `WORKFORCE` award (signal required); award-size bonus (signal required). Both respect `MIN_AWARD_AMOUNT`. |
+
+The state abstract tags are deliberately **not** part of the Fire/EMS lane: they measure RPM
+fit. Matching is deliberately loose. If a real fire or EMS org is missing, widen
+`FIRE_NAME_PATTERNS`. If a building project or a non-EMS program shows up, add to
+`FIRE_NOISE_CONTEXT` or `EXCLUDE_NAME_PATTERNS`.
+
+Quirks found while building it (2026-11-17):
+- **North Carolina's county EMS roster appears twice.** Each county shows up as "X County
+  EMS" and as "County of X, X County EMS". The names differ, so the duplicate guard doesn't
+  fold them.
+- **Some of those NC records are coded state `ND` upstream.** Fix the state in Airtable
+  before pushing them anywhere.
+- **Wyoming EMS awardee names are truncated sentences**, e.g. "Shoshoni Ambulance License
+  #236 leads. FCAG, a Wyom". They're real EMS entities and are left in for review.
+- **Pulsara** scores in the lane, but it's a vendor serving fire/EMS, not a fire org.
 
 ### Geography carries no weight
 

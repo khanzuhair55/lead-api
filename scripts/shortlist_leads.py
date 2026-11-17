@@ -8,8 +8,13 @@ data/leads-shortlist.md.
 Field ownership — the rule everything else follows:
     code owns `BD Shortlisted` and `BD Shortlist Notes`
     the human owns `Target Status`
-Code never writes `Target Status`, and never touches a record that has one set.
-A decided record is frozen: no toggle, no note rewrite, nothing.
+Code never writes `Target Status`. On a record that has one set, `BD Shortlisted`
+and `BD Shortlist Notes` are frozen: no toggle, no note rewrite.
+
+Orgs are scored in two independent lanes: RPM (the original criteria) and Fire/EMS
+(added 2026-11-17). An undecided Org is shortlisted if either lane clears its gate.
+`Orgs.BD Lanes` records which lane(s) an Org qualifies for. It is a classification, not
+a decision, so it is kept current on every non-excluded Org, decided ones included.
 
 Undecided records are recomputed every run, so `BD Shortlisted` can go on *or off*
 as criteria change. That's what makes this rerunnable rather than a one-time tag:
@@ -36,6 +41,12 @@ from shortlist_criteria import (
     DESCRIPTION_KEYWORDS,
     EXCLUDE_NAME_PATTERNS,
     EXCLUDE_NAME_REGEXES,
+    FIRE_DESCRIPTION_KEYWORDS,
+    FIRE_NAME_PATTERNS,
+    FIRE_NOISE_CONTEXT,
+    FIRE_RELEVANT_ACTIVITY,
+    FIRE_WEIGHTS,
+    FIRE_WORKFORCE_KEYWORDS,
     MAX_PER_STATE,
     MIN_AWARD_AMOUNT,
     MIN_SCORE,
@@ -56,6 +67,7 @@ SHORTLIST_TABLES = ["Orgs", "SORHS", "SRHAS"]
 
 FLAG_FIELD  = "BD Shortlisted"      # code-owned, user-created
 NOTES_FIELD = "BD Shortlist Notes"  # code-owned, code-created
+LANES_FIELD = "BD Lanes"            # code-owned, code-created, Orgs only (2026-11-17)
 OWNER_FIELD = "Target Status"       # human-owned, never written here
 
 REPORT_PATH = os.path.join(DATA, "leads-shortlist.md")
@@ -95,23 +107,25 @@ def ensure_schema(schemas: dict[str, dict], dry_run: bool = False) -> None:
         print("  Names are case- and space-sensitive.")
         sys.exit(1)
 
-    for name in SHORTLIST_TABLES:
+    wanted = [(name, NOTES_FIELD) for name in SHORTLIST_TABLES] + [("Orgs", LANES_FIELD)]
+    for name, field in wanted:
         have = {f["name"] for f in schemas[name]["fields"]}
-        if NOTES_FIELD in have:
+        if field in have:
             continue
         if dry_run:
-            print(f"  … would create '{name}.{NOTES_FIELD}' (dry run)")
+            print(f"  … would create '{name}.{field}' (dry run)")
             continue
         r = requests.post(
             f"{META_BASE}/{schemas[name]['id']}/fields",
             headers=HEADERS,
-            json={"name": NOTES_FIELD, "type": "singleLineText"},
+            json={"name": field, "type": "singleLineText"},
             timeout=30,
         )
         if r.status_code == 200:
-            print(f"  ✓ created '{name}.{NOTES_FIELD}'")
+            print(f"  ✓ created '{name}.{field}'")
+            schemas[name]["fields"].append({"name": field})
         else:
-            print(f"  ✗ failed creating '{name}.{NOTES_FIELD}': {r.status_code} {r.text[:120]}")
+            print(f"  ✗ failed creating '{name}.{field}': {r.status_code} {r.text[:120]}")
             sys.exit(1)
 
 
@@ -124,7 +138,7 @@ def label_for(pattern: str) -> str:
     label behind. r"respiratory|pulmonar" -> "respiratory"; r"\\bcopd\\b" -> "copd".
     """
     first = pattern.split("|")[0]
-    cleaned = re.sub(r"\\b|\\s\+|[()?]", " ", first)
+    cleaned = re.sub(r"\\b|\\s\+|[()?:]", " ", first)   # ":" for "(?:" groups
     # Optional-hyphen groups like `self-?manage` leave a dangling "-" once "?" is
     # stripped; drop it so notes read "self manage", not "self- manage".
     cleaned = re.sub(r"-(?=\s|$)", " ", cleaned)
@@ -224,12 +238,64 @@ def mark_duplicates(cands: list[dict]) -> list[dict]:
             keeper = decided[0]
             losers = undecided
         else:
-            keeper = sorted(members, key=lambda c: (-c["score"], c["id"]))[0]
+            keeper = sorted(members, key=lambda c: (-best_score(c), c["id"]))[0]
             losers = [c for c in members if c is not keeper]
         for c in losers:
             c["suppressed_by"] = keeper
             suppressed.append(c)
     return suppressed
+
+
+def fire_score(name: str, awards: list[dict]) -> tuple[float, list[str]]:
+    """The Fire/EMS lane score for one Org. Independent of the RPM score.
+
+    Returns (0, []) unless the org has a fire/EMS signal of its own: a name match, a
+    FIRE_DESCRIPTION_KEYWORDS hit, or an EMS_DEVELOPMENT award. Workforce keywords, the
+    workforce activity bonus and the award-size bonus only count on top of that signal,
+    so a generic workforce or hospital award never puts an org in this lane by itself.
+    """
+    score, why = 0.0, []
+
+    low = name.lower()
+    name_hits = [(label, pts) for label, (rx, pts) in FIRE_NAME_PATTERNS.items()
+                 if re.search(rx, low)]
+    if name_hits:
+        label, pts = max(name_hits, key=lambda h: h[1])
+        score += pts
+        why.append(label)
+
+    blob = " ".join((a.get("programDescription") or "") for a in awards).lower()
+    blob = re.sub(FIRE_NOISE_CONTEXT, " ", blob)
+    for pattern, points in FIRE_DESCRIPTION_KEYWORDS.items():
+        if re.search(pattern, blob):
+            score += points
+            why.append(label_for(pattern))
+
+    funded = [a for a in awards if (a.get("federalAmount") or 0) >= MIN_AWARD_AMOUNT]
+    ems_awards = [a for a in funded if a.get("activityType") in FIRE_RELEVANT_ACTIVITY]
+    if ems_awards:
+        score += FIRE_WEIGHTS["relevant_activity"]
+        why.append("EMS_DEVELOPMENT")
+
+    if not score:
+        return 0.0, []
+
+    for pattern, points in FIRE_WORKFORCE_KEYWORDS.items():
+        if re.search(pattern, blob):
+            score += points
+            why.append(label_for(pattern))
+    if any("WORKFORCE" in (a.get("activityType") or "").upper() for a in funded):
+        score += FIRE_WEIGHTS["workforce_activity"]
+        why.append("WORKFORCE award")
+
+    best = max(ems_awards or awards, key=lambda a: a.get("federalAmount") or 0, default=None)
+    amt = (best or {}).get("federalAmount") or 0
+    cap = FIRE_WEIGHTS["award_amount_max"]
+    if amt > 0:
+        score += round(min(cap, cap * math.log10(1 + amt) / 8.0), 1)
+        why.append(f"award {money(amt)}")
+
+    return round(score, 1), why
 
 
 def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
@@ -292,7 +358,23 @@ def score_orgs(records, states_by_code, awards_by_org) -> list[dict]:
             "amount": amt,
             "activity": (best or {}).get("activityType", ""),
         })
+        out[-1]["fire_score"], out[-1]["fire_why"] = fire_score(name, awards)
     return out
+
+
+def lanes_for(c: dict) -> str:
+    """Which shortlist lane(s) an Org clears, as stored in `BD Lanes`."""
+    lanes = []
+    if c["score"] >= MIN_SCORE["Orgs"]:
+        lanes.append("RPM")
+    if c.get("fire_score", 0) >= MIN_SCORE["Orgs_fire"]:
+        lanes.append("Fire/EMS")
+    return ", ".join(lanes)
+
+
+def best_score(c: dict) -> float:
+    """The score an Org ranks by: the higher of its two lanes."""
+    return max(c["score"], c.get("fire_score", 0.0))
 
 
 def score_sorhs(records, states_by_code) -> list[dict]:
@@ -357,22 +439,39 @@ def score_srhas(records, states_by_name) -> list[dict]:
 # ── selection + write ─────────────────────────────────────────────────────────
 
 def build_notes(cand: dict) -> str:
+    """Why a record surfaced. RPM-only rows read exactly as before the Fire/EMS lane."""
     bits = [cand["state"]] if cand["state"] else []
-    bits += cand["why"]
-    bits.append(f"score {cand['score']:g}")
+    lanes = cand.get("lanes")
+    if lanes is None or "RPM" in lanes:
+        bits += cand["why"]
+        bits.append(f"score {cand['score']:g}")
+    if lanes and "Fire/EMS" in lanes:
+        bits.append("Fire/EMS")
+        bits += cand["fire_why"]
+        bits.append(f"fire score {cand['fire_score']:g}")
     return " · ".join(b for b in bits if b)[:255]
 
 
 def apply_table(table, cands: list[dict], want: int | None, min_score: float,
-                dry_run: bool) -> dict:
-    """Select the undecided candidates scoring >= `min_score` and sync the flag.
+                dry_run: bool, fire_min: float | None = None,
+                write_lanes: bool = False) -> dict:
+    """Select the undecided candidates clearing a gate and sync the flag.
 
-    `want` is an optional rank cap on top of that gate; None means no cap, which is
-    the default — MIN_SCORE is what decides who gets ticked.
+    A candidate clears the gate when `score >= min_score`, or, for Orgs, when its
+    Fire/EMS `fire_score >= fire_min`. `want` is an optional rank cap on top of that
+    gate; None means no cap, which is the default — MIN_SCORE is what decides who
+    gets ticked.
 
-    Records with a `Target Status` are frozen: excluded from selection and never
-    written to. Undecided records are recomputed, so the flag may go on or off.
+    Records with a `Target Status` keep `BD Shortlisted` and `BD Shortlist Notes`
+    frozen: excluded from selection and never toggled. Undecided records are
+    recomputed, so the flag may go on or off. With `write_lanes` (Orgs), `BD Lanes`
+    is kept current on every non-excluded record, decided or not: it says which
+    lane a record fits and cannot un-target or resurface anything.
     """
+    def clears(c):
+        return (c["score"] >= min_score
+                or (fire_min is not None and c.get("fire_score", 0) >= fire_min))
+
     decided, undecided = [], []
     for c in cands:
         if (c["fields"].get(OWNER_FIELD) or "").strip():
@@ -382,9 +481,9 @@ def apply_table(table, cands: list[dict], want: int | None, min_score: float,
 
     # Deterministic: score desc, then name — so reruns on unchanged data are stable.
     ranked = sorted(
-        [c for c in undecided if c["score"] >= min_score
+        [c for c in undecided if clears(c)
          and not c.get("suppressed_by") and not c.get("excluded")],
-        key=lambda c: (-c["score"], c["name"]),
+        key=lambda c: (-best_score(c), c["name"]),
     )
 
     # Take in rank order, but stop any one state from crowding out the list.
@@ -398,23 +497,33 @@ def apply_table(table, cands: list[dict], want: int | None, min_score: float,
         per_state[c["state"]] += 1
     selected_ids = {c["id"] for c in selected}
 
+    if write_lanes:
+        for c in cands:
+            c["lanes"] = "" if c.get("excluded") else lanes_for(c)
+
     updates, added, removed = [], 0, 0
     for c in undecided:
         currently = bool(c["fields"].get(FLAG_FIELD))
         should = c["id"] in selected_ids
         notes = build_notes(c) if should else ""
 
+        payload = {}
         if should and not currently:
             added += 1
         elif currently and not should:
             removed += 1
-        elif should and currently and (c["fields"].get(NOTES_FIELD) or "") == notes:
-            continue          # already correct — no write
-        elif not should and not currently:
-            continue          # nothing to do
+        if should != currently or (should and (c["fields"].get(NOTES_FIELD) or "") != notes):
+            payload = {FLAG_FIELD: should, NOTES_FIELD: notes}
+        if write_lanes and (c["fields"].get(LANES_FIELD) or "") != c["lanes"]:
+            payload[LANES_FIELD] = c["lanes"]
+        if payload:
+            updates.append({"id": c["id"], "fields": payload})
 
-        payload = {FLAG_FIELD: should, NOTES_FIELD: notes}
-        updates.append({"id": c["id"], "fields": payload})
+    # Decided records: only the lane classification, never the flag or the notes.
+    if write_lanes:
+        for c in decided:
+            if (c["fields"].get(LANES_FIELD) or "") != c["lanes"]:
+                updates.append({"id": c["id"], "fields": {LANES_FIELD: c["lanes"]}})
 
     if updates and not dry_run:
         table.batch_update(updates)
@@ -430,6 +539,37 @@ def apply_table(table, cands: list[dict], want: int | None, min_score: float,
 
 
 # ── report ────────────────────────────────────────────────────────────────────
+
+def fire_section(selected: list[dict]) -> list[str]:
+    """Report section for the Fire/EMS lane: the Orgs above that qualify through it.
+
+    Kept as its own `##` section *after* the buyer table, because `digest.py` parses
+    only "## Buyer candidates (Orgs)" up to the next `##`. Fire-lane rows are in that
+    table too, so the digest's new/dropped counts include them.
+    """
+    fire = sorted([c for c in selected if "Fire/EMS" in (c.get("lanes") or "")],
+                  key=lambda c: (-c["fire_score"], c["name"]))
+    lines = [
+        "## Fire / EMS lane (Orgs)",
+        "",
+        "Fire departments, EMS agencies, paramedic and first-responder programs, scored by",
+        "the `FIRE_*` criteria in `shortlist_criteria.py`. Independent of the RPM score;",
+        "these rows are also in the buyer table above.",
+        "",
+        f"{len(fire)} in the lane · {sum(1 for c in fire if 'RPM' not in c['lanes'])} "
+        "shortlisted only because of it",
+        "",
+        "| # | Name | State | Fire score | Also RPM | Why |",
+        "|---|---|---|---|---|---|",
+    ]
+    for i, c in enumerate(fire, 1):
+        why = ", ".join(c["fire_why"]).replace("|", "/")
+        rpm = f"yes ({c['score']:g})" if "RPM" in c["lanes"] else "—"
+        lines.append(f"| {i} | {c['name'].replace('|', '/')} | {c['state']} | "
+                     f"{c['fire_score']:g} | {rpm} | {why} |")
+    lines.append("")
+    return lines
+
 
 def write_report(results: dict[str, dict], duplicates: list[dict]) -> None:
     lines = [
@@ -469,10 +609,17 @@ def write_report(results: dict[str, dict], duplicates: list[dict]) -> None:
             hook = (sf.get("abstractOutreachHook") or sf.get("rhtpLane") or "").replace("|", "/")
             if len(hook) > 110:
                 hook = hook[:107] + "…"
-            why = ", ".join(c["why"]).replace("|", "/")
+            why_bits = c["why"]
+            if "lanes" in c and "RPM" not in c["lanes"]:
+                why_bits = ["Fire/EMS"] + c["fire_why"]   # fire-lane only: its own reasons
+            elif c.get("lanes") and "Fire/EMS" in c["lanes"]:
+                why_bits = why_bits + ["Fire/EMS"]
+            why = ", ".join(why_bits).replace("|", "/")
             name = c["name"].replace("|", "/")
-            lines.append(f"| {i} | {name} | {c['state']} | {c['score']:g} | {why} | {hook} |")
+            lines.append(f"| {i} | {name} | {c['state']} | {best_score(c):g} | {why} | {hook} |")
         lines.append("")
+        if tname == "Orgs":
+            lines += fire_section(res["selected"])
 
     lines += [
         "## Duplicate Orgs suppressed",
@@ -513,6 +660,10 @@ def main() -> None:
     ensure_schema(schemas, dry_run)
     print("  ✓ required fields present")
 
+    # In a dry run on a base that doesn't have it yet, the field isn't created, and
+    # asking for a missing field 422s. Treat it as blank instead.
+    has_lanes = any(f["name"] == LANES_FIELD for f in schemas["Orgs"]["fields"])
+
     print("\n[2/4] Loading data …")
     states = base.table("States").all(fields=[
         "code", "name", "abstractFitTier", "mentionsRespiratory",
@@ -533,7 +684,8 @@ def main() -> None:
 
     tables = {n: base.table(n) for n in SHORTLIST_TABLES}
     raw = {
-        "Orgs":  tables["Orgs"].all(fields=["orgName", "state", FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]),
+        "Orgs":  tables["Orgs"].all(fields=["orgName", "state", FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]
+                                    + ([LANES_FIELD] if has_lanes else [])),
         "SORHS": tables["SORHS"].all(fields=["orgName", "state", "Email",
                                              "Contact Count", FLAG_FIELD, NOTES_FIELD, OWNER_FIELD]),
         "SRHAS": tables["SRHAS"].all(fields=["orgName", "States Covered",
@@ -552,7 +704,9 @@ def main() -> None:
     duplicates = mark_duplicates(cands["Orgs"])
     print(f"  duplicate guard: {len(duplicates)} Orgs suppressed as spellings of another record")
     results = {
-        n: apply_table(tables[n], cands[n], COUNTS[n], MIN_SCORE[n], dry_run)
+        n: apply_table(tables[n], cands[n], COUNTS[n], MIN_SCORE[n], dry_run,
+                       **({"fire_min": MIN_SCORE["Orgs_fire"], "write_lanes": True}
+                          if n == "Orgs" else {}))
         for n in SHORTLIST_TABLES
     }
 

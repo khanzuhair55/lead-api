@@ -131,6 +131,97 @@ DESCRIPTION_KEYWORDS = {
 # Same test before adding anything here: if a pattern hits a large fraction of the 874
 # orgs, it is describing the funding program, not the buyer.
 
+# ── Fire / EMS lane ───────────────────────────────────────────────────────────
+
+# A second, independent score for Orgs: fire departments, EMS agencies, paramedic and
+# first-responder programs, and the workforce that trains them. Added 2026-11-17.
+#
+# It runs alongside the RPM score above and never changes it. An undecided Org is
+# shortlisted if EITHER score clears its gate, and `Orgs.BD Lanes` records which lane(s)
+# it qualifies for. The state abstract tags (respiratory / remote monitoring / fit tier)
+# are deliberately NOT part of this lane: they describe RPM fit, not fire/EMS fit.
+#
+# Matching is kept deliberately loose. Fire departments often have a blank or generic
+# award description ("Nevada Rural Health System Flex Fund ..."), so the org NAME carries
+# most of the signal, and any name containing "fire" counts.
+#
+# Org-hit counts in the trailing comments are measured on 2026-11-17 across 4,105
+# non-excluded Orgs, same convention as DESCRIPTION_KEYWORDS.
+
+# Org name → points. Highest single match wins (they don't stack: "Fire and EMS" is one
+# fire department, not two signals). The label is what appears in the notes.
+FIRE_NAME_PATTERNS = {
+    # "fire" as a substring on purpose: Firefighters, Fire/EMS, Fire-Rescue, Fire
+    # Protection District, Fire College all match. VFD/FPD/VFC are the abbreviations.
+    "fire dept":  (r"fire|\bv\.?f\.?d\b|\bf\.?p\.?d\b|\bvfc\b|hose\s+co", 40),   # 24 orgs
+    # Standalone EMS agencies. NOT bare "ESD": in Oregon that is an Education Service
+    # District. NOT bare "rescue": "Cultivate Food Rescue" is a food bank.
+    "EMS agency": (r"\bems\b|ambulance|paramedic|emergency\s+medical|rescue\s+squad"
+                   r"|emergency\s+services?\s+district|\bretac\b|\bmih\b"
+                   r"|mobile\s+integrated|pre-?hospital|air\s+medical", 30),    # 138 (fire-named orgs score as fire dept)
+}
+
+# Words that sit right after "fire" in building / IT / violence contexts. The text is
+# stripped of these phrases before the fire keyword is looked for, so "fire sprinkler
+# system" and "firewall" never count, while "fire department" and "Fire/EMS" still do.
+# Measured 2026-11-17: this removes exactly 5 hospitals (sprinkler, fire door, fire
+# suppression, firewall ×2) and 3 firearm-violence programs. Add to it when a building
+# project turns up in the Fire/EMS lane.
+FIRE_NOISE_CONTEXT = (
+    r"fire\s*-?\s*(?:sprinkler|door|suppression|alarm|wall|code|extinguish|proof|rated"
+    r"|resistant|panel|escape|exit|place|works?|arm)\w*"
+    r"|fire\s+(?:and\s+)?life\s+safety|bonfire|campfire"
+    # Not fire, but stripped here for the same reason: Pennsylvania files its rural
+    # transportation grants (buses, ride programs) under the initiative "EMS &
+    # Transportation", tagged EMS_DEVELOPMENT, and appends that label to every
+    # description. 11 treatment centers and clinics scored ~38 in this lane on that
+    # boilerplate alone. A real PA EMS agency still matches on its name.
+    r"|initiative:\s*ems\s*(?:&|and)\s*transportation"
+)
+
+# Award text → points, union across the org's awards (each pattern counts once), the
+# same mechanics as DESCRIPTION_KEYWORDS.
+FIRE_DESCRIPTION_KEYWORDS = {
+    r"fire|\bvfd\b":                                            25,   # 9 — after FIRE_NOISE_CONTEXT
+    r"paramedic":                                               12,   # 23
+    r"\bems\b":                                                 12,   # 152
+    r"emergency\s+medical":                                     10,   # 51
+    r"ambulance":                                               10,   # 16
+    r"community\s+paramedic|mobile\s+integrated\s+health|\bmih\b":  10,   # 86 — mostly NC's county EMS roster
+    r"\bemts?\b|\baemt\b":                                       8,   # 9
+    r"first\s+responder|emergency\s+responder":                  8,   # 3
+    r"pre-?hospital":                                            8,   # 6
+    r"treat\s+in\s+place|treat-in-place|non-?transport|treat\s+(?:and|&)\s+(?:release|refer)":  8,   # 10
+    r"air\s+(?:medical|ambulance)|medevac|life\s*flight":        6,   # 3
+    r"rescue\s+(?:squad|unit|service|team|equipment)|search\s+and\s+rescue":  6,   # 4
+    r"\b911\b|\bpsap\b|dispatch":                                4,   # 11 — "dispatch" also hits ride dispatch
+    r"\btrauma\b":                                               3,   # 15 — also trauma-informed care
+    r"\bstroke\b|\bstemi\b":                                     3,   # 13
+}
+
+# Workforce counts ONLY for an org that already has a fire/EMS signal (a name match, a
+# FIRE_DESCRIPTION_KEYWORDS hit or an EMS_DEVELOPMENT award). On its own it describes
+# ~500 nursing schools, AHECs and hospital programs, which is the RPM base, not this lane.
+FIRE_WORKFORCE_KEYWORDS = {
+    # first alternative is "ems training" so the note label reads that way
+    r"ems\s+training|(?:ems|paramedic|emt|fire)\s+(?:education|training|course|academy|certification|program)"
+    r"|fire\s+(?:college|academy)":                             10,   # 11 with a signal
+    r"workforce":                                                6,   # 498 overall, 43 with a signal
+    r"training":                                                 5,   # 257 overall, 39
+    r"certif":                                                   4,   # 63 overall, 5
+    r"recruit|retention":                                        4,   # 255 overall, 14
+    r"simulation":                                               4,   # 35 overall, 16
+    r"continuing\s+education":                                   3,   # 4 overall, 2
+}
+
+# activityType bonuses for the lane. Both respect MIN_AWARD_AMOUNT, like the RPM bonus.
+FIRE_RELEVANT_ACTIVITY = {"EMS_DEVELOPMENT"}
+FIRE_WEIGHTS = {
+    "relevant_activity": 20,   # an EMS_DEVELOPMENT award >= MIN_AWARD_AMOUNT (59 orgs)
+    "workforce_activity": 10,  # a *WORKFORCE* award, only with a fire/EMS signal
+    "award_amount_max":  10,   # same log scale as WEIGHTS, only with a fire/EMS signal
+}
+
 # ── noise filters ─────────────────────────────────────────────────────────────
 
 # The Orgs table is derived from Awards.awardeeName, which includes project
@@ -178,6 +269,13 @@ EXCLUDE_NAME_PATTERNS = [
     "hub program",           # [1] "Combat Cancer Health Hub Program"
     "health workers program",  # [2] the DSHS Community Health Workers Program, twice
     "wellness program",      # [1] a school district's wellness program line item
+    # Added 2026-11-17 with the Fire/EMS lane, which surfaced them. All aggregates or
+    # pass-through buckets, none on the RPM shortlist before.
+    "ems agencies",          # [1] "Minnesota EMS Agencies"; the "78 EMS agencies ..." forms
+                             #     are already caught by ^\d+
+    "medical services agencies",  # [1] "Emergency Medical Services agencies" (NC's pool)
+    "ems projects",          # [1] "South Dakota Rural Health Transformation EMS Projects"
+    "fiscal agent for",      # [1] "Fiscal agent for EMS sustainability and labor & delivery grants"
     # Deliberately NOT patterns: "program" alone would catch "BAART Community Healthcare
     # DBA BAART Programs Omaha"; "council" would catch the Statewide Independent Living
     # Council, a real org.
@@ -225,6 +323,10 @@ COUNTS = {
 #
 MIN_SCORE = {
     "Orgs":  30,   # 467 orgs, spanning 30 of the 36 states present in the base
+    # Fire / EMS lane gate, on its own scale (see FIRE_NAME_PATTERNS). A fire-named
+    # org clears it on name alone (40), so does a named EMS agency (30). Award text
+    # alone needs more than a passing mention: "EMS" (12) plus a large award (~8) is 20.
+    "Orgs_fire": 30,
     "SORHS":  0,   # all 51
     "SRHAS":  0,   # all 39
 }

@@ -170,6 +170,7 @@ or by another script are now safe across syncs.
 | rhtpLane | singleLineText | **TODO**: not yet computed by any script — logic not yet defined |
 | BD Shortlisted | checkbox | created by hand in the UI; written by `shortlist_leads.py` |
 | BD Shortlist Notes | singleLineText | created and written by `shortlist_leads.py` — why the record surfaced |
+| BD Lanes | singleLineText | **code-owned.** Created and written by `shortlist_leads.py` (2026-11-17): which shortlist lane(s) the Org clears, `RPM`, `Fire/EMS` or `RPM, Fire/EMS`; blank if neither or excluded. Kept current on **every** non-excluded Org, decided ones included. Read by the Salesforce push for the `Lane:` line in `Description` |
 | Target Status | singleSelect (Candidate/Target/Passed) | created and written **by hand only**. No script writes this; `shortlist_leads.py` reads it solely to skip decided records |
 | dateAdded | formula `CREATED_TIME()` | added by `setup_airtable.py`'s `ensure_field()`; shows when the sync first inserted the record (back-filled) |
 
@@ -217,6 +218,9 @@ before import, and data-quality quirks (NPI/CCN are not reliable unique keys).
 | `BD Shortlisted` | checkbox | hand (UI) | `shortlist_leads.py` |
 | `BD Shortlist Notes` | singleLineText | `shortlist_leads.py` | `shortlist_leads.py` |
 | `Target Status` | singleSelect (Candidate/Target/Passed) | hand (UI) | **hand only — never by script** |
+
+Orgs also carries `BD Lanes` (code-owned, see the Orgs table above), the one shortlist
+field written on decided records too.
 
 `shortlist_leads.py` recomputes `BD Shortlisted` on every run for records whose
 `Target Status` is empty, so the flag can go on *or* off as criteria change. A record

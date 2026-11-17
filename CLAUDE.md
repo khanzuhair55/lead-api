@@ -108,6 +108,11 @@ otherwise the next sync recreates the loser. A record with empty `orgKeys` is in
 the sync will never update it again. (Before 2026-08-24 the sync merged on `orgName`,
 which turned every UI rename into a duplicate — see `FIXES.md`.)
 
+On `Orgs`, **code owns `BD Lanes`** (added 2026-11-17): which shortlist lane(s) the
+record clears (`RPM`, `Fire/EMS`). `shortlist_leads.py` keeps it current on *every*
+non-excluded Org, decided ones included. It is a classification, not a decision, so
+the freeze below does not cover it.
+
 **The freeze on decided records is scoped to the shortlisting fields.** No script
 may change `BD Shortlisted` or `BD Shortlist Notes` on a record that has a
 `Target Status` set — any value, including `Candidate`. Breaking that can
