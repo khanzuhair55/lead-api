@@ -1,5 +1,3 @@
-#
-
 Lead pipeline for the federal Rural Health Transformation Program (RHTP).
 It pulls every RHTP award, state plan, funding opportunity and event from the RCJ API
 into Airtable each night, scores the organisations those awards fund as BD leads, and
