@@ -214,6 +214,37 @@ what the segment sends.
   - Ticking `sfready` on the Ponca City twin or on Red White & Blue would create a
     second Lead for that org.
 
+**FFCA booth scans and website sign-ups were pushed from CSVs, not Airtable (2026-11-19).**
+These came from two CSVs the owner exported by hand. They are kept in `data/seeds/ffca-2026/`
+and are the only source of these Leads, so keep them. Pushed by
+[`scripts/oneoff/sf_push_event_leads.py`](../scripts/oneoff/sf_push_event_leads.py) at the
+owner's request. Every row went in, non-buyers included.
+- **47 Leads were created.** None of the 46 distinct emails was already a Lead.
+  - **25 booth scans** from the FFCA Safety & Health Conference, 2026-10-19/20.
+    `Airtable_Record_Id__c = ffca2026:<badge LeadID>`,
+    `Airtable_Source_Table__c = FFCA Safety & Health 2026 (booth)`.
+  - **22 website / social sign-ups**, 2026-09-25 to 2026-10-21.
+    `Airtable_Record_Id__c = websignup:<sign-up timestamp>`,
+    `Airtable_Source_Table__c = Website sign-up (social)`.
+- **Re-running** is safe: it was verified to give 0 created, 47 updated.
+- **`Description` carries what has no writable field.** That means job title, source and
+  date, and the booth's tags (HOT LEAD!, INTERESTED BUYER, SCHEDULE DEMONSTRATION, ...)
+  plus the star rating as the top line. `Title`, `LeadSource` and `Rating` have no FLS
+  for the integration user.
+- **Booth Leads have no phone.** Every phone cell in the badge export was `#ERROR!`.
+- **Non-buyers say what they are** in a `Description` line starting `Is:`. They are a
+  vendor (Cross Plains Solutions), an architect, a producer, two peer-support groups, the
+  State Fire Marshal, and two individuals with no department, who have
+  `Company = Individual (no department)`.
+- **Fixes to the source data** are listed in each Lead's `Description` under "Data fixes":
+  - `.con` → `.com` (Landon Garner)
+  - TN → Utah (Draper City)
+  - Corey Hojek pushed without an email, because his row repeated Connor Armatrout's
+  - "Curtis Taylor"/"Taylor" → Curtis
+  - lowercase names capitalised
+  - blank state → Florida where the badge had an FFCA region
+  - "Station 60" (Phoenix) → `LastName = Unknown`
+
 **`Lane` line in `Description` (since 2026-11-17).** The `orgs` segment's
 `description_parts` include `("Lane", "BD Lanes")`. `BD Lanes` is the code-owned
 shortlist lane (`RPM`, `Fire/EMS`), kept current on decided rows too, so a Target fire
@@ -272,7 +303,9 @@ WARNING: that means the row was deleted or the id is wrong, and the list should
 be looked at rather than trusted. When hunting cross-table duplicates, match on
 email as well as name; the name-only pass is what undercounted.
 
-**The Lead count reconciles at 88 = 51 + 34 + 3.** 51 carry
+**The Lead count reconciled at 88 = 51 + 34 + 3 on 2026-09-19.** Later batches added
+their own `Airtable_Source_Table__c` values (`Orgs`, `Facilities (MI RHC rollup)`,
+`FFCA Safety & Health 2026 (booth)`, `Website sign-up (social)`). 51 carry
 `Airtable_Source_Table__c = "SORHS"` and 34 carry `"SRHAS"`, each matching its
 pushed Airtable rows one-for-one. The other three have a null
 `Airtable_Record_Id__c` and predate or sit outside this sync — two 2025 leads
