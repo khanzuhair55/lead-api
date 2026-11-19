@@ -1,6 +1,6 @@
-# Airotone
+#
 
-Airotone's lead pipeline for the federal Rural Health Transformation Program (RHTP).
+Lead pipeline for the federal Rural Health Transformation Program (RHTP).
 It pulls every RHTP award, state plan, funding opportunity and event from the RCJ API
 into Airtable each night, scores the organisations those awards fund as BD leads, and
 pushes the leads a human has approved into Salesforce for outreach. Along the way it
