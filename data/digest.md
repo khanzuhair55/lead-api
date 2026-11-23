@@ -4,103 +4,119 @@ Written by `digest.py` after each Monday shortlist run, from the git history of
 `data/base-health.md` and `data/leads-shortlist.md`. No API calls, so every
 number here is something one of those reports recorded at the time.
 
-**As of:** 2026-11-16 (latest nightly health report)
+**As of:** 2026-11-23 (latest nightly health report)
 
-## Last week (2026-11-09 → 2026-11-16)
+## Last week (2026-11-16 → 2026-11-23)
 
 **Nightly runs:** 7 of 7 reported (WARN 7). Missed: none.
+
+**Base** (compared with 2026-11-16):
+
+| table | rows |
+|---|---|
+| Awards | 7173 → 7245 (+72, +1%) |
+| Orgs | 4201 → 4302 (+101, +2%) |
+| Opportunities | 497 → 504 (+7, +1%) |
+| Events | 574 → 591 (+17, +3%) |
+
+Stale awards 45.5% → 50.1% (+4.5pp); stale orgs 27.0% → 32.5% (+5.6pp); empty `activityType` 32.6% → 31.5% (-1.1pp).
+
+**Shortlist:** 2167 → 2324 Orgs. Runs: 2026-11-17 +115/-0, 2026-11-23 +42/-0.
+
+157 new; by state: NC 51, IN 17, MO 13, OK 10, WI 9, ID 7, WY 6, MT 5.
+
+| top new | state | score |
+|---|---|---|
+| West Virginia University Hospitals, Inc. | WV | 119.1 |
+| West Virginia University (WVU) Medicine | WV | 101.6 |
+| Bring Providers Community Care of West Virginia | WV | 101.2 |
+| UVA Health | VA | 99.2 |
+| EMS Mobile Integrated Health | NC | 92.8 |
+| Missouri Emergency Medical Services Association (MEMSA) | MO | 92.5 |
+| Avon Volunteer Fire and EMS | MT | 88.9 |
+| Alleghany County EMS | NC | 84.8 |
+| Anson County EMS | NC | 84.8 |
+| Brunswick County EMS | NC | 84.8 |
+
+**Changes** (excluding nightly and weekly automation):
+
+- 2026-11-19 `9c55538` Remove the empty heading left at the top of the README
+- 2026-11-19 `ac25c1a` Push FFCA booth and website sign-up leads to Salesforce; check the FL USFA directory
+- 2026-11-19 `d620539` Update README.md
+- 2026-11-17 `adeb11a` Push all fire orgs to Salesforce as Leads, tagged with their shortlist lane
+- 2026-11-17 `7713105` Add a Fire/EMS lane to the weekly shortlist
+- 2026-11-17 `ec329f5` Prune 60 reissued-id duplicate awards (WV 57, DE 2, KS 1)
+
+## Last 2 weeks (2026-11-09 → 2026-11-23)
+
+**Nightly runs:** 14 of 14 reported (WARN 14). Missed: none.
 
 **Base** (compared with 2026-11-09):
 
 | table | rows |
 |---|---|
-| Awards | 6106 → 7173 (+1067, +17%) |
-| Orgs | 3626 → 4201 (+575, +16%) |
-| Opportunities | 483 → 497 (+14, +3%) |
-| Events | 565 → 574 (+9, +2%) |
+| Awards | 6106 → 7245 (+1139, +19%) |
+| Orgs | 3626 → 4302 (+676, +19%) |
+| Opportunities | 483 → 504 (+21, +4%) |
+| Events | 565 → 591 (+26, +5%) |
 
-Stale awards 47.3% → 45.5% (-1.8pp); stale orgs 29.3% → 27.0% (-2.4pp); empty `activityType` 23.3% → 32.6% (+9.3pp).
+Stale awards 47.3% → 50.1% (+2.8pp); stale orgs 29.3% → 32.5% (+3.2pp); empty `activityType` 23.3% → 31.5% (+8.2pp).
 
-**Shortlist:** 1988 → 2167 Orgs. Runs: 2026-11-16 +185/-6.
+**Shortlist:** 1988 → 2324 Orgs. Runs: 2026-11-16 +185/-6, 2026-11-17 +115/-0, 2026-11-23 +42/-0.
 
-185 new; by state: MD 51, WV 25, NE 21, ND 18, TN 15, ID 12, AL 9, NC 9.
+342 new; by state: NC 60, MD 51, WV 29, NE 21, ID 19, ND 18, IN 17, TN 15.
 
 | top new | state | score |
 |---|---|---|
 | Community Health IT | ND | 120.6 |
+| West Virginia University Hospitals, Inc. | WV | 119.1 |
 | Marshall University Research Corporation | WV | 104.8 |
 | Valley Health Systems | WV | 104 |
 | Rainelle Medical Center | WV | 102.9 |
-| West Virginia School of Osteopathic Medicine (WVSOM) and Vandalia Health | WV | 88.3 |
-| Clair Community Health Clinic | AL | 80.7 |
-| Nebraska High Value Network | NE | 80.1 |
-| CHI St. Mary’s | NE | 78.4 |
-| CHI Health Schuyler | NE | 78.3 |
-| Regional West Medical Center | NE | 78.3 |
+| West Virginia University (WVU) Medicine | WV | 101.6 |
+| Bring Providers Community Care of West Virginia | WV | 101.2 |
+| UVA Health | VA | 99.2 |
+| EMS Mobile Integrated Health | NC | 92.8 |
+| Missouri Emergency Medical Services Association (MEMSA) | MO | 92.5 |
 
 6 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
 
-## Last 2 weeks (2026-11-02 → 2026-11-16)
+**Changes** (excluding nightly and weekly automation):
 
-**Nightly runs:** 14 of 14 reported (WARN 14). Missed: none.
+- 2026-11-19 `9c55538` Remove the empty heading left at the top of the README
+- 2026-11-19 `ac25c1a` Push FFCA booth and website sign-up leads to Salesforce; check the FL USFA directory
+- 2026-11-19 `d620539` Update README.md
+- 2026-11-17 `adeb11a` Push all fire orgs to Salesforce as Leads, tagged with their shortlist lane
+- 2026-11-17 `7713105` Add a Fire/EMS lane to the weekly shortlist
+- 2026-11-17 `ec329f5` Prune 60 reissued-id duplicate awards (WV 57, DE 2, KS 1)
 
-**Base** (compared with 2026-11-02):
+## Last 4 weeks (2026-10-26 → 2026-11-23)
 
-| table | rows |
-|---|---|
-| Awards | 4840 → 7173 (+2333, +48%) |
-| Orgs | 2974 → 4201 (+1227, +41%) |
-| Opportunities | 479 → 497 (+18, +4%) |
-| Events | 533 → 574 (+41, +8%) |
-
-Stale awards 43.7% → 45.5% (+1.9pp); stale orgs 28.4% → 27.0% (-1.4pp); empty `activityType` 15.0% → 32.6% (+17.7pp).
-
-**Shortlist:** 1459 → 2167 Orgs. Runs: 2026-11-09 +530/-1, 2026-11-16 +185/-6.
-
-715 new; by state: TX 219, NV 88, MD 88, MI 67, WV 49, MO 37, NE 28, ND 18.
-
-| top new | state | score |
-|---|---|---|
-| Minnie Hamilton Health System (under Vandalia Health) | WV | 127.8 |
-| West Virginia United Health System | WV | 124 |
-| Community Health IT | ND | 120.6 |
-| Cabell Huntington Hospital Foundation (under Marshall Health Network) | WV | 115.2 |
-| Potomac Highlands Guild | WV | 111.1 |
-| Box Butte General Hospital | NE | 108.6 |
-| West Virginia School of Osteopathic Medicine | WV | 106.3 |
-| Marshall University Research Corporation | WV | 104.8 |
-| Valley Health Systems | WV | 104 |
-| Rainelle Medical Center | WV | 102.9 |
-
-7 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Seminole Hospital District of Gaines County, Texas; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
-
-## Last 4 weeks (2026-10-19 → 2026-11-16)
-
-**Nightly runs:** 25 of 28 reported (OK 2, WARN 23). Missed: 2026-10-27, 2026-10-28, 2026-10-29.
+**Nightly runs:** 25 of 28 reported (WARN 25). Missed: 2026-10-27, 2026-10-28, 2026-10-29.
 
 A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
 
-**Base** (compared with 2026-10-19):
+**Base** (compared with 2026-10-26):
 
 | table | rows |
 |---|---|
-| Awards | 4459 → 7173 (+2714, +61%) |
-| Orgs | 2771 → 4201 (+1430, +52%) |
-| Opportunities | 459 → 497 (+38, +8%) |
-| Events | 508 → 574 (+66, +13%) |
+| Awards | 4749 → 7245 (+2496, +53%) |
+| Orgs | 2943 → 4302 (+1359, +46%) |
+| Opportunities | 471 → 504 (+33, +7%) |
+| Events | 521 → 591 (+70, +13%) |
 
-Stale awards 40.7% → 45.5% (+4.8pp); stale orgs 26.2% → 27.0% (+0.8pp); empty `activityType` 16.0% → 32.6% (+16.6pp).
+Stale awards 41.0% → 50.1% (+9.1pp); stale orgs 25.6% → 32.5% (+6.9pp); empty `activityType` 15.0% → 31.5% (+16.5pp).
 
-**Shortlist:** 1310 → 2167 Orgs. Runs: 2026-10-26 +130/-0, 2026-11-02 +24/-1, 2026-11-09 +530/-1, 2026-11-16 +185/-6.
+**Shortlist:** 1436 → 2324 Orgs. Runs: 2026-11-02 +24/-1, 2026-11-09 +530/-1, 2026-11-16 +185/-6, 2026-11-17 +115/-0, 2026-11-23 +42/-0.
 
-869 new; by state: TX 226, MD 95, CA 90, NV 88, MI 72, WV 52, MO 38, NE 28.
+896 new; by state: TX 225, NV 88, MD 88, MI 67, NC 65, WV 54, MO 51, NE 28.
 
 | top new | state | score |
 |---|---|---|
+| West Virginia United Health System | WV | 130.2 |
 | Minnie Hamilton Health System (under Vandalia Health) | WV | 127.8 |
-| West Virginia United (WVU) Health System | WV | 124.2 |
-| West Virginia United Health System | WV | 124 |
 | Community Health IT | ND | 120.6 |
+| West Virginia University Hospitals, Inc. | WV | 119.1 |
 | Cabell Huntington Hospital Foundation (under Marshall Health Network) | WV | 115.2 |
 | Potomac Highlands Guild | WV | 111.1 |
 | Box Butte General Hospital | NE | 108.6 |
@@ -108,14 +124,22 @@ Stale awards 40.7% → 45.5% (+4.8pp); stale orgs 26.2% → 27.0% (+0.8pp); empt
 | Marshall University Research Corporation | WV | 104.8 |
 | Valley Health Systems | WV | 104 |
 
-12 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Hope Christian Health Center; La Red Health Center; Palo Pinto County Hospital District; Seminole Hospital District of Gaines County, Texas; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair; West Virginia Primary Care Association; West Virginia University.
+8 dropped: HH Health System - Marshall LLC; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Palo Pinto County Hospital District; Seminole Hospital District of Gaines County, Texas; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
+
+**Changes** (excluding nightly and weekly automation):
+
+- 2026-11-19 `9c55538` Remove the empty heading left at the top of the README
+- 2026-11-19 `ac25c1a` Push FFCA booth and website sign-up leads to Salesforce; check the FL USFA directory
+- 2026-11-19 `d620539` Update README.md
+- 2026-11-17 `adeb11a` Push all fire orgs to Salesforce as Leads, tagged with their shortlist lane
+- 2026-11-17 `7713105` Add a Fire/EMS lane to the weekly shortlist
+- 2026-11-17 `ec329f5` Prune 60 reissued-id duplicate awards (WV 57, DE 2, KS 1)
 
 ## Current warnings
 
-- row counts: Awards: 4459 → 7173 (+61%)
-- row counts: Events: 508 → 574 (+13%)
-- row counts: Orgs: 2771 → 4201 (+52%)
-- null rates: Awards.activityType: 16.01% → 32.62% empty (+16.6pp) — 2340 of 7173 rows
-- stale drift: Awards: 3265 of 7173 rows (45.52%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
-- stale drift: Orgs: 1133 of 4201 rows (26.97%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
-- duplicate awards: 60 stale awards are exact copies of a live one (RCJ reissued their ids): WV 57, DE 2, KS 1 — review `prune_awards.py --generate`, then --apply
+- row counts: Awards: 4459 → 7245 (+62%)
+- row counts: Events: 508 → 591 (+16%)
+- row counts: Orgs: 2771 → 4302 (+55%)
+- null rates: Awards.activityType: 16.01% → 31.54% empty (+15.5pp) — 2285 of 7245 rows
+- stale drift: Awards: 3627 of 7245 rows (50.06%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
+- stale drift: Orgs: 1399 of 4302 rows (32.52%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
