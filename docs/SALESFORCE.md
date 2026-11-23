@@ -245,6 +245,31 @@ owner's request. Every row went in, non-buyers included.
   - blank state → Florida where the badge had an FFCA region
   - "Station 60" (Phoenix) → `LastName = Unknown`
 
+**Florida Firefighter I & II academies were pushed from a workbook (2026-11-23).**
+The source is the "Florida Academies" tab of `Top50_FF1-2_Academies_RPM_Prospects.xlsx`,
+kept in `data/seeds/fl-academies/`. It lists all 53 training centers the Florida Bureau of
+Fire Standards & Training approves to run the recruit course. Pushed by
+[`scripts/oneoff/sf_push_fl_academies.py`](../scripts/oneoff/sf_push_fl_academies.py).
+- **53 Leads were created.**
+  - `Airtable_Record_Id__c = flacademy:<slug of the academy name>`, so a reordered sheet
+    can't shift keys.
+  - `Airtable_Source_Table__c = FL BFST Firefighter I/II academies`.
+- **Re-running** is safe: it was verified to give 0 created, 53 updated.
+- **`Description`** holds the contact's title, academy type and region. It also holds
+  the workbook's notes and any second contact named there (Frank Ennist at the State Fire
+  College, Teresa Campbell at Daytona State). Rows also on the workbook's national Top 50
+  tab say so.
+- **Every Lead says "confirm contact before outreach",** because the state list is undated.
+- **Gaps, all from the source list:**
+  - First Responder Training Group has no email: it was misprinted on the state list, and
+    the printed text is quoted in its Description.
+  - Marion Technical College has no contact name, so it is `LastName = Unknown`. The email
+    suggests Raquel Freytes.
+  - Barry University has no address, and the Hialeah training facility has no ZIP.
+- **Brevard County Fire Academy** (Chad Cawby) shares the `brevardfl.gov` domain with the
+  FFCA booth Lead Wayne Strawser. They are different people at the same county.
+- **The workbook's national "Top 50 Academies" tab has not been pushed.**
+
 **`Lane` line in `Description` (since 2026-11-17).** The `orgs` segment's
 `description_parts` include `("Lane", "BD Lanes")`. `BD Lanes` is the code-owned
 shortlist lane (`RPM`, `Fire/EMS`), kept current on decided rows too, so a Target fire
