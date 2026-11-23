@@ -34,7 +34,8 @@ Follow this order at the end of a session, or after a meaningful chunk of work:
   `reports-before-cleanup` is the intermediate state and can be ignored.)
 
 ## Remote
-Private GitHub repo: `github.com/khanzuhair55/airotone-api`. Push/pull via the
+Private GitHub repo: `github.com/khanzuhair55/lead-api` (renamed from `airotone-api`
+on 2026-11-23; `origin` is `github-khanzuhair55:khanzuhair55/lead-api.git`). Push/pull via the
 `github-khanzuhair55` SSH host alias (see `~/.ssh/config`) — not plain `github.com`,
 which resolves to a different account's key on this machine.
 
