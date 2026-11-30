@@ -4,7 +4,7 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-11-29 08:04 UTC  
+**Last run:** 2026-11-30 08:04 UTC  
 **Status:** WARN
 
 ## Checks
@@ -18,10 +18,10 @@ two incidents that motivated it.
 | WARN | row counts | Opportunities: 459 → 514 (+12%) |
 | WARN | row counts | Orgs: 2771 → 4449 (+61%) |
 | WARN | null rates | Awards.activityType: 16.01% → 32.81% empty (+16.8pp) — 2470 of 7529 rows |
-| WARN | stale drift | Awards: 3697 of 7529 rows (49.1%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py |
-| WARN | stale drift | Orgs: 1387 of 4449 rows (31.18%) not in this run's payload (baseline 725) — growing; consider prune_awards.py |
+| WARN | stale drift | Awards: 3698 of 7529 rows (49.12%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py |
+| WARN | stale drift | Orgs: 1389 of 4449 rows (31.22%) not in this run's payload (baseline 725) — growing; consider prune_awards.py |
 | OK | duplicate awards | no stale award is an exact copy of a live one |
-| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 70 · 7–29 days 1533 · 30+ days 280 · before 2026-10-19 1814 |
+| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 65 · 7–29 days 1538 · 30+ days 281 · before 2026-10-19 1814 |
 
 ## Row counts
 
@@ -46,8 +46,8 @@ upserts, so anything RCJ stops returning stays. Not an error — see
 
 | table | in base | touched by sync | stale | rate |
 | --- | --- | --- | --- | --- |
-| Awards | 7529 | 3832 | 3697 | 49.1% |
-| Orgs | 4449 | 3062 | 1387 | 31.18% |
+| Awards | 7529 | 3831 | 3698 | 49.12% |
+| Orgs | 4449 | 3060 | 1389 | 31.22% |
 
 ## How long stale awards have been missing
 
@@ -57,9 +57,9 @@ award is really gone. Tracking began 2026-10-19.
 
 | missing for | awards |
 | --- | --- |
-| 1–6 days | 70 |
-| 7–29 days | 1533 |
-| 30+ days | 280 |
+| 1–6 days | 65 |
+| 7–29 days | 1538 |
+| 30+ days | 281 |
 | before 2026-10-19 | 1814 |
 
 ## Null rates on scoring fields
