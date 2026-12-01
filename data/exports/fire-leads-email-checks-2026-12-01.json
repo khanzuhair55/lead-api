@@ -1,0 +1,700 @@
+{
+ "agomez@miamigov.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "smtp_unreachable"
+ },
+ "agothard@washingtonfl.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "akrause@fmbfirefl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "alfred.mcclendon@citruscountyfire.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "balderson@barry.edu": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "barrs2020@gmail.com": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable (personal Gmail)"
+ },
+ "brian.twiss@districtgov.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "bsmith@h3adventures.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "bush4j@manateeschools.net": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "cande.flores@abilenetx.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "ccfire@capecoral.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "chad.cawby@brevardfl.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "invalid",
+  "substatus": "mailbox_not_found"
+ },
+ "charles.joseph@sarasotacountyschools.net": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "contact_omb@monroecounty-fl.gov": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "cpavlos@capecoral.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "craig.stevens@citruscountyfire.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "cwolfe@gnfire.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "cwtaylor@sjcfl.us": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "daniel.talbert@fctc.edu": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "david.dittman@tampagov.net": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "smtp_unreachable"
+ },
+ "devitt-ryan@monroecounty-fl.gov": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "donald.desmond@copbfl.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "smtp_unreachable"
+ },
+ "dpronovost@volusia.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "dray@pascocountyfl.net": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "eugenia.tucker@myfloridacfo.com": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "ewilliams@coralsprings.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "greylisted"
+ },
+ "fire.rescue@brevardfl.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "fire@miamigov.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "smtp_unreachable"
+ },
+ "fire@myescambia.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "fireadmin@sjcfl.us": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "firechief@hollywoodfl.org": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "fireinfo@citruscountyfire.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "firemarshal@flaglercounty.gov": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "firetrax@mac.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "forwardk@hcflgov.net": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "gaspinwall@flaglercounty.gov": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "gfoss@cityofpensacola.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "hameld@palmbeachstate.edu": {
+  "checked": "2026-11-23 trial",
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "harpere@lake.k12.fl.us": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "hgibbs@puntagordafl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "ikemp@templeterrace.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": ""
+ },
+ "info@irsc.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": true,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "james.craw@polk-fl.net": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "james.stables@brevardfl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jarichar@myescambia.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jbala@puntagordafl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jbarron@washingtonfl.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jenifer.robbins@titusville.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jgonzalez@davie-fl.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": ""
+ },
+ "jking@crossplainssolutions.com": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "john.hustoles@titusville.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "johnrwa@leeschools.net": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "jrusso@hollywoodfl.org": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "karth@sancarlosfire.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "keaston@englewood-fire.com": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": ""
+ },
+ "kermit.washington@tsc.fl.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "kgranberg@gulfcoast.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "klarson2@ecsdfl.us": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "kleinw@easternflorida.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "kpaulnoe@mdc.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "kpowell@englewood-fire.com": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "kreed7@hccfl.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "larry.taylor@southflorida.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "lemonsr@chipola.edu": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "lewissa@seminolestate.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "lingow@phsc.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "lloydg@nwfsc.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "marfongella.steven@spcollege.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mark.j.wilson@browardschools.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mchoate@immfire.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mdfrd@miamidade.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mdresku@yahoo.com": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "micarpen@fscj.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mjimenez@northcollierfire.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "invalid",
+  "substatus": "mailbox_not_found"
+ },
+ "mkemp@irsc.edu": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "mnixon8484@yahoo.com": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "mrussell@capecoral.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": ""
+ },
+ "nickolas.tuten@offba.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "nicolas.morgado@miamidade.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "osceolafirerescue@osceola.org": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "paulshannon@polk-county.net": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "payton.jones@mlbfl.org": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "phund@pbc.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "raquel.freytes@marion.k12.fl.us": {
+  "checked": "2026-11-23 trial",
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "rbarnes@davie-fl.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable (domain accepts all mail)"
+ },
+ "records@sumtercountyfl.gov": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "greylisted"
+ },
+ "rgonzalez@braxton.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "rhevia@miamigov.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "unknown",
+  "substatus": "smtp_unreachable"
+ },
+ "rob.hanson@sumtercountyfl.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": ""
+ },
+ "robert.goldenberg@districtgov.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "ruok710@yahoo.com": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "sdisbrow@hialeahfl.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "smerritt@psd.plantation.org": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "risky",
+  "substatus": "catch_all"
+ },
+ "swirth@fmbfirefl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "taryn.nel@wjarc.com": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "tbraley2@valenciacollege.edu": {
+  "catch_all": true,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "thomas.brown@fgc.edu": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "tmhfire@outlook.com": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "tony.dawkins@sumtercountyfl.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable (domain accepts all mail)"
+ },
+ "tracey.higdon@fgc.edu": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "training@abilenetx.gov": {
+  "catch_all": false,
+  "checked": "2026-12-01",
+  "role_account": true,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "vpalmateer@gnfire.org": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "wayne.strawser@brevardfl.gov": {
+  "catch_all": null,
+  "checked": "2026-12-01",
+  "role_account": false,
+  "status": "safe",
+  "substatus": "deliverable"
+ },
+ "xmiranda@templeterrace.gov": {
+  "checked": "2026-11-23 trial",
+  "status": "safe",
+  "substatus": "deliverable"
+ }
+}

@@ -6,6 +6,50 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-12-01 — fire-lead research spent ~1,200 Firecrawl credits on PDFs while counting 57
+
+**Commit:** this one.
+
+**Symptom.** `research_fire_leads.py` finished with "57 credits by our count ... cap 250".
+The free credit-usage check printed by the same run read `Balance 5999 -> 4732: 1267
+credits net of refunds`. The cap never triggered because the counter never saw the spend.
+
+**Cause.** When the free fetch failed, the fallback mapped a department's site and scraped
+the top results. Some of those, and some search hits, were long PDFs:
+- Brevard County's fire assessment report, scraped twice
+- Bonita Springs' 2021–22 budget and its budget-hearing minutes
+- probably Cape Coral and Hialeah documents too
+
+Firecrawl bills **1 credit per PDF page**. The client added a fixed 1 credit per scrape,
+whatever the response said it cost. The v2 docs state per-page PDF billing and the
+`parsers: [{"type": "pdf", "maxPages": N}]` cap. The plan named that cap, but the code
+never set it. Feedback refunds don't cover PDF pages.
+
+**Fix** (`scripts/oneoff/firecrawl_api.py`). Four independent guards:
+1. `scrape()` refuses document URLs before any call. That covers `.pdf` and Office files,
+   `/DocumentCenter/`, `/docs/default-source/` and `/files/<hash>/`. `pick_pages()` in the
+   research script also drops them from map's list.
+2. Every scrape sends `parsers: [{"type": "pdf", "maxPages": 2}]`, in case a PDF arrives
+   without a telltale URL.
+3. `_bill()` counts the response's own `creditsUsed`. Any single call over `MAX_PER_CALL`
+   (5) raises `OutOfCredits` and stops the run, with progress saved.
+4. `guard()` reads the real balance after every lead (that endpoint is free) and stops when
+   the balance has fallen by more than the cap since the run started.
+
+**Also fixed in the same pass:**
+- Two runs started 5 minutes apart and overlapped. Both researched the same 13 leads, and
+  each overwrote the other's JSON. There is now an OS file lock,
+  `data/exports/.fire-enrichment.lock`, held by `run_fire_enrichment.py` for the whole
+  chain. Saves now merge into the file on disk rather than replacing it.
+- `requests`' read timeout applies per chunk, so a slow server held one free fetch for
+  minutes. Free fetches now have a hard 25-second, 3 MB limit per page.
+
+**Lesson.** Measure spend from the provider's own numbers, not a price table. The free
+balance check was printed at the end of the run; it should have been the thing enforcing
+the cap.
+
+---
+
 ## 2026-10-19 — excluded names stayed ticked in Airtable; decided orgs came back as their twins
 
 **Commit:** this one.

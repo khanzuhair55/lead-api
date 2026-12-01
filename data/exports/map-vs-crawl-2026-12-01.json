@@ -1,0 +1,86 @@
+{
+ "start": 6008,
+ "end": 6000,
+ "results": [
+  {
+   "method": "map + scrape",
+   "reported": 3,
+   "pages": [
+    "https://www.ocoee.org/1294/Fire-Department [200]",
+    "https://ocoee.org/Directory/Home/SingleStaff [500]"
+   ],
+   "found_on": null,
+   "notes": [
+    "scrape feedback: refunded 1",
+    "scrape feedback: no job id",
+    "map feedback: refunded 1"
+   ],
+   "map_top": [
+    "https://www.ocoee.org/1294/Fire-Department",
+    "https://ocoee.org/Directory/Home/SingleStaff",
+    "https://ocoee.org/336/Citizens-Advisory-Council-for-Fire-Depar",
+    "https://ocoee.org/345/Police-Firefighters-Retirement-Trust-Fun",
+    "https://ocoee.org/711/City-Staff"
+   ],
+   "seconds": 63.4,
+   "balance_delta": 0,
+   "dept": "Ocoee Fire Department"
+  },
+  {
+   "method": "capped crawl",
+   "reported": 1,
+   "pages": [
+    "https://www.ocoee.org/Departments/Fire/ [404]"
+   ],
+   "found_on": null,
+   "notes": [
+    "status completed, 1/1 pages"
+   ],
+   "seconds": 63.0,
+   "balance_delta": 1,
+   "dept": "Ocoee Fire Department"
+  },
+  {
+   "method": "map + scrape",
+   "reported": 3,
+   "pages": [
+    "https://www.ci.punta-gorda.fl.us/government/fire [200] <- chief",
+    "https://www.ci.punta-gorda.fl.us/sitemap-staffdirectory.xml [200]"
+   ],
+   "found_on": "https://www.ci.punta-gorda.fl.us/government/fire",
+   "notes": [
+    "scrape feedback: refunded 0",
+    "scrape feedback: refunded 1",
+    "map feedback: refunded 0"
+   ],
+   "map_top": [
+    "https://www.ci.punta-gorda.fl.us/government/fire",
+    "https://www.ci.punta-gorda.fl.us/sitemap-staffdirectory.xml",
+    "https://www.ci.punta-gorda.fl.us/i-want-to/advanced-components/list-detail-pages/staff-directory-list",
+    "https://www.ci.punta-gorda.fl.us",
+    "https://www.ci.punta-gorda.fl.us/government/building"
+   ],
+   "seconds": 29.5,
+   "balance_delta": 2,
+   "dept": "City of Punta Gorda Fire Department"
+  },
+  {
+   "method": "capped crawl",
+   "reported": 5,
+   "pages": [
+    "https://www.ci.punta-gorda.fl.us/government/fire [200] <- chief",
+    "https://www.ci.punta-gorda.fl.us/government/fire/fire-training-ems [200]",
+    "https://www.ci.punta-gorda.fl.us/government/fire/fire-prevention-safety [200]",
+    "https://www.ci.punta-gorda.fl.us/government/fire/fire-inspections-permitting [200]",
+    "https://www.ci.punta-gorda.fl.us/government/fire/ops-suppression [200]"
+   ],
+   "found_on": "https://www.ci.punta-gorda.fl.us/government/fire",
+   "notes": [
+    "status completed, 5/5 pages"
+   ],
+   "seconds": 13.0,
+   "balance_delta": 5,
+   "dept": "City of Punta Gorda Fire Department"
+  }
+ ]
+}
