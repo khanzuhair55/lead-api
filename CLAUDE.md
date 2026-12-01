@@ -70,6 +70,9 @@ When a change affects any of these, update it as part of the same commit:
   (External Client App, FLS, custom fields), the per-segment rollout and what
   each blocked segment is waiting on, and the open decisions (enrichment
   precedence, duplicate records, cadence).
+- `docs/FIRECRAWL.md` — Firecrawl use for lead enrichment (the fire-lead scripts in
+  `scripts/oneoff/`): what each call costs, the spend guards, which leads get paid
+  research, the spend log and open items. Update the spend log after any paid run.
 - `docs/RURAL_PIPELINE.md` — the `Rural Pipeline` Airtable base (separate from the
   main base `AIRTABLE_BASE_ID` points to): how its two tables are synced from
   the main base's four target views, the Salesforce-staging role it plays, and

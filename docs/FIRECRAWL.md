@@ -1,0 +1,226 @@
+# Firecrawl: web research and email checks for leads
+
+Used to fill in lead details the free sources don't have: the decision-maker's name, email
+and phone, the department's general inbox, and whether an email is deliverable. So far it
+has been used only for the 100 fire leads already in Salesforce (FFCA booth scans, website
+sign-ups, FL BFST academies). Output is a CSV for marketing. **Nothing here writes to
+Salesforce or Airtable.**
+
+## Account and access
+
+- **Key.** `FIRECRAWL_API_KEY` in `.env`, which git ignores. It must never go into a
+  script, a doc or a commit. The 2026-12-01 commit was checked for it.
+- **Two ways in, with different tools:**
+
+  | Route | Used by | Has | Lacks |
+  |---|---|---|---|
+  | REST API, `https://api.firecrawl.dev/v2`, with the key | the scripts below | everything: scrape, map, search, crawl, credit usage, feedback, data providers | — |
+  | Claude chat connector | ad-hoc research in a Claude session (the 2026-11-23 trial) | search, scrape, data-provider catalogue, feedback | map, crawl, credit usage, monitor |
+
+- **Claude cannot spend the key.** In Claude Code's auto mode, the permission check
+  blocks Claude from running scripts that use it. Claude writes and tests the scripts
+  without credits, and the owner runs them. A second run while one is going refuses to
+  start (see "Guards").
+- **Balance:** `GET /v2/team/credit-usage` → `data.remainingCredits`. It's free, and
+  every script prints it before and after. The balance was 4,703 after the 2026-12-01
+  run.
+
+## What we use, and what it costs
+
+Prices are this team's, as measured on 2026-12-01. Where the catalogue lists a higher
+public price, the team price is the one in this table.
+
+| Need | Call | Credits |
+|---|---|---|
+| Find the staff or chief page on a site | `POST /v2/map` from the site root, with `search: "fire chief staff command leadership director"`, `limit: 20` | 1 per call |
+| Read one page | `POST /v2/scrape`, `formats: ["markdown"]`, `onlyMainContent: false`, `proxy: "auto"`, `parsers: [{"type":"pdf","maxPages":2}]` | 1 per page; **a PDF is 1 per PDF page** |
+| Web search, only when a lead has no website | `POST /v2/search`, `limit: 5` | 2 per 10 results |
+| Is this email deliverable? | `POST /v2/scrape` with `{"alexandria": {"provider": "orbisearch", "capability": "people/email-verify", "options": {"email": …}}}` | 1 (the public price is 5) |
+| Balance | `GET /v2/team/credit-usage` | free |
+
+Verdicts are `safe`, `risky` (usually a catch-all domain or webmail), `invalid` (it
+will bounce) or `unknown` (the mail server didn't answer). On a catch-all domain,
+`safe` only proves the domain accepts mail, so treat it as weak.
+
+**Map + scrape, not crawl.** Tested on Ocoee and Punta Gorda, two sites the free fetch
+can't read (`compare_map_vs_crawl.py`, results in `data/exports/map-vs-crawl-2026-12-01.json`):
+
+| | Map + scrape | Crawl capped at 5 pages |
+|---|---|---|
+| Punta Gorda | found the chief; 2 credits net | found the chief; 5 credits |
+| Ocoee | ranked the right page first; missed the chief only because `onlyMainContent: true` stripped the side panel (now `false`) | started from the dead registry link, got a 404 and stopped |
+
+### Not used, and why
+- **`/v2/crawl`.** It charges for every page it reads, useful or not, and can't recover
+  from a dead starting URL.
+- **JSON, `query` and `summary` formats** (+4 credits a page) **and `/v2/agent`** (a few
+  hundred credits a run). Names, emails and phones are pulled out locally with regex
+  instead, which is free.
+- **Search with `scrapeOptions`.** It bills every result as a scrape. We search once and
+  then fetch the results ourselves, free first.
+- **Batch scrape.** It costs the same per page and shares the stricter crawl rate limit.
+
+## Feedback refunds
+
+Firecrawl gives back 1 credit for each job rated with feedback, up to a daily limit.
+Every rating is honest: `good` only when that job produced what we needed, otherwise
+`bad` or `partial` with what was missing.
+
+- **Map and scrape:** `POST /v2/feedback` with `endpoint`, `jobId` and `rating`.
+- **Search:** `POST /v2/search/{id}/feedback`, listing the useful results in
+  `valuableResults`.
+- **Email checks:** `POST /v2/feedback` with `endpoint: "alexandria"` and the result's
+  `feedbackToken` in `tokens`. `definite` (safe or invalid) is rated `good`; anything else
+  is `partial`. The probe hides the token when it prints the response.
+- **Observed on 2026-12-01:**
+  - research: 47 of 57 calls refunded
+  - email checks: 73 of 87 refunded
+  - repeat jobs on the same website sometimes get nothing
+  - **PDF pages are never refunded**
+
+## Guards
+
+A silent overspend on 2026-12-01 is why these exist: about 1,200 credits went on long
+PDFs while the script counted 1 credit per scrape. The full story is in `FIXES.md`.
+
+1. **Document links are never scraped:** `.pdf`, Office files, `/DocumentCenter/`,
+   `/docs/default-source/` and `/files/<hash>/`. Every scrape also caps PDF parsing at 2
+   pages.
+2. **Cost is counted from each response's `creditsUsed`.** Any single call over 5 credits
+   stops the run.
+3. **The real balance is checked after every lead** (and every 10 email checks). The run
+   stops once the balance has fallen by more than the cap.
+4. **Free fetch always comes first.** Firecrawl is used only when a site blocks a plain
+   request or finds nobody. A free fetch has a hard limit of 25 seconds and 3 MB per page.
+5. **No retries on billable errors.** A 403, 404 or 5xx page is billed, so it isn't
+   retried. A 429 is waited out (that isn't billed), and a 402 (out of credits) stops the
+   run.
+6. **At most one paid call every 6.5 seconds**, to stay under the Free plan's 10 per
+   minute.
+7. **One run at a time.** An OS file lock (`data/exports/.fire-enrichment.lock`, which git
+   ignores) is released automatically when the process ends. Saves merge into the file on
+   disk rather than replacing it.
+8. **Every step can be resumed.** Progress is saved after each lead or email, and a
+   re-run skips what's done. No email address is ever checked twice.
+
+## The scripts
+
+All are in `scripts/oneoff/`. One command runs the whole chain:
+
+```
+python scripts/oneoff/run_fire_enrichment.py --dry-run          # free: what would run
+python scripts/oneoff/run_fire_enrichment.py                    # research cap 250, verify cap 150
+python scripts/oneoff/run_fire_enrichment.py --redo-not-found   # one more try for paid misses
+python scripts/oneoff/verify_fire_emails.py --probe a@b.gov     # 1 credit, prints the raw reply
+```
+
+| Step | Script | Writes | Credits |
+|---|---|---|---|
+| Grants | `fetch_fire_grants.py` (USAspending AFG, FP&S and SAFER since FY2022) | `data/seeds/usfa-afg-safer-awards-2026-12-01.csv` | free, no key |
+| 1. Research | `research_fire_leads.py` | `data/exports/fire-leads-research-candidates-2026-12-01.json` | cap 250 |
+| 2. Extract | `extract_fire_research.py` | `data/exports/fire-leads-research-auto-2026-12-01.json` | free |
+| 3. Verify | `verify_fire_emails.py` | `data/exports/fire-leads-email-checks-2026-12-01.json` | cap 150 |
+| 4. Build | `enrich_fire_leads.py` | `data/exports/fire-leads-enriched-2026-11-23.csv` | free |
+
+The Firecrawl client itself is `firecrawl_api.py`.
+
+**Who gets what:**
+
+| Leads | Free sources | Firecrawl | Email check |
+|---|---|---|---|
+| FFCA booth departments (20) | yes | yes, if free finds nobody | lead, chief, inbox |
+| FFCA booth non-departments (5: vendor, architect, peer-support groups) | — | — | lead only |
+| FL academies whose contact already runs the program (31) | yes, for the inbox | — | lead |
+| FL academies whose contact doesn't (22) | yes | yes, if free finds nobody | lead, chief, inbox |
+| Website sign-ups (22) | yes | **never** (owner's decision, 2026-11-23) | **never** |
+
+**Free sources:**
+- the FFCA SERP ERC contact-list PDF
+- the department's own site: the registry website or the lead's email domain, plus up to
+  4 linked staff or contact pages
+- the USFA national registry (`data/seeds/usfa-registry-national-2026-11-19.csv`)
+- USAspending grants
+
+**How a buyer is chosen (`extract_fire_research.py`):**
+- **Name.** Taken from "Fire Chief \<Name\>" or "\<Name\>, Fire Chief" (for a college,
+  the academy or program director), on the department's own domain. Rejected:
+  - deputy, assistant or retired titles
+  - a name followed by its own lower title
+  - common words, months and placeholders such as `Unknown`
+- **FFCA PDF.** A name only counts when the department's name directly follows it on the
+  same row.
+- **Other sites** (news, social) are used only when the department's own site has nothing,
+  and are flagged "check".
+- **Email.** Either published, or guessed from the lead's own address pattern (first.last,
+  flast, …) on the lead's domain. A guess is always labelled in `buyer_email_basis`.
+- **Hand-checked research wins.** `data/exports/fire-leads-research-2026-11-23.json` is
+  checked by hand and always overrides the automatic result. `research_source` says which
+  one a row used.
+
+## Spend log
+
+| Date | What | Credits |
+|---|---|---|
+| 2026-11-23 | 10-lead trial through the chat connector. Question-style scrapes cost 5 each. | 48 |
+| 2026-12-01 | 4-lead research test | 8 |
+| 2026-12-01 | Map vs crawl test | 8 net |
+| 2026-12-01 | Verifier probe | 1 |
+| 2026-12-01 | Full run. Research counted 57, but the balance fell 1,267 (the PDF bug). Two overlapping runs added ~35. | ~1,300 |
+| 2026-12-01 | Email checks, about 140, mostly refunded | ~28 net |
+
+On 2026-12-01 the balance went from 6,008 to 4,703. With today's guards, the same run
+would cost about 100 credits.
+
+## Results (2026-12-01)
+
+The CSV has 100 rows. 58 name a buyer; for 36 of them the lead is the buyer.
+
+| | Count |
+|---|---|
+| Booth + academy lead emails | 60 safe, 11 risky, 4 unknown, **2 invalid**, 1 no email |
+| Buyer emails | 43 safe, 4 risky, 1 unknown, 1 invalid |
+| Department inboxes | 15 |
+| Leads with federal grants | 32 |
+| Registry matches | 59 |
+
+Two addresses will bounce: `chad.cawby@brevardfl.gov` and
+`mjimenez@northcollierfire.com`. The extractor was checked against the 10 hand-reviewed
+trial leads: it named no wrong person, agreed on 2, and missed 3.
+
+# Open items
+
+## 1. 40 leads have no buyer
+22 of them are website sign-ups, which get free sources only. The paid misses are mostly
+county sites where the chief is named only inside PDFs or on pages map didn't rank.
+Options:
+- research by hand
+- the catalogue's `people_company_search`
+- a PDF scrape capped at 2 pages for a known staff-directory PDF
+
+None has been tried yet.
+
+## 2. Names that need a human check
+These are flagged in `research_note`:
+- Barron (Washington County): Facebook only
+- Hevia (City of Miami): miami.gov, which isn't the domain of the lead's email
+- DeWitt (Bonita Springs): from a 2021 budget
+
+Anything with a `buyer_email_basis` of "guessed" was verified, but a catch-all `safe` is
+weak.
+
+## 3. Nothing goes to Salesforce yet
+The CSV goes to marketing first; Salesforce writes wait for their approval. Where enriched
+values would live, and which wins, is open in
+[SALESFORCE.md](SALESFORCE.md#2-enrichment-precedence--undecided).
+
+## 4. Monitoring is not set up
+The full Firecrawl MCP server (`https://mcp.firecrawl.dev/v2/mcp`) adds `monitor_*`, which
+would watch target departments for a new chief, a bid or a budget change. That is the
+main thing it offers beyond the API we already use. It isn't configured. If it ever is,
+it goes in `~/.claude.json` at local scope, not in `.mcp.json`, which would commit the
+key.
+
+## 5. A national prospect list is not built
+The registry supports a list of career departments with 50+ career firefighters, joined
+to grants. It hasn't been built. Don't apply the "no volunteers" filter to existing warm
+leads.

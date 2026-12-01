@@ -235,6 +235,7 @@ working timeouts, the only way to build one) Â· `run_guard.py` (30-minute cap) Â
 - [SCHEMA.md](docs/SCHEMA.md): the live Airtable schema, field by field
 - [SHORTLISTING.md](docs/SHORTLISTING.md): BD scoring, tuning knobs, data quirks
 - [SALESFORCE.md](docs/SALESFORCE.md): Salesforce setup, segments, open decisions
+- [FIRECRAWL.md](docs/FIRECRAWL.md): Firecrawl lead research and email checks: costs, guards, scripts, spend log
 - [FACILITIES.md](docs/FACILITIES.md): the Facilities table and how it was built
 - [RURAL_PIPELINE.md](docs/RURAL_PIPELINE.md): the separate `Rural Pipeline` base, and why no code uses it
 - `CLAUDE.md`: working conventions and the full open-items log, written for Claude Code
