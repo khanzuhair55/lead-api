@@ -120,7 +120,7 @@ python scripts/oneoff/verify_fire_emails.py --probe a@b.gov     # 1 credit, prin
 | 1. Research | `research_fire_leads.py` | `data/exports/fire-leads-research-candidates-2026-12-01.json` | cap 250 |
 | 2. Extract | `extract_fire_research.py` | `data/exports/fire-leads-research-auto-2026-12-01.json` | free |
 | 3. Verify | `verify_fire_emails.py` | `data/exports/fire-leads-email-checks-2026-12-01.json` | cap 150 |
-| 4. Build | `enrich_fire_leads.py` | `data/exports/fire-leads-enriched-2026-11-23.csv` | free |
+| 4. Build | `enrich_fire_leads.py` | `data/exports/fire-leads-enriched-2026-11-23.csv` and `data/exports/fire-leads-marketing-2026-12-01.csv` | free |
 
 The Firecrawl client itself is `firecrawl_api.py`.
 
@@ -156,6 +156,42 @@ The Firecrawl client itself is `firecrawl_api.py`.
 - **Hand-checked research wins.** `data/exports/fire-leads-research-2026-11-23.json` is
   checked by hand and always overrides the automatic result. `research_source` says which
   one a row used.
+
+## Marketing CSV
+
+`enrich_fire_leads.py` writes two files from the same rows, so they can't drift apart:
+- **`data/exports/fire-leads-enriched-2026-11-23.csv`** (45 columns): the working copy
+  for checking. It keeps every source, match and basis column.
+- **`data/exports/fire-leads-marketing-2026-12-01.csv`** (25 columns): what marketing
+  gets. The email checks are in plain words (Deliverable, Risky, Will bounce,
+  Unverified), the Salesforce placeholder `Unknown` is blanked out, and one **Notes**
+  column carries the confidence and any "check this" warning.
+
+Each marketing column already records the Salesforce Lead field it would go into: the
+`MARKETING` list in `enrich_fire_leads.py`. That's the starting point for a
+Salesforce-specific export.
+
+| Marketing column | Salesforce Lead field |
+|---|---|
+| Source | `Airtable_Source_Table__c` |
+| Company, First Name, Last Name, Email, Phone, City, State, Website | the standard field of the same name (pushes already write these) |
+| Title | `Title` exists, but the pushes put it in Description today |
+| Email Check | Description |
+| Department Type, Career Firefighters, Stations, Size | Description |
+| Federal Grants (FY22+), Grant Total ($) | Description |
+| Buyer Name, Title, Email, Email Check, Phone | Description; a Lead has no field for a second person |
+| Department Inbox | Description |
+| Notes | Description |
+| Salesforce Key | `Airtable_Record_Id__c` (the match key) |
+
+Before a Salesforce push:
+- **Field permissions.** `Title` and any new custom fields need field-level security
+  for the integration user (see [SALESFORCE.md](SALESFORCE.md)).
+- **Where the buyer goes.** Lump it into Description, add custom fields (`Buyer_Name__c`
+  and so on), or make the buyer a Lead of their own. That's the open enrichment-precedence
+  decision.
+- **`LastName` can't be blank.** The push sends `Unknown`, which is the research queue
+  convention.
 
 ## Spend log
 
@@ -209,7 +245,9 @@ Anything with a `buyer_email_basis` of "guessed" was verified, but a catch-all `
 weak.
 
 ## 3. Nothing goes to Salesforce yet
-The CSV goes to marketing first; Salesforce writes wait for their approval. Where enriched
+The CSV goes to marketing first; Salesforce writes wait for their approval. The
+marketing CSV's columns already say which Lead field each would go into (see "Marketing
+CSV"). A Salesforce-specific export is still to be built. Where enriched
 values would live, and which wins, is open in
 [SALESFORCE.md](SALESFORCE.md#2-enrichment-precedence--undecided).
 

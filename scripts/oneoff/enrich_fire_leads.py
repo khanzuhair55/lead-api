@@ -21,7 +21,7 @@ Three layers, none of which writes to Salesforce or Airtable:
    `CHECKS` (`verify_fire_emails.py`). Website sign-ups get free sources only and no checks
    (owner's decision, 2026-11-23). `run_fire_enrichment.py` runs the whole chain.
 
-    python scripts/oneoff/enrich_fire_leads.py            # full CSV
+    python scripts/oneoff/enrich_fire_leads.py            # full CSV + marketing CSV
     python scripts/oneoff/enrich_fire_leads.py --trial    # only rows that have research
 """
 
@@ -47,6 +47,7 @@ CHECKS = os.path.join(EXPORTS, "fire-leads-email-checks-2026-12-01.json")    # v
 GRANTS = os.path.join(SEEDS, "usfa-afg-safer-awards-2026-12-01.csv")  # fetch_fire_grants.py
 OUT_FULL = os.path.join(EXPORTS, "fire-leads-enriched-2026-11-23.csv")
 OUT_TRIAL = os.path.join(EXPORTS, "fire-leads-trial-2026-11-23.csv")
+OUT_MARKETING = os.path.join(EXPORTS, "fire-leads-marketing-2026-12-01.csv")
 
 STATE_CODE = {v: k for k, v in ev.STATES.items()}
 
@@ -87,7 +88,7 @@ COLUMNS = [
     "buyer_name", "buyer_title", "buyer_email", "buyer_email_status", "buyer_email_basis",
     "buyer_phone", "dept_email", "dept_email_status", "current_website",
     "research_source", "research_source_url", "research_confidence", "research_note",
-    "lead_notes", "sf_key", "fdid", "registry_match",
+    "sf_key", "fdid", "registry_match",
 ]
 
 
@@ -186,6 +187,85 @@ def size_tier(reg):
     return "large (100+)" if career >= 100 else "mid (25-99)" if career >= 25 else "small (<25)"
 
 
+# ── marketing CSV ──────────────────────────────────────────────────────────────
+# A short file for marketing, built from the same rows as the full CSV so the two can't
+# drift. Each column records where it would go on a Salesforce Lead, for the day these are
+# pushed. Pushes so far write Company, FirstName, LastName, Email, Phone, Website, Street,
+# City, State, PostalCode, Status, Description and the two custom fields; Title is a
+# standard field the pushes don't write yet (it goes in Description), and there is no Lead
+# field for a second person, size or grants, so those go in Description until custom
+# fields exist. See docs/FIRECRAWL.md, "Marketing CSV".
+STATUS_LABEL = {"safe": "Deliverable", "risky": "Risky", "invalid": "Will bounce",
+                "unknown": "Unverified"}
+
+
+def email_check(status_text):
+    """'safe (deliverable, domain accepts all mail)' -> 'Deliverable (accepts all mail)'."""
+    if not status_text:
+        return ""
+    word = status_text.split(" ")[0]
+    label = STATUS_LABEL.get(word, word)
+    low = status_text.lower()
+    if "catch" in low or "accepts all" in low:
+        return f"{label} (accepts all mail, so not proof)"
+    if "gmail" in low or "yahoo" in low:
+        return f"{label} (personal address)"
+    return label
+
+
+def notes(r):
+    bits = []
+    conf = r["research_confidence"]
+    if conf and conf not in ("not found",):
+        bits.append(f"Buyer: {conf}")
+    if r["buyer_email"] and "guess" in r["buyer_email_basis"] and "guess" not in conf:
+        bits.append("buyer email is a pattern guess")
+    if r["research_note"] and not r["research_note"].startswith("other names seen"):
+        bits.append(r["research_note"])
+    return "; ".join(bits)
+
+
+# (CSV header, value from a full row, Salesforce Lead field)
+MARKETING = [
+    ("Source", lambda r: r["source"], "Airtable_Source_Table__c"),
+    ("Company", lambda r: r["company"], "Company"),
+    ("First Name", lambda r: r["first_name"], "FirstName"),
+    ("Last Name", lambda r: "" if r["last_name"] == "Unknown" else r["last_name"], "LastName"),
+    ("Title", lambda r: r["title"], "Title (standard; pushes put it in Description today)"),
+    ("Email", lambda r: r["email"], "Email"),
+    ("Email Check", lambda r: email_check(f"{r['email_status']} {r['email_substatus']}".strip()),
+     "Description"),
+    ("Phone", lambda r: r["phone"], "Phone"),
+    ("City", lambda r: r["city"], "City"),
+    ("State", lambda r: r["state"], "State"),
+    ("Department Type", lambda r: r["dept_type"], "Description"),
+    ("Career Firefighters", lambda r: r["career_ff"], "Description"),
+    ("Stations", lambda r: r["stations"], "Description"),
+    ("Size", lambda r: r["size_tier"], "Description"),
+    ("Federal Grants (FY22+)", lambda r: r["fed_grants"], "Description"),
+    ("Grant Total ($)", lambda r: r["fed_grant_total"], "Description"),
+    ("Buyer Name", lambda r: r["buyer_name"], "Description (no second-person field)"),
+    ("Buyer Title", lambda r: r["buyer_title"], "Description"),
+    ("Buyer Email", lambda r: r["buyer_email"], "Description"),
+    ("Buyer Email Check", lambda r: email_check(r["buyer_email_status"]), "Description"),
+    ("Buyer Phone", lambda r: r["buyer_phone"], "Description"),
+    ("Department Inbox", lambda r: r["dept_email"] + (
+        f" ({email_check(r['dept_email_status'])})" if r["dept_email_status"] else ""),
+     "Description"),
+    ("Website", lambda r: r["current_website"] or r["registry_website"], "Website"),
+    ("Notes", notes, "Description"),
+    ("Salesforce Key", lambda r: r["sf_key"], "Airtable_Record_Id__c (match key)"),
+]
+
+
+def write_marketing(rows):
+    with open(OUT_MARKETING, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow([h for h, _, _ in MARKETING])
+        for r in rows:
+            w.writerow([fn(r) for _, fn, _ in MARKETING])
+
+
 BUYER = ("buyer_name", "buyer_title", "buyer_email", "buyer_email_status", "buyer_email_basis",
          "buyer_phone", "research_source_url", "research_confidence", "research_note")
 
@@ -259,7 +339,6 @@ def main():
                                      grants)),
             **{c: r[c] for c in BUYER + ("dept_email", "dept_email_status", "current_website",
                                          "research_source")},
-            "lead_notes": p.get("Description", "").replace("\n", " | "),
             "sf_key": key, "fdid": g("FDID"),
             "registry_match": how + (f" ({MANUAL[key][2]})" if key in MANUAL else ""),
         })
@@ -273,6 +352,8 @@ def main():
     if trial:
         rows = [r for r in rows if r["sf_key"] in research]
 
+    if not trial:
+        write_marketing(rows)
     out = OUT_TRIAL if trial else OUT_FULL
     with open(out, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
@@ -281,6 +362,8 @@ def main():
 
     matched = sum(bool(r["fdid"]) for r in rows)
     print(f"{len(rows)} rows -> {os.path.relpath(out)}")
+    if not trial:
+        print(f"{len(rows)} rows, {len(MARKETING)} columns -> {os.path.relpath(OUT_MARKETING)}")
     print(f"registry matched {matched}; "
           f"ties {sum(r['registry_match'].startswith('tie') for r in rows)}; "
           f"buyer found {sum(bool(r['buyer_name']) for r in rows)} "
