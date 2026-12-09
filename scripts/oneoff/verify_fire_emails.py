@@ -31,7 +31,6 @@ sys.path.insert(0, HERE)
 from paths import EXPORTS  # noqa: E402
 
 import enrich_fire_leads as ef  # noqa: E402
-import extract_fire_research as ex  # noqa: E402
 
 CACHE = os.path.join(EXPORTS, "fire-leads-email-checks-2026-12-01.json")
 
@@ -60,23 +59,25 @@ def load_cache():
     return cache
 
 
-def targets():
-    """[(email, why)] to check, booth and academy leads only, deduplicated."""
-    reviewed = load_json(ef.RESEARCH)
-    auto = load_json(ex.OUT)
+def targets(batch_name=None):
+    """[(email, why)] to check for one batch (fire_batches.py), deduplicated. Leads batch:
+    booth and academy leads only. Prospects: every row not already in Salesforce."""
+    import fire_batches
+    batch = fire_batches.get(batch_name or fire_batches.DEFAULT)
+    reviewed = load_json(batch["reviewed"]) if batch["reviewed"] else {}
+    auto = load_json(batch["auto"])
     out, seen = [], set()
-    with open(ef.OUT_FULL, encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
-            if row["source"] == "Website sign-up":
-                continue
-            key = row["sf_key"]
-            r = {**auto.get(key, {}), **{k: v for k, v in reviewed.get(key, {}).items() if v}}
-            for addr, why in ((row["email"], "lead"), (r.get("buyer_email", ""), "buyer"),
-                              (r.get("dept_email", ""), "inbox")):
-                addr = (addr or "").strip().lower()
-                if addr and "@" in addr and addr not in seen:
-                    seen.add(addr)
-                    out.append((addr, f"{why}: {row['company'][:40]}"))
+    for row in batch["rows"]():
+        if not batch["verify"](row):
+            continue
+        key = row["sf_key"]
+        r = {**auto.get(key, {}), **{k: v for k, v in reviewed.get(key, {}).items() if v}}
+        for addr, why in ((row["email"], "lead"), (r.get("buyer_email", ""), "buyer"),
+                          (r.get("dept_email", ""), "inbox")):
+            addr = (addr or "").strip().lower()
+            if addr and "@" in addr and addr not in seen:
+                seen.add(addr)
+                out.append((addr, f"{why}: {row['company'][:40]}"))
     return out
 
 
@@ -97,6 +98,8 @@ def main():
     ap.add_argument("--cap", type=int, default=150, help="Firecrawl credit cap for this run")
     ap.add_argument("--dry-run", action="store_true", help="list what would be checked; free")
     ap.add_argument("--probe", metavar="EMAIL", help="check one address and show the raw reply")
+    import fire_batches
+    fire_batches.add_arg(ap)
     args = ap.parse_args()
     if not args.dry_run:
         from firecrawl_api import single_run_lock
@@ -118,9 +121,9 @@ def main():
             print("\nNo verdict found in the reply; nothing cached. Send me the output above.")
         return
 
-    todo = [(a, why) for a, why in targets() if a not in cache]
-    print(f"{len(targets())} addresses for booth and academy leads; "
-          f"{len(targets()) - len(todo)} already checked; {len(todo)} to check "
+    todo = [(a, why) for a, why in targets(args.batch) if a not in cache]
+    print(f"[{args.batch}] {len(targets(args.batch))} addresses to check; "
+          f"{len(targets(args.batch)) - len(todo)} already checked; {len(todo)} to check "
           f"(~{len(todo)} credits, cap {args.cap})")
     if args.dry_run:
         for a, why in todo:

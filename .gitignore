@@ -13,3 +13,5 @@ data/base-health.md
 data/leads-shortlist.md
 data/digest.md
 data/exports/.fire-enrichment.lock
+data/exports/firecrawl-feedback-queue.json
+data/exports/firecrawl-feedback-queue.json.tmp

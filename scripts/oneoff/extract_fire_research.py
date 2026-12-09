@@ -60,6 +60,11 @@ NAME = (r"(?P<first>[A-Z][a-z][A-Za-z'\-]*)\s+(?:(?P<mid>[A-Z])\.?\s+)?"
 CHIEF_T = r"Fire\s+Chief"
 DIRECTOR_T = (r"(?:Fire\s+)?(?:Academy|Program|Training)\s+(?:Director|Coordinator|Manager)|"
               r"Director\s+of\s+(?:the\s+)?(?:Fire|Public\s+Safety)[A-Za-z ]{0,30}")
+# Top 50 academies (prospects batch only, so the 2026-11-23 output is unchanged): state and
+# department academies are run by executive directors, superintendents, training chiefs.
+ACADEMY_T = (DIRECTOR_T + r"|Executive\s+Director|Superintendent|Chief\s+of\s+Training|"
+             r"Training\s+Chief|(?:State\s+)?Fire\s+Marshal|Bureau\s+Chief|"
+             r"(?:Institute|Division|Academy|Agency)\s+Director")
 # Words that end up capitalised next to a title but are never part of a name.
 NOT_NAME = set("""fire chief deputy assistant division battalion district department city county
 town village rescue emergency services service office read more about your our the meet
@@ -169,9 +174,12 @@ def snippets(c):
     return out
 
 
-def looks_college(key, company):
+def looks_college(key, company, row=None):
     """A college-run academy (look for its director), as opposed to a fire department or a
-    "College / Fire District" pair, where the fire district's chief is the one to find."""
+    "College / Fire District" pair, where the fire district's chief is the one to find.
+    Rows from fire_batches.py may say so outright with `academy_mode`."""
+    if row and row.get("academy_mode") in ("yes", "no"):
+        return row["academy_mode"] == "yes"
     if "/" in company and re.search(r"fire|rescue", company.split("/")[-1], re.I):
         return False
     tail = company.split("/")[0]
@@ -223,12 +231,21 @@ def extract(row, c):
                any(e.endswith(d) for d in doms)] or \
         [e for e in c.get("emails", []) if INBOX.match(e) and any(e.endswith(d) for d in doms)]
     inboxes.sort(key=lambda e: (0 if e.startswith("fire") else 1, len(e)))
-    out["dept_email"] = inboxes[0] if inboxes else ""
+    if not inboxes and "skip_research" in row:
+        # Prospects batch: city sites often mail from another domain (jacksonville.gov pages,
+        # @coj.net addresses). The research script keeps only addresses from the department's
+        # own pages, so trust those, minus personal webmail.
+        inboxes = sorted((e for e in c.get("inboxes", [])
+                          if e.split("@")[-1] not in WEBMAIL),
+                         key=lambda e: (0 if e.startswith("fire") else 1, len(e)))
+    # Prospect rows may carry a main inbox from their source sheet (fire_batches.py).
+    out["dept_email"] = (inboxes[0] if inboxes else
+                         row.get("dept_email", "") if "skip_research" in row else "")
 
     if c.get("skip"):
         out["research_confidence"] = "not a fire department or academy"
         return out
-    if is_decider(row.get("title")):
+    if is_decider(row.get("title")) and not row.get("force_research"):
         # "Unknown" is the Salesforce placeholder for a missing name, never a person.
         name = " ".join(n for n in (row["first_name"], row["last_name"]) if n and n != "Unknown")
         out.update(buyer_name=name,
@@ -238,8 +255,9 @@ def extract(row, c):
                    buyer_email_basis="the lead's own email")
         return out
 
-    college = looks_college(key, company)
-    title_re = DIRECTOR_T if college else CHIEF_T
+    college = looks_college(key, company, row)
+    title_re = (ACADEMY_T if row.get("academy_mode") == "yes" else
+                DIRECTOR_T if college else CHIEF_T)
     banned = set(ef.core(company).split()) | set(re.sub(r"[^a-z ]", " ",
                                                          row.get("city", "").lower()).split())
     # Only text from the department's own site counts (or a search hit on that site).
@@ -257,7 +275,28 @@ def extract(row, c):
         third_party = bool(hits)
     pdf = None if college else pdf_person(c.get("ffca_pdf", []), company)
 
-    if hits:
+    # Top 50 academies come with a name from the 2026-11-09 sheet: prefer it when the academy's
+    # own site still shows it, and say so when the site shows someone else.
+    sheet = row.get("sheet_lead") if row.get("last_name") else ""
+    if sheet:
+        seen = c.get("sheet_name_seen", "")
+        found = hits.most_common(1)[0][0] if hits else ""
+        same = found and found.split()[-1].lower() == row["last_name"].lower()
+        if seen or same or not found:
+            out.update(buyer_name=f"{row['first_name']} {row['last_name']}",
+                       buyer_title=row["title"], buyer_phone=row.get("phone", ""),
+                       research_source_url=seen or "")
+            out["research_note"] = (
+                "name confirmed on the academy's site" if seen or same else
+                f"name from the Top 50 sheet ({row.get('contact_confidence', '')}); "
+                "not re-confirmed online")
+            hits, third_party, pdf = None, False, None
+        else:
+            out["research_note"] = f"the sheet named {sheet}; the site now shows {found}; check"
+
+    if out["buyer_name"]:
+        pass
+    elif hits:
         name = hits.most_common(1)[0][0]
         url, text, pos = where[name]
         ph = PHONE.search(text[max(0, pos - 150): pos + 250])
@@ -273,7 +312,8 @@ def extract(row, c):
                          "the chief")
         if len(hits) > 1:
             notes.append("other names seen: " + ", ".join(n for n, _ in hits.most_common(4)[1:]))
-        out["research_note"] = "; ".join(notes)
+        out["research_note"] = "; ".join([out["research_note"]] + notes if out["research_note"]
+                                         else notes)
     elif pdf:
         out.update(buyer_name=pdf["name"], buyer_title="Fire Chief", buyer_phone=pdf["phone"],
                    buyer_email=pdf["email"], research_source_url=ef_pdf_url(),
@@ -296,6 +336,12 @@ def extract(row, c):
             out.update(buyer_email=pub[0], buyer_email_basis="published on the department site")
         else:
             pat, domain, basis = pattern_for(row, work_domain, company)
+            if not pat and "skip_research" in row:      # prospects batch only
+                pat, domain, basis = page_pattern(c, mine)
+            if row.get("email") and "skip_research" in row and \
+                    row["last_name"] and out["buyer_name"].endswith(row["last_name"]):
+                pat = None                               # the sheet's own email is below
+                out.update(buyer_email=row["email"], buyer_email_basis="from the Top 50 sheet")
             if pat and "/" not in company:
                 parts = out["buyer_name"].replace(".", "").split()
                 first, lastn = parts[0], [p for p in parts[1:]
@@ -305,6 +351,7 @@ def extract(row, c):
                            buyer_email_basis=f"guessed from the {pat} pattern of {basis}")
     out["research_confidence"] = (
         "name from a third-party page; check" if third_party else
+        "from the Top 50 sheet" if sheet and "not re-confirmed" in out["research_note"] else
         "published" if out["buyer_email_basis"].startswith("published") else
         "name published; email guessed" if out["buyer_email"] else
         "name published; no email")
@@ -329,6 +376,29 @@ def pattern_for(row, work_domain, company):
     return None, None, None
 
 
+def page_pattern(c, mine):
+    """An address pattern learned from the page itself: a staff email on the department's
+    domain whose owner is named in the same text ("John Smith ... jsmith@city.gov").
+    -> (pattern, domain, basis) or Nones. For rows with no lead email to learn from."""
+    # Only text from the department's own pages: an address on a news page must not teach us
+    # the department's pattern. The address's own domain may differ (jacksonville.gov / coj.net).
+    texts = [norm(t) for u, t in snippets(c) if u and base_domain(u) in mine]
+    names = set()
+    for t in texts:
+        for m in re.finditer(NAME, t):
+            if m.group("first").lower() not in NOT_NAME and m.group("last").lower() not in NOT_NAME:
+                names.add((m.group("first"), m.group("last")))
+    for e in c.get("emails", []):
+        local, dom = e.split("@", 1)
+        if dom in WEBMAIL or INBOX.match(e) or not any(e in t.lower() for t in texts):
+            continue
+        for first, last in names:
+            pat = email_pattern(local, first, last)
+            if pat and pat != "last":                    # a bare surname is too weak a match
+                return pat, dom, f"{e} ({first} {last}, named on the page)"
+    return None, None, None
+
+
 def ef_pdf_url():
     return "https://www.ffca.org/assets/docs/SERP/serp%20erc%20contact%20list.pdf"
 
@@ -339,9 +409,20 @@ def rows():
 
 
 def main():
-    with open(CANDIDATES, encoding="utf-8") as fh:
+    import argparse
+    import fire_batches
+    ap = argparse.ArgumentParser()
+    fire_batches.add_arg(ap)
+    args = ap.parse_args()
+    batch = fire_batches.get(args.batch)
+    if not os.path.exists(batch["candidates"]):
+        print(f"[{args.batch}] no research yet ({os.path.relpath(batch['candidates'])}); "
+              "nothing to extract")
+        return
+    with open(batch["candidates"], encoding="utf-8") as fh:
         cands = json.load(fh)
-    by_key = rows()
+    OUT = batch["auto"]
+    by_key = {r["sf_key"]: r for r in batch["rows"]()}
     for r in by_key.values():
         SIBLINGS.setdefault((r["state"], ef.core(r["company"])), []).append(r)
     out = {k: extract(by_key[k], c) for k, c in cands.items() if k in by_key}

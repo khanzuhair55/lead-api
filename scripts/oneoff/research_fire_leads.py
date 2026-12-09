@@ -31,7 +31,6 @@ nobody was found, in which case it is redone once.
 """
 
 import argparse
-import csv
 import html
 import io
 import json
@@ -50,10 +49,10 @@ sys.path.insert(0, HERE)
 
 import enrich_fire_leads as ef  # noqa: E402
 import extract_fire_research as ex  # noqa: E402
+import fire_batches  # noqa: E402
 from firecrawl_api import Firecrawl, OutOfCredits, merge_save, single_run_lock  # noqa: E402
 
-OUT = ex.CANDIDATES
-LOCK = os.path.join(os.path.dirname(OUT), ".fire-enrichment.lock")
+LOCK = os.path.join(os.path.dirname(ex.CANDIDATES), ".fire-enrichment.lock")
 FFCA_PDF = "https://www.ffca.org/assets/docs/SERP/serp%20erc%20contact%20list.pdf"
 VERSION = 2
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -75,6 +74,7 @@ LINK = re.compile(r"chief|staff|command|leadership|administration|directory|cont
                   r"meet|personnel|org", re.I)
 SOCIAL = re.compile(r"(^|[/.])(facebook|instagram|twitter|x|linkedin|youtube|tiktok)\.com", re.I)
 MAP_SEARCH = "fire chief staff command leadership director"
+MAP_SEARCH_ACADEMY = "fire academy director training staff contact"
 
 
 def fetch_free(url):
@@ -133,8 +133,9 @@ class Lead:
 
     def __init__(self, row):
         self.row, self.key, self.company = row, row["sf_key"], row["company"]
-        self.college = ex.looks_college(self.key, self.company)
-        self.title_re = ex.DIRECTOR_T if self.college else ex.CHIEF_T
+        self.college = ex.looks_college(self.key, self.company, row)
+        self.title_re = (ex.ACADEMY_T if row.get("academy_mode") == "yes" else
+                         ex.DIRECTOR_T if self.college else ex.CHIEF_T)
         self.banned = set(ef.core(self.company).split())
         self.texts = []          # (url, text)
 
@@ -142,6 +143,14 @@ class Lead:
         self.texts.append((url, ex.norm(text)))
 
     def found_in(self, url_text_pairs):
+        # A Top 50 row with a name from the sheet is done once that name shows up on a page
+        # along with an email for it (or the sheet already gave one).
+        last = (self.row.get("last_name") or "").lower() if self.row.get("sheet_lead") else ""
+        if last:
+            blob = " ".join(t for _, t in url_text_pairs).lower()
+            if last in blob and (self.row.get("email") or re.search(
+                    rf"[a-z0-9._%+-]*{re.escape(re.sub(r'[^a-z]', '', last))}[a-z0-9._%+-]*@", blob)):
+                return True
         hits, _ = ex.find_people(url_text_pairs, self.title_re, self.banned)
         return bool(hits)
 
@@ -160,7 +169,12 @@ def research(row, ffca, fc, paid_ok):
     if key in NOT_A_DEPARTMENT:
         c["skip"] = "not a fire department or academy; only the lead's email gets checked"
         return c
-    decider = ex.is_decider(row["title"])
+    # force_research: look the decision-maker up even when the row's title looks like one
+    # (Top 50 academies whose contact is unconfirmed or has no email; fire_batches.py).
+    # force_research False: the row already has a confirmed person and email (Top 50
+    # "verified" rows), so it needs no lookup whatever its title says.
+    decider = (ex.is_decider(row["title"]) and not row.get("force_research")) or \
+        row.get("force_research") is False
     c["lead_is_decider"] = decider
     if not paid_ok:
         c["free_only"] = True
@@ -206,6 +220,15 @@ def research(row, ffca, fc, paid_ok):
     for url, text in lead.texts:
         for w in windows(text, CHIEF):
             c["chief_snippets"].append({"url": url, "text": w})
+    # Top 50: where the sheet's name appears, keep that text too (for its email and phone).
+    last = row.get("last_name") if row.get("sheet_lead") else ""
+    if last:
+        rx = re.compile(rf"\b{re.escape(last)}\b", re.I)
+        for url, text in lead.texts:
+            if rx.search(text):
+                c.setdefault("sheet_name_seen", url)
+                for w in windows(text, rx, 250, 3):
+                    c["chief_snippets"].append({"url": url, "text": w})
     all_text = " ".join(t for _, t in lead.texts)
     found = sorted({e.rstrip(".").lower() for e in EMAIL.findall(all_text)})
     doms = {ex.base_domain(d) for d in (domain, work_domain) if d}
@@ -227,7 +250,8 @@ def paid_lookup(c, lead, row, home, work_domain, fc):
             break
 
     if root:
-        links, map_id = fc.map(root, MAP_SEARCH)
+        terms = MAP_SEARCH_ACADEMY if row.get("academy_mode") == "yes" else MAP_SEARCH
+        links, map_id = fc.map(root, terms)
         c["firecrawl"].append({"map": root, "links": links or []})
         if links is None:
             return
@@ -247,7 +271,7 @@ def paid_lookup(c, lead, row, home, work_domain, fc):
             fc.feedback("scrape", job, lead.found_in([(url, ex.norm(md))]) if md else False,
                         url=url, missing=want)
         fc.feedback("map", map_id, lead.found(), url=root, missing=want,
-                    note=f"map search '{MAP_SEARCH}' to find the {want}")
+                    note=f"map search '{terms}' to find the {want}")
         return
 
     # No website at all: one search, then read the top 2 non-social results.
@@ -317,26 +341,27 @@ def needs_redo(key, c, row):
     return ex.extract(row, c)["research_confidence"] == "not found"
 
 
-def rows():
-    with open(ef.OUT_FULL, encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, help="only the first N leads still to do")
     ap.add_argument("--cap", type=int, default=250, help="Firecrawl credit cap for this run")
+    ap.add_argument("--dry-run", action="store_true", help="show what would be researched; free")
+    fire_batches.add_arg(ap)
     ap.add_argument("--redo-not-found", action="store_true",
                     help="one more try (better page picking) for booth/academy leads where "
                          "nobody was found; each lead is retried at most once")
     args = ap.parse_args()
-    single_run_lock(LOCK)
+    batch = fire_batches.get(args.batch)
+    OUT = batch["candidates"]
+    if not args.dry_run:
+        single_run_lock(LOCK)
 
     out = {}
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as fh:
             out = json.load(fh)
-    all_rows = rows()
+    # Rows already in Salesforce are never researched (owner's decision, 2026-12-09).
+    all_rows = [r for r in batch["rows"]() if not r.get("skip_research")]
     todo = [r for r in all_rows if r["sf_key"] not in out or needs_redo(r["sf_key"],
                                                                           out[r["sf_key"]], r)]
     if args.redo_not_found:
@@ -346,8 +371,17 @@ def main():
                  and ex.extract(r, out[r["sf_key"]])["research_confidence"] == "not found"]
     if args.limit:
         todo = todo[: args.limit]
-    print(f"{len(out)} leads saved; {len(todo)} to do "
+    print(f"[{args.batch}] {len(out)} leads saved; {len(todo)} to do "
           f"({sum(r['sf_key'] in out for r in todo)} redone with map + scrape)")
+    if args.dry_run:
+        paid = [r for r in todo if not r["sf_key"].startswith("websignup:")
+                and not (ex.is_decider(r["title"]) and not r.get("force_research"))
+                and r.get("force_research") is not False]
+        print(f"  free sources for all {len(todo)}; Firecrawl allowed, if free finds nobody, "
+              f"for {len(paid)} (cap {args.cap})")
+        for src in sorted({r["source"] for r in todo}):
+            print(f"  {src}: {sum(r['source'] == src for r in todo)}")
+        return
 
     fc = Firecrawl(args.cap)
     start = fc.balance()

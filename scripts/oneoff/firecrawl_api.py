@@ -86,6 +86,38 @@ def merge_save(path, updates, indent=1, sort_keys=False):
     os.replace(tmp, path)
 
 
+def _queue_path():
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from paths import EXPORTS
+    return os.path.join(EXPORTS, "firecrawl-feedback-queue.json")
+
+
+QUEUE = _queue_path()
+
+
+def queue_load():
+    import json
+    if not os.path.exists(QUEUE):
+        return {}
+    with open(QUEUE, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def queue_add(key, item):
+    merge_save(QUEUE, {key: {**item, "queued_at": time.strftime("%Y-%m-%dT%H:%M:%S")}},
+               sort_keys=True)
+
+
+def queue_remove(key):
+    import json
+    q = queue_load()
+    if q.pop(key, None) is not None:
+        tmp = QUEUE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(q, fh, indent=1, sort_keys=True)
+        os.replace(tmp, QUEUE)
+
+
 class Firecrawl:
     def __init__(self, cap, log=print):
         key = os.environ.get("FIRECRAWL_API_KEY")
@@ -98,6 +130,7 @@ class Firecrawl:
         self.calls = {k: 0 for k in COST}
         self.feedback_off = set()          # endpoints whose feedback was rejected
         self.daily_cap = False
+        self.queued = 0
         self._last = 0.0
 
     # -- plumbing ---------------------------------------------------------------
@@ -230,20 +263,35 @@ class Firecrawl:
         return rec, d
 
     # -- feedback (refunds) -----------------------------------------------------
-    def _feedback_result(self, endpoint, st, d):
+    # Every rating is honest: "good" only when the job produced what we needed. Firecrawl
+    # refunds 1 credit for a job's first rating, up to a daily limit. A rating made after
+    # the limit is hit earns nothing and probably counts as that job's first, so once the
+    # limit shows up the rest are queued, not sent, and `firecrawl_feedback_flush.py`
+    # sends them later (2026-12-09: ~85 refunds were lost this way on 2026-12-01).
+    def _submit(self, endpoint, path, body, key):
+        if endpoint in self.feedback_off:
+            return 0
+        if self.daily_cap:
+            queue_add(key, {"endpoint": endpoint, "path": path, "body": body})
+            self.queued += 1
+            return 0
+        st, d = self._req("POST", path, body, paid=False, timeout=30)
         if st == 200 and isinstance(d, dict):
             got = d.get("creditsRefunded") or 0
             self.refunded += got
             if d.get("dailyCapReached"):
                 self.daily_cap = True
+                self.log("    daily refund limit reached; further ratings are queued for "
+                         "firecrawl_feedback_flush.py")
             return got
         self.feedback_off.add(endpoint)
-        self.log(f"    feedback for {endpoint} rejected ({st}); turned off for this run")
+        self.log(f"    feedback for {endpoint} rejected ({st}: {str(d)[:120]}); "
+                 "turned off for this run")
         return 0
 
     def feedback(self, endpoint, job_id, good, url=None, missing=None, note=None):
         """map / scrape feedback. Skipped without a job id."""
-        if not job_id or self.daily_cap or endpoint in self.feedback_off:
+        if not job_id:
             return 0
         body = {"endpoint": endpoint, "jobId": job_id, "rating": "good" if good else "bad"}
         if url:
@@ -254,24 +302,22 @@ class Firecrawl:
             body["valuableSources"] = [{"url": url}]
         if not good:
             body["missingContent"] = [{"topic": missing or "the information requested"}]
-        st, d = self._req("POST", "feedback", body, paid=False, timeout=30)
-        return self._feedback_result(endpoint, st, d)
+        return self._submit(endpoint, "feedback", body, f"{endpoint}:{job_id}")
 
     def search_feedback(self, search_id, useful_positions, missing):
-        if not search_id or self.daily_cap or "search" in self.feedback_off:
+        if not search_id:
             return 0
         if useful_positions:
             body = {"rating": "good", "valuableResults": [
                 {"source": "web", "position": p} for p in useful_positions]}
         else:
             body = {"rating": "bad", "missingContent": [{"topic": missing}]}
-        st, d = self._req("POST", f"search/{search_id}/feedback", body, paid=False, timeout=30)
-        return self._feedback_result("search", st, d)
+        return self._submit("search", f"search/{search_id}/feedback", body, f"search:{search_id}")
 
     def alexandria_feedback(self, rating, rationale, token, email_domain):
         """Rate one verification, as the reply's own nextStep asks (endpoint "alexandria",
         the result's feedbackToken): 1 credit back per rated call, up to a daily limit."""
-        if not token or self.daily_cap or "alexandria" in self.feedback_off:
+        if not token:
             return 0
         body = {"endpoint": "alexandria", "rating": rating, "tokens": [token],
                 "requestedWebsite": {"url": f"https://{email_domain}",
@@ -280,13 +326,38 @@ class Firecrawl:
                 "objective": "check that fire-department lead emails are deliverable before "
                              "a marketing send",
                 "rationale": rationale}
-        st, d = self._req("POST", "feedback", body, paid=False, timeout=30)
-        return self._feedback_result("alexandria", st, d)
+        key = "alexandria:" + hashlib.sha1(token.encode()).hexdigest()[:24]
+        return self._submit("alexandria", "feedback", body, key)
+
+    def flush_queue(self):
+        """Send queued ratings until Firecrawl reports the daily limit again.
+        -> (sent, refunded, dropped, left)."""
+        q = queue_load()
+        sent = refunded = dropped = 0
+        for key, item in sorted(q.items(), key=lambda kv: kv[1].get("queued_at", "")):
+            st, d = self._req("POST", item["path"], item["body"], paid=False, timeout=30)
+            if st == 200 and isinstance(d, dict):
+                got = d.get("creditsRefunded") or 0
+                if d.get("dailyCapReached") and not got and not d.get("alreadySubmitted"):
+                    break                                  # still capped: keep it for later
+                sent += 1
+                refunded += got
+                queue_remove(key)
+                if d.get("dailyCapReached"):
+                    break
+            else:
+                # Rejected (too old, invalid, unknown job): resending won't help.
+                self.log(f"  dropped {key}: {st} {str(d)[:120]}")
+                dropped += 1
+                queue_remove(key)
+        self.refunded += refunded
+        return sent, refunded, dropped, len(queue_load())
 
     def summary(self):
         parts = ", ".join(f"{k} {v}" for k, v in self.calls.items() if v)
         return (f"Firecrawl: {self.spent} credits by our count ({parts or 'no calls'}), "
-                f"{self.refunded} refunded, cap {self.cap}")
+                f"{self.refunded} refunded, {self.queued} ratings queued for later, "
+                f"cap {self.cap}")
 
 
 def _find_key(obj, key):

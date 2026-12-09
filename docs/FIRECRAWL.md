@@ -77,6 +77,15 @@ Every rating is honest: `good` only when that job produced what we needed, other
   - email checks: 73 of 87 refunded
   - repeat jobs on the same website sometimes get nothing
   - **PDF pages are never refunded**
+- **The refund queue (since 2026-12-09).** Once Firecrawl reports `dailyCapReached`, a
+  rating sent that day earns nothing and probably counts as the job's first. The scripts
+  stop sending at that point and queue the rest in
+  `data/exports/firecrawl-feedback-queue.json`. That file is git-ignored because it holds
+  feedback tokens. `firecrawl_feedback_flush.py` sends the queue: it's free, it stops at
+  the limit again, and it drops anything Firecrawl rejects as too old. The runner flushes
+  before every paid run. Before this, about 85 refunds on 2026-12-01 were simply thrown
+  away. Firecrawl doesn't publish how long a job stays rateable, so the flush reports what
+  was actually accepted.
 
 ## Guards
 
@@ -101,16 +110,23 @@ PDFs while the script counted 1 credit per scrape. The full story is in `FIXES.m
    ignores) is released automatically when the process ends. Saves merge into the file on
    disk rather than replacing it.
 8. **Every step can be resumed.** Progress is saved after each lead or email, and a
-   re-run skips what's done. No email address is ever checked twice.
+   re-run skips what's done. No email address is ever checked twice, across batches too.
+
+`python scripts/oneoff/test_firecrawl_guards.py` checks guards 1–3, the spend counter and
+the refund queue against simulated Firecrawl replies. It's free, makes no network call,
+and should be run before any paid run and after any change to `firecrawl_api.py`.
 
 ## The scripts
 
 All are in `scripts/oneoff/`. One command runs the whole chain:
 
 ```
+python scripts/oneoff/test_firecrawl_guards.py                  # free: guards and refund queue
 python scripts/oneoff/run_fire_enrichment.py --dry-run          # free: what would run
 python scripts/oneoff/run_fire_enrichment.py                    # research cap 250, verify cap 150
 python scripts/oneoff/run_fire_enrichment.py --redo-not-found   # one more try for paid misses
+python scripts/oneoff/run_fire_enrichment.py --batch prospects-2026-12-09 --research-cap 300 --verify-cap 200
+python scripts/oneoff/firecrawl_feedback_flush.py               # free: claim queued refunds
 python scripts/oneoff/verify_fire_emails.py --probe a@b.gov     # 1 credit, prints the raw reply
 ```
 
@@ -192,6 +208,29 @@ Before a Salesforce push:
   decision.
 - **`LastName` can't be blank.** The push sends `Unknown`, which is the research queue
   convention.
+
+## Batches
+
+Every step takes `--batch`; the batches are defined in `scripts/oneoff/fire_batches.py`.
+The default is `leads-2026-11-23`, and on 2026-12-09 that batch was checked to produce
+byte-identical output to before.
+
+| Batch | Rows | Researched | Email-checked | Build step and output |
+|---|---|---|---|---|
+| `leads-2026-11-23` | the 100 leads in Salesforce | booth + academy (paid), sign-ups free only | booth + academy | `enrich_fire_leads.py` → `fire-leads-enriched-2026-11-23.csv` and the marketing CSV |
+| `prospects-2026-12-09` | the Top 50 academies + the FL 50+ departments (178) | the 139 not yet in Salesforce: 94 FL, 45 Top 50 | the same 139 | `build_prospect_outputs.py` → `top50-ff-academies-enriched-2026-12-09.csv`, `fl-fire-depts-50plus-enriched-2026-12-09.csv` |
+
+**Prospects-batch rules** (they don't apply to the old batch):
+- **Rows already in Salesforce are never researched.**
+- **Top 50 academies** look for the academy or training director. Titles also include
+  Executive Director, Superintendent, Chief of Training and State Fire Marshal.
+  - The **9 rows with a confirmed name and email get no lookup.**
+  - The rest are looked up. If the academy's site still shows the sheet's name, it's
+    marked confirmed. If it shows someone else, the note says so.
+- **Florida departments have no lead email to copy a pattern from.** A chief email is
+  either published, or guessed from another staff address on the department's *own* page
+  whose owner is named there. Guesses are always labelled. The address's domain may differ
+  from the site's, e.g. jacksonville.gov and @coj.net.
 
 ## Prospect lists (2026-12-09, not yet researched)
 

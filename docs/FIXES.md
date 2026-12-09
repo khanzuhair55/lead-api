@@ -6,6 +6,27 @@ in a sync pipeline. Newest first.
 
 ---
 
+## 2026-12-09 — refunds lost once Firecrawl's daily refund limit was hit
+
+**Commit:** this one.
+
+**Symptom.** On 2026-12-01, after about 120 refunds, every later rating returned
+`creditsRefunded: 0`: research refunded 0 of 35 calls, and email checks 15 of 51. Nothing
+failed or warned.
+
+**Cause.** Once `dailyCapReached` came back, `firecrawl_api.py` stopped rating, which was
+correct, since a rating sent during the limit earns nothing. But it kept no record of the
+jobs it hadn't rated, so they could never be rated later.
+
+**Fix.** After the limit, ratings go into `data/exports/firecrawl-feedback-queue.json`
+(git-ignored, as it holds feedback tokens). `firecrawl_feedback_flush.py` sends them the
+next day, stops at the limit again, and drops what Firecrawl rejects as too old.
+`run_fire_enrichment.py` flushes before every paid run. `test_firecrawl_guards.py`
+simulates a capped day and the flush. The 2026-12-01 jobs can't be recovered: their IDs
+were never kept.
+
+---
+
 ## 2026-12-01 — fire-lead research spent ~1,200 Firecrawl credits on PDFs while counting 57
 
 **Commit:** this one.
