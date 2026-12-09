@@ -193,6 +193,30 @@ Before a Salesforce push:
 - **`LastName` can't be blank.** The push sends `Unknown`, which is the research queue
   convention.
 
+## Prospect lists (2026-12-09, not yet researched)
+
+Two new lists, built for free from files already in hand: no Firecrawl, nothing written to
+Salesforce. Each has a `proposed_sf_key` for a later upsert. Rows whose organization
+already has a Lead are kept but flagged `already_in_salesforce = yes`, and stay out of any
+push (owner's decision, 2026-12-09).
+
+| List | Script | Output | Rows | Already a Lead | Contacts in hand |
+|---|---|---|---|---|---|
+| Top 50 Firefighter I & II academies, nationwide | `build_top50_academies.py` | `data/exports/top50-ff-academies-2026-12-09.csv` | 50 (tiers A 10 / B 20 / C 20) | 5 (FDNY, FL State Fire College, Valencia, Miami Dade College, Palm Beach State) | 43 named, 18 emails, 36 phones |
+| Florida fire departments with 50+ career firefighters | `build_fl_fire_prospects.py` | `data/exports/fl-fire-depts-50plus-2026-12-09.csv` | 128 (114 local, 14 military / NASA / airport / tribal / state) | 34 | HQ phone for all; no people yet |
+
+- **The Top 50 was ranked elsewhere.** The source is
+  `data/seeds/top50-ff12-academies-2026-11-09.xlsx`, compiled 2026-11-09; its Methodology
+  sheet gives the ranking. The script doesn't re-rank anything.
+- **What the script adds:**
+  - the Salesforce overlap, pinned by rank in `IN_SALESFORCE`
+  - registry size (career firefighters, stations) for the 11 department-run academies.
+    Four are pinned in `DEPT_FDID` because the name rule can't place them: "LA County",
+    "LA", and Dallas, which ties with DFW Airport.
+- **The Florida list is filtered on `Active Firefighters - Career ≥ 50`.** One row sits at
+  exactly 50 (Homestead AFB). It comes from the registry seed; the "USFA National
+  Directory List - Sorted.xlsx" handed over on 2026-12-09 has the same 389 Florida rows.
+
 ## Spend log
 
 | Date | What | Credits |
@@ -258,7 +282,12 @@ main thing it offers beyond the API we already use. It isn't configured. If it e
 it goes in `~/.claude.json` at local scope, not in `.mcp.json`, which would commit the
 key.
 
-## 5. A national prospect list is not built
-The registry supports a list of career departments with 50+ career firefighters, joined
-to grants. It hasn't been built. Don't apply the "no volunteers" filter to existing warm
-leads.
+## 5. Prospect lists: research and push not done
+The Florida 50+ list and the Top 50 academies are built (see "Prospect lists"). Not done
+yet:
+- **Florida:** find the chiefs, emails and inboxes for the 94 new departments.
+- **Top 50:** confirm the 8 "older source" leads and the 9 "title only" rows.
+- **Push to Salesforce:** waits on open item 3.
+
+A national (all-state) version of the Florida filter is one parameter away. Don't apply
+the "no volunteers" filter to existing warm leads.
