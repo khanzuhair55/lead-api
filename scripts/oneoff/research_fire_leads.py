@@ -38,6 +38,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -73,6 +74,7 @@ CHIEF = re.compile(r"fire\s+chief|chief\s+of\s+(the\s+)?(department|fire)|"
 LINK = re.compile(r"chief|staff|command|leadership|administration|directory|contact|about|"
                   r"meet|personnel|org", re.I)
 SOCIAL = re.compile(r"(^|[/.])(facebook|instagram|twitter|x|linkedin|youtube|tiktok)\.com", re.I)
+FREE_WORKERS = 4          # free page fetches in flight at once, per lead
 MAP_SEARCH = "fire chief staff command leadership director"
 MAP_SEARCH_ACADEMY = "fire academy director training staff contact"
 
@@ -197,19 +199,25 @@ def research(row, ffca, fc, paid_ok):
             text, links = got
             c["pages"].append(home)
             lead.add(home, text)
-            seen = {home}
+            # Up to 4 linked staff/contact pages, fetched 4 at a time (free, so no rate limit
+            # applies; 2026-12-10: one after another, slow sites took minutes per lead).
+            # Candidates keep their page order, so the same pages are chosen as before.
+            seen, cands = {home}, []
             for url, label in links:
-                if len(c["pages"]) >= 5:
-                    break
                 if url in seen or ex.site_domain(url) != domain:
                     continue
                 if LINK.search(label) or LINK.search(urlparse(url).path):
                     seen.add(url)
-                    sub = fetch_free(url)
-                    if sub:
-                        c["pages"].append(url)
-                        lead.add(url, sub[0])
-                    time.sleep(0.3)
+                    cands.append(url)
+            with ThreadPoolExecutor(max_workers=FREE_WORKERS) as pool:
+                for i in range(0, len(cands), FREE_WORKERS):
+                    if len(c["pages"]) >= 5:
+                        break
+                    batch = cands[i:i + FREE_WORKERS]
+                    for url, sub in zip(batch, pool.map(fetch_free, batch)):
+                        if sub and len(c["pages"]) < 5:
+                            c["pages"].append(url)
+                            lead.add(url, sub[0])
         else:
             c["pages_failed"] = home
 

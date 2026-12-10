@@ -232,7 +232,7 @@ byte-identical output to before.
   whose owner is named there. Guesses are always labelled. The address's domain may differ
   from the site's, e.g. jacksonville.gov and @coj.net.
 
-## Prospect lists (2026-12-09, not yet researched)
+## Prospect lists (2026-12-09, researched 2026-12-10)
 
 Two new lists, built for free from files already in hand: no Firecrawl, nothing written to
 Salesforce. Each has a `proposed_sf_key` for a later upsert. Rows whose organization
@@ -266,6 +266,8 @@ push (owner's decision, 2026-12-09).
 | 2026-12-01 | Verifier probe | 1 |
 | 2026-12-01 | Full run. Research counted 57, but the balance fell 1,267 (the PDF bug). Two overlapping runs added ~35. | ~1,300 |
 | 2026-12-01 | Email checks, about 140, mostly refunded | ~28 net |
+| 2026-12-09 | Prospects research, **stopped by hand at 27 of 139** (Top 50 ranks 1–29, academies only so far). Of the 27: 13 used no paid call, 10 used 1 map (1 credit), and 4 used a map plus 1–2 scrapes (2–3 credits). No search, no PDF, no call over 1 credit. Saved in `prospects-research-candidates-2026-12-09.json`; a re-run skips them. The run was stopped with Ctrl+C, so it printed no balance line; check the dashboard. | ~21 by saved calls |
+| 2026-12-10 | Prospects research resumed for the other 112, with free page fetches 4 at a time: 157 gross (map 73, scrape 52, search 16), 50 refunded, **64 ratings queued** for `firecrawl_feedback_flush.py` once the daily limit resets. Email checks: 50 addresses, all refunded. Balance 4,703 → 4,586 across both days. | **117 net** for both lists |
 
 On 2026-12-01 the balance went from 6,008 to 4,703. With today's guards, the same run
 would cost about 100 credits.
@@ -321,12 +323,19 @@ main thing it offers beyond the API we already use. It isn't configured. If it e
 it goes in `~/.claude.json` at local scope, not in `.mcp.json`, which would commit the
 key.
 
-## 5. Prospect lists: research and push not done
-The Florida 50+ list and the Top 50 academies are built (see "Prospect lists"). Not done
-yet:
-- **Florida:** find the chiefs, emails and inboxes for the 94 new departments.
-- **Top 50:** confirm the 8 "older source" leads and the 9 "title only" rows.
-- **Push to Salesforce:** waits on open item 3.
+## 5. Prospect lists: researched, not pushed
+Researched on 2026-12-10, for 117 credits net. Of the rows not already in Salesforce:
+- **Top 50 academies (45):** 38 have a named buyer and 16 an email, 12 of them
+  deliverable.
+- **Florida departments (94):** 42 have a named chief, mostly with no email: 12 emails,
+  10 deliverable.
 
-A national (all-state) version of the Florida filter is one parameter away. Don't apply
-the "no volunteers" filter to existing warm leads.
+Still to do:
+- **Florida emails.** City sites rarely publish them; 52 departments have no chief name
+  either.
+- **Names that need a check.** The `research_note` flags third-party sources and
+  "the sheet named X; the site now shows Y".
+- **The push to Salesforce,** which waits on open item 3.
+
+A national version of the Florida filter is one parameter away. Don't apply the "no
+volunteers" filter to existing warm leads.

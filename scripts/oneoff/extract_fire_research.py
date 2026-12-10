@@ -78,11 +78,17 @@ position title name address year award south north east west central long time f
 second third executive senior agency management institute leadership university
 national law enforcement criminal justice emergency medical on in at by for to of
 january february march april may june july august september october november december
-monday tuesday wednesday thursday friday saturday sunday""".split())
+monday tuesday wednesday thursday friday saturday sunday
+youth firesetter prevention education certification testing curriculum instructor student
+students course courses class classes registration
+image photo gallery disaster recovery resources toggle related pages links quick navigation
+custodian attn records search login portal""".split())
 # What may follow the name in a "<title> <Name>" match without the name belonging to the
 # next entry ("Fire Chief Damon Allen - Deputy Fire Chief" is Allen's own title).
 NEXT_TITLE = re.compile(r"^\s*[,\-–|:]?\s*(Deputy|Assistant|Division|Battalion|District|Captain|"
-                        r"Lieutenant|Chief|Director|Coordinator|Manager|Position|Title)\b")
+                        r"Lieutenant|Chief|Director|Coordinator|Manager|Position|Title|"
+                        r"Operations|Support|Technician|Specialist|Assistant|Administrative|"
+                        r"Office|Instructor|Program|Educational|Senior|Associate)\b")
 PREFIX_BAD = re.compile(r"(deputy|assistant|division|battalion|district|retired|former|"
                         r"honorary|past)\s*$", re.I)
 
@@ -104,8 +110,15 @@ def norm(text):
     return (text or "").replace("ﬂ", "fl").replace("ﬁ", "fi")
 
 
+# A capital inside a word means joined-up menu text ("FirefighterVolunteer"), unless it is a
+# surname prefix: DeWitt, McElroy, DiLallo, VanBrunt, O'Neil.
+CAMEL_OK = re.compile(r"^(Mc|Mac|De|Di|Da|La|Le|Van|Von|O')[A-Z][a-z]+$")
+
+
 def _ok(m, banned):
     words = [m.group("first"), m.group("last")]
+    if any(re.search(r"[a-z][A-Z]", w) and not CAMEL_OK.match(w) for w in words):
+        return False
     return all(w.lower() not in NOT_NAME and w.lower() not in banned for w in words)
 
 
@@ -331,7 +344,12 @@ def extract(row, c):
         last = re.sub(r"[^a-z]", "", out["buyer_name"].split()[-1].lower()
                       if not re.match(r"^(Jr|Sr|II|III|IV)$", out["buyer_name"].split()[-1])
                       else out["buyer_name"].split()[-2].lower())
-        pub = [e for e in c.get("emails", []) if last and last in e.split("@")[0]]
+        # The surname alone isn't enough: kelly.reed@ is not Caroline Reed (2026-12-10).
+        # The first name or its initial has to be there too.
+        first = re.sub(r"[^a-z]", "", out["buyer_name"].split()[0].lower())
+        pub = [e for e in c.get("emails", []) if last and last in e.split("@")[0]
+               and first and (first in e.split("@")[0] or e.split("@")[0].startswith(first[0])
+                              or e.split("@")[0].endswith(first[0]))]
         if pub:
             out.update(buyer_email=pub[0], buyer_email_basis="published on the department site")
         else:
