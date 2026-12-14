@@ -4,11 +4,49 @@ Written by `digest.py` after each Monday shortlist run, from the git history of
 `data/base-health.md` and `data/leads-shortlist.md`. No API calls, so every
 number here is something one of those reports recorded at the time.
 
-**As of:** 2026-12-07 (latest nightly health report)
+**As of:** 2026-12-14 (latest nightly health report)
 
-## Last week (2026-11-30 → 2026-12-07)
+## Last week (2026-12-07 → 2026-12-14)
 
-**Nightly runs:** 5 of 7 reported (WARN 5). Missed: 2026-12-01, 2026-12-06.
+**Nightly runs:** 7 of 7 reported (WARN 7). Missed: none.
+
+**Base** (compared with 2026-12-07):
+
+| table | rows |
+|---|---|
+| Awards | 8049 → 8205 (+156, +2%) |
+| Orgs | 4729 → 4832 (+103, +2%) |
+| Opportunities | 522 → 531 (+9, +2%) |
+| Events | 659 → 700 (+41, +6%) |
+
+Stale awards 45.3% → 44.8% (-0.5pp); stale orgs 27.1% → 26.8% (-0.3pp); empty `activityType` 35.1% → 34.6% (-0.5pp).
+
+**Shortlist:** 2549 → 2607 Orgs. Runs: 2026-12-14 +58/-0.
+
+58 new; by state: ME 16, WV 9, SD 8, CT 8, TN 4, WY 3, NH 3, VA 2.
+
+| top new | state | score |
+|---|---|---|
+| Williamson Memorial | WV | 150.7 |
+| Appalachian Healthy Aging at Home Initiative | WV | 115.3 |
+| McDowell County Commission on Aging (MCCOA) | WV | 101.7 |
+| Central Maine Highland Fire & EMS District 1 | ME | 89.8 |
+| McDowell County Commission on Aging | WV | 87.9 |
+| West Virginia University Institute for Community and Rural Health | WV | 87.7 |
+| MAHA Center | WV | 87.5 |
+| Williamson Memorial Hospital | VA | 86.7 |
+| Emergency Medical Services (EMS) grant recipients (25 projects) | SD | 84.6 |
+| Lincoln Emergency Medical Services | WV | 79.7 |
+
+**Changes** (excluding nightly and weekly automation):
+
+- 2026-12-10 `5fa8855` Research the Top 50 academies and FL 50+ departments: buyers, inboxes, email checks
+- 2026-12-09 `5fa541a` Research the Top 50 academies and FL 50+ departments; queue refunds past the daily limit
+- 2026-12-09 `b8ff712` Build the Top 50 FF I & II academy and Florida 50+ career department prospect lists
+
+## Last 2 weeks (2026-11-30 → 2026-12-14)
+
+**Nightly runs:** 12 of 14 reported (WARN 12). Missed: 2026-12-01, 2026-12-06.
 
 A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
 
@@ -16,19 +54,20 @@ A missed night means no health report was committed: the sync hung, died before 
 
 | table | rows |
 |---|---|
-| Awards | 7529 → 8049 (+520, +7%) |
-| Orgs | 4449 → 4729 (+280, +6%) |
-| Opportunities | 514 → 522 (+8, +2%) |
-| Events | 603 → 659 (+56, +9%) |
+| Awards | 7529 → 8205 (+676, +9%) |
+| Orgs | 4449 → 4832 (+383, +9%) |
+| Opportunities | 514 → 531 (+17, +3%) |
+| Events | 603 → 700 (+97, +16%) |
 
-Stale awards 49.1% → 45.3% (-3.8pp); stale orgs 31.2% → 27.1% (-4.1pp); empty `activityType` 32.8% → 35.1% (+2.2pp).
+Stale awards 49.1% → 44.8% (-4.3pp); stale orgs 31.2% → 26.8% (-4.4pp); empty `activityType` 32.8% → 34.6% (+1.8pp).
 
-**Shortlist:** 2387 → 2549 Orgs. Runs: 2026-12-07 +165/-3.
+**Shortlist:** 2387 → 2607 Orgs. Runs: 2026-12-07 +165/-3, 2026-12-14 +58/-0.
 
-165 new; by state: SC 48, KY 41, OH 30, WI 25, WV 5, DE 4, ID 3, TN 3.
+223 new; by state: SC 48, KY 41, OH 31, WI 25, ME 17, WV 14, CT 9, SD 8.
 
 | top new | state | score |
 |---|---|---|
+| Williamson Memorial | WV | 150.7 |
 | West Virginia School of Osteopathic Medicine (WVSOM) - Robert C. Byrd Clinic | WV | 140.1 |
 | Infinity Medical Solutions (DBA Infinity Family Healthcare) | SC | 137.1 |
 | Prisma Health - Upstate | SC | 132.7 |
@@ -36,83 +75,44 @@ Stale awards 49.1% → 45.3% (-3.8pp); stale orgs 31.2% → 27.1% (-4.1pp); empt
 | Self Regional Healthcare (Lakelands Region AI RPM) | SC | 118.3 |
 | WVU Research Corporation | WV | 115.7 |
 | West Virginia University (WVU) Research Corporation | WV | 115.7 |
+| Appalachian Healthy Aging at Home Initiative | WV | 115.3 |
 | Lake City Family Medicine, LLC (DBA Family Medicine Associates, LLC) | SC | 104 |
-| Healistic Wound Care Management Group | SC | 101.2 |
-| R. Bauer Vaughters, III, MD, Inc. | SC | 101.1 |
 
 3 dropped: Healistic Woundcare Management Group; Prisma Health-Upstate; University of Delaware - Department of Plant and Soil Sciences.
 
 **Changes** (excluding nightly and weekly automation):
 
+- 2026-12-10 `5fa8855` Research the Top 50 academies and FL 50+ departments: buyers, inboxes, email checks
+- 2026-12-09 `5fa541a` Research the Top 50 academies and FL 50+ departments; queue refunds past the daily limit
+- 2026-12-09 `b8ff712` Build the Top 50 FF I & II academy and Florida 50+ career department prospect lists
 - 2026-12-01 `8930f1a` Add a 25-column marketing CSV mapped to Salesforce Lead fields; drop lead notes
 - 2026-12-01 `1c9d3e5` Document Firecrawl use for lead enrichment in docs/FIRECRAWL.md
 - 2026-12-01 `205c276` Enrich the 100 fire leads for marketing: registry, grants, buyers, email checks
 
-## Last 2 weeks (2026-11-23 → 2026-12-07)
-
-**Nightly runs:** 12 of 14 reported (WARN 12). Missed: 2026-12-01, 2026-12-06.
-
-A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
-
-**Base** (compared with 2026-11-23):
-
-| table | rows |
-|---|---|
-| Awards | 7245 → 8049 (+804, +11%) |
-| Orgs | 4302 → 4729 (+427, +10%) |
-| Opportunities | 504 → 522 (+18, +4%) |
-| Events | 591 → 659 (+68, +12%) |
-
-Stale awards 50.1% → 45.3% (-4.8pp); stale orgs 32.5% → 27.1% (-5.4pp); empty `activityType` 31.5% → 35.1% (+3.5pp).
-
-**Shortlist:** 2324 → 2549 Orgs. Runs: 2026-11-30 +63/-0, 2026-12-07 +165/-3.
-
-227 new; by state: SC 60, KY 41, OH 32, WI 25, DE 15, WV 13, ND 12, KS 6.
-
-| top new | state | score |
-|---|---|---|
-| Careteam Plus | SC | 148.7 |
-| West Virginia School of Osteopathic Medicine (WVSOM) - Robert C. Byrd Clinic | WV | 140.1 |
-| Infinity Medical Solutions (DBA Infinity Family Healthcare) | SC | 137.1 |
-| Boone Memorial Hospital | WV | 135.8 |
-| Prisma Health - Upstate | SC | 132.7 |
-| Expand Remote Patient Monitoring & Assistive Technology | SC | 122.9 |
-| Ohio Hills Health Centers - Bellaire School-Based Health Center | OH | 121.1 |
-| Presbyterian College | SC | 120.5 |
-| Self Regional Healthcare (Lakelands Region AI RPM) | SC | 118.3 |
-| WVU Research Corporation | WV | 115.7 |
-
-2 dropped: Healistic Woundcare Management Group; Prisma Health-Upstate.
-
-**Changes** (excluding nightly and weekly automation):
-
-- 2026-12-01 `8930f1a` Add a 25-column marketing CSV mapped to Salesforce Lead fields; drop lead notes
-- 2026-12-01 `1c9d3e5` Document Firecrawl use for lead enrichment in docs/FIRECRAWL.md
-- 2026-12-01 `205c276` Enrich the 100 fire leads for marketing: registry, grants, buyers, email checks
-
-## Last 4 weeks (2026-11-09 → 2026-12-07)
+## Last 4 weeks (2026-11-16 → 2026-12-14)
 
 **Nightly runs:** 26 of 28 reported (WARN 26). Missed: 2026-12-01, 2026-12-06.
 
 A missed night means no health report was committed: the sync hung, died before the checks, or the machine was off. Check `sync.log`.
 
-**Base** (compared with 2026-11-09):
+**Base** (compared with 2026-11-16):
 
 | table | rows |
 |---|---|
-| Awards | 6106 → 8049 (+1943, +32%) |
-| Orgs | 3626 → 4729 (+1103, +30%) |
-| Opportunities | 483 → 522 (+39, +8%) |
-| Events | 565 → 659 (+94, +17%) |
+| Awards | 7173 → 8205 (+1032, +14%) |
+| Orgs | 4201 → 4832 (+631, +15%) |
+| Opportunities | 497 → 531 (+34, +7%) |
+| Events | 574 → 700 (+126, +22%) |
 
-Stale awards 47.3% → 45.3% (-2.0pp); stale orgs 29.3% → 27.1% (-2.2pp); empty `activityType` 23.3% → 35.1% (+11.7pp).
+Stale awards 45.5% → 44.8% (-0.8pp); stale orgs 27.0% → 26.8% (-0.1pp); empty `activityType` 32.6% → 34.6% (+2.0pp).
 
-**Shortlist:** 1988 → 2549 Orgs. Runs: 2026-11-16 +185/-6, 2026-11-17 +115/-0, 2026-11-23 +42/-0, 2026-11-30 +63/-0, 2026-12-07 +165/-3.
+**Shortlist:** 2167 → 2607 Orgs. Runs: 2026-11-17 +115/-0, 2026-11-23 +42/-0, 2026-11-30 +63/-0, 2026-12-07 +165/-3, 2026-12-14 +58/-0.
 
-569 new; by state: SC 65, NC 60, MD 51, WV 42, KY 41, WI 34, OH 33, ND 30.
+442 new; by state: SC 60, NC 51, KY 41, WI 34, OH 33, WV 26, DE 19, IN 19.
 
 | top new | state | score |
 |---|---|---|
+| Williamson Memorial | WV | 150.7 |
 | Careteam Plus | SC | 148.7 |
 | West Virginia School of Osteopathic Medicine (WVSOM) - Robert C. Byrd Clinic | WV | 140.1 |
 | Infinity Medical Solutions (DBA Infinity Family Healthcare) | SC | 137.1 |
@@ -120,14 +120,16 @@ Stale awards 47.3% → 45.3% (-2.0pp); stale orgs 29.3% → 27.1% (-2.2pp); empt
 | Prisma Health - Upstate | SC | 132.7 |
 | Expand Remote Patient Monitoring & Assistive Technology | SC | 122.9 |
 | Ohio Hills Health Centers - Bellaire School-Based Health Center | OH | 121.1 |
-| Community Health IT | ND | 120.6 |
 | Presbyterian College | SC | 120.5 |
 | West Virginia University Hospitals, Inc. | WV | 119.1 |
 
-8 dropped: HH Health System - Marshall LLC; Healistic Woundcare Management Group; Healthcare Authority of the City of Greenville - L.V. Stabler Hospital; Prisma Health-Upstate; UAB St. Vincent's Blount; UAB St. Vincent's Chilton; UAB St. Vincent's Chilton LLC; UAB St. Vincent's St. Clair.
+2 dropped: Healistic Woundcare Management Group; Prisma Health-Upstate.
 
 **Changes** (excluding nightly and weekly automation):
 
+- 2026-12-10 `5fa8855` Research the Top 50 academies and FL 50+ departments: buyers, inboxes, email checks
+- 2026-12-09 `5fa541a` Research the Top 50 academies and FL 50+ departments; queue refunds past the daily limit
+- 2026-12-09 `b8ff712` Build the Top 50 FF I & II academy and Florida 50+ career department prospect lists
 - 2026-12-01 `8930f1a` Add a 25-column marketing CSV mapped to Salesforce Lead fields; drop lead notes
 - 2026-12-01 `1c9d3e5` Document Firecrawl use for lead enrichment in docs/FIRECRAWL.md
 - 2026-12-01 `205c276` Enrich the 100 fire leads for marketing: registry, grants, buyers, email checks
@@ -142,10 +144,10 @@ Stale awards 47.3% → 45.3% (-2.0pp); stale orgs 29.3% → 27.1% (-2.2pp); empt
 
 ## Current warnings
 
-- row counts: Awards: 4459 → 8049 (+81%)
-- row counts: Events: 508 → 659 (+30%)
-- row counts: Opportunities: 459 → 522 (+14%)
-- row counts: Orgs: 2771 → 4729 (+71%)
-- null rates: Awards.activityType: 16.01% → 35.06% empty (+19.1pp) — 2822 of 8049 rows
-- stale drift: Awards: 3644 of 8049 rows (45.27%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
-- stale drift: Orgs: 1284 of 4729 rows (27.15%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
+- row counts: Awards: 4459 → 8205 (+84%)
+- row counts: Events: 508 → 700 (+38%)
+- row counts: Opportunities: 459 → 531 (+16%)
+- row counts: Orgs: 2771 → 4832 (+74%)
+- null rates: Awards.activityType: 16.01% → 34.58% empty (+18.6pp) — 2837 of 8205 rows
+- stale drift: Awards: 3673 of 8205 rows (44.77%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py
+- stale drift: Orgs: 1297 of 4832 rows (26.84%) not in this run's payload (baseline 725) — growing; consider prune_awards.py
