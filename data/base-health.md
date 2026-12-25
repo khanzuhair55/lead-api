@@ -4,34 +4,34 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-12-24 08:06 UTC  
+**Last run:** 2026-12-25 08:06 UTC  
 **Status:** WARN
 
 ## Checks
 
 | severity | group | detail |
 | --- | --- | --- |
-| OK | state codes | 24748 values across 5 columns: shape, membership and name agreement all clean |
+| OK | state codes | 24775 values across 5 columns: shape, membership and name agreement all clean |
 | OK | match keys | all keys present and unique across 5 columns (3 allowlisted keyless Orgs) |
-| WARN | row counts | Awards: 4459 → 9309 (+109%) |
-| WARN | row counts | Events: 508 → 726 (+43%) |
-| WARN | row counts | Opportunities: 459 → 558 (+22%) |
-| WARN | row counts | Orgs: 2771 → 5533 (+100%) |
-| WARN | null rates | Awards.activityType: 16.01% → 36.97% empty (+21.0pp) — 3442 of 9309 rows |
-| WARN | stale drift | Awards: 3916 of 9309 rows (42.07%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py |
-| WARN | stale drift | Orgs: 1400 of 5533 rows (25.3%) not in this run's payload (baseline 725) — growing; consider prune_awards.py |
-| WARN | duplicate awards | 6 stale awards are exact copies of a live one (RCJ reissued their ids): AK 6 — review `prune_awards.py --generate`, then --apply |
-| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 179 · 7–29 days 230 · 30+ days 1693 · before 2026-10-19 1814 |
+| WARN | row counts | Awards: 4459 → 9328 (+109%) |
+| WARN | row counts | Events: 508 → 727 (+43%) |
+| WARN | row counts | Opportunities: 459 → 559 (+22%) |
+| WARN | row counts | Orgs: 2771 → 5541 (+100%) |
+| WARN | null rates | Awards.activityType: 16.01% → 36.9% empty (+20.9pp) — 3442 of 9328 rows |
+| WARN | stale drift | Awards: 3942 of 9328 rows (42.26%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py |
+| WARN | stale drift | Orgs: 1415 of 5541 rows (25.54%) not in this run's payload (baseline 725) — growing; consider prune_awards.py |
+| WARN | duplicate awards | 16 stale awards are exact copies of a live one (RCJ reissued their ids): DE 10, AK 6 — review `prune_awards.py --generate`, then --apply |
+| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 195 · 7–29 days 237 · 30+ days 1696 · before 2026-10-19 1814 |
 
 ## Row counts
 
 | table | rows |
 | --- | --- |
-| Awards | 9309 |
-| Events | 726 |
+| Awards | 9328 |
+| Events | 727 |
 | Facilities | 9804 |
-| Opportunities | 558 |
-| Orgs | 5533 |
+| Opportunities | 559 |
+| Orgs | 5541 |
 | SORH Contacts | 416 |
 | SORHS | 51 |
 | SRHAS | 39 |
@@ -46,8 +46,8 @@ upserts, so anything RCJ stops returning stays. Not an error — see
 
 | table | in base | touched by sync | stale | rate |
 | --- | --- | --- | --- | --- |
-| Awards | 9309 | 5393 | 3916 | 42.07% |
-| Orgs | 5533 | 4133 | 1400 | 25.3% |
+| Awards | 9328 | 5386 | 3942 | 42.26% |
+| Orgs | 5541 | 4126 | 1415 | 25.54% |
 
 ## How long stale awards have been missing
 
@@ -57,20 +57,20 @@ award is really gone. Tracking began 2026-10-19.
 
 | missing for | awards |
 | --- | --- |
-| 1–6 days | 179 |
-| 7–29 days | 230 |
-| 30+ days | 1693 |
+| 1–6 days | 195 |
+| 7–29 days | 237 |
+| 30+ days | 1696 |
 | before 2026-10-19 | 1814 |
 
 ## Null rates on scoring fields
 
 | field | empty | total | rate |
 | --- | --- | --- | --- |
-| `Awards.activityType` | 3442 | 9309 | 36.97% |
-| `Awards.federalAmount` | 0 | 9309 | 0.0% |
-| `Awards.fiscalYear` | 1 | 9309 | 0.01% |
-| `Awards.programDescription` | 335 | 9309 | 3.6% |
-| `Awards.state` | 0 | 9309 | 0.0% |
+| `Awards.activityType` | 3442 | 9328 | 36.9% |
+| `Awards.federalAmount` | 0 | 9328 | 0.0% |
+| `Awards.fiscalYear` | 1 | 9328 | 0.01% |
+| `Awards.programDescription` | 335 | 9328 | 3.59% |
+| `Awards.state` | 0 | 9328 | 0.0% |
 | `SORHS.Contact Count` | 1 | 51 | 1.96% |
 | `SORHS.Email` | 0 | 51 | 0.0% |
 | `SRHAS.States Covered` | 0 | 39 | 0.0% |
