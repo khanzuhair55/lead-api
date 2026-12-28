@@ -1,0 +1,2372 @@
+{
+ "campaign": "701Vq00001RUZjVIAX",
+ "unmatched": [],
+ "plan": [
+  {
+   "Id": "00QVq00000yDpYPMA0",
+   "key": "websignup:20261001T045907Z",
+   "name": "Gabe Rosales",
+   "company": "Amador Fire Department",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://amadorfire.org/",
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 33,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Amador Fire Protection District \u00b7 Mostly career \u00b7 33 career FF \u00b7 17 volunteer FF \u00b7 8 stations \u00b7 Amador County \u00b7 USFA FDID 03006\nDept main line: 209-223-6391\nFederal grants since 2022: AFG FY2024 $32,601 (total $32,601)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpoXMAS",
+   "key": "websignup:20261015T184533Z",
+   "name": "Steve Plantz",
+   "company": "Andover Fire Rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 68,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Andover Fire Rescue \u00b7 Career \u00b7 68 career FF \u00b7 3 stations \u00b7 Essex County \u00b7 USFA FDID 09009\nDept main line: 978-623-3710\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yWr0EMAS",
+   "key": "flacademy:aparicio-levy-technical-college-hillsborough-county-fire-rescue",
+   "name": "Kenneth Forward",
+   "company": "Aparicio-Levy Technical College / Hillsborough County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.hillsboroughcounty.org/en/government/departments/fire",
+    "Title": "Training Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 1175,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Hillsborough County Fire Rescue \u00b7 Career \u00b7 1175 career FF \u00b7 47 stations \u00b7 Hillsborough County \u00b7 USFA FDID 03051\nDept main line: 813-272-6600\nDecision-maker: Jason Dougherty, Fire Chief, (813) 272-6600\nFederal grants since 2022: SAFER FY2024 $6,964,483; FP&S FY2024 $76,282; SAFER FY2023 $15,112,409 (total $22,153,175)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- https://www.hillsboroughcounty.org/en/government/departments/fire\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yWFr1MAG",
+   "key": "flacademy:barry-university",
+   "name": "Benjamin Alderson",
+   "company": "Barry University",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://barry.edu",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX98PMAS",
+   "key": "flacademy:braxton-college-bonita-springs-fire-control-rescue-district",
+   "name": "Richard Gonzalez",
+   "company": "Braxton College / Bonita Springs Fire Control & Rescue District",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.bonitafire.org/",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 102,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Bonita Springs Fire Control and Rescue District \u00b7 Career \u00b7 102 career FF \u00b7 7 stations \u00b7 Lee County \u00b7 USFA FDID 18042\nDept main line: 239-949-6200\nDecision-maker: Greg DeWitt, Fire Chief\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nResearch note: source is a dated document (2021); check this is still the chief; other names seen: Steven Slachta, Gregory L. DeWitt, James Murphy\nSources:\n- https://www.bonitafire.org/files/a05c817a8/2021-2022Finalbudget.pdf\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9A1MAK",
+   "key": "flacademy:brevard-county-fire-academy",
+   "name": "Chad Cawby",
+   "company": "Brevard County Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://www.brevardfl.gov/FireRescue",
+    "Title": "District Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 490,
+    "Dept_Inbox__c": "fire.rescue@brevardfl.gov",
+    "Email_Check__c": "Will bounce",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Brevard County Fire Rescue \u00b7 Mostly career \u00b7 490 career FF \u00b7 246 volunteer FF \u00b7 33 stations \u00b7 Brevard County \u00b7 USFA FDID 19182\nDept main line: 321-633-2056\nDecision-maker: James Stables, Fire Chief\nFederal grants since 2022: SAFER FY2022 $2,512,144 (total $2,512,144)\nEmail check: Will bounce, checked 2026-12-01\nDept inbox: fire.rescue@brevardfl.gov \u00b7 Deliverable\nSources:\n- http://www.brevardfl.gov/FireRescue\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDGXSMA4",
+   "key": "ffca2026:19140275",
+   "name": "Wayne Strawser",
+   "company": "Brevard County Fire Rescue",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://www.brevardfl.gov/FireRescue",
+    "Phone": "321-633-2056",
+    "Title": "District Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 490,
+    "Dept_Inbox__c": "fire.rescue@brevardfl.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Brevard County Fire Rescue \u00b7 Mostly career \u00b7 490 career FF \u00b7 246 volunteer FF \u00b7 33 stations \u00b7 Brevard County \u00b7 USFA FDID 19182\nPhone is the department main line (321-633-2056), not a direct number.\nDecision-maker: James Stables, Fire Chief\nFederal grants since 2022: SAFER FY2022 $2,512,144 (total $2,512,144)\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: fire.rescue@brevardfl.gov \u00b7 Deliverable\nSources:\n- http://www.brevardfl.gov/FireRescue\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9BdMAK",
+   "key": "flacademy:broward-fire-academy-broward-county-public-schools",
+   "name": "Mark Wilson",
+   "company": "Broward Fire Academy (Broward County Public Schools)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://browardschools.com",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDgZyMAK",
+   "key": "ffca2026:19136515",
+   "name": "Christopher Pavlos",
+   "company": "Cape Coral Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.capecoralfire.com",
+    "Phone": "239-574-0501",
+    "Title": "Fire Engineer",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 210,
+    "Dept_Inbox__c": "ccfire@capecoral.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Cape Coral Fire Department \u00b7 Career \u00b7 210 career FF \u00b7 11 stations \u00b7 Lee County \u00b7 USFA FDID 18022\nPhone is the department main line (239-574-0501), not a direct number.\nDecision-maker: Michael T. Russell, Fire Chief, (239) 242-3303\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: ccfire@capecoral.gov \u00b7 Deliverable\nSources:\n- https://www.capecoralfire.com/administration\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9ErMAK",
+   "key": "flacademy:chipola-college",
+   "name": "Robert Lemons",
+   "company": "Chipola College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.chipola.edu/academics/academic-departments/workforce-development/firefighting/",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01\nResearch note: The existing lead is the academy's decision-maker\nSources:\n- https://www.chipola.edu/academics/academic-departments/workforce-development/firefighting/"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9GTMA0",
+   "key": "flacademy:citrus-county-fire-training-center",
+   "name": "Alfred McClendon",
+   "company": "Citrus County Fire Training Center",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://citruscountyfire.com/",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 76,
+    "Dept_Inbox__c": "fireinfo@citruscountyfire.com",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Citrus County Fire Rescue \u00b7 Mostly career \u00b7 76 career FF \u00b7 20 volunteer FF \u00b7 12 stations \u00b7 Citrus County \u00b7 USFA FDID 47000\nDept main line: 352-527-5406\nDecision-maker: Craig Stevens, Fire Chief, (352) 527-5406\nFederal grants since 2022: SAFER FY2024 $2,099,565; AFG FY2024 $238,931; AFG FY2022 $636,287 (total $2,974,782)\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: fireinfo@citruscountyfire.com \u00b7 Deliverable\nSources:\n- http://citruscountyfire.com/\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDp6zMAC",
+   "key": "ffca2026:19136685",
+   "name": "Cande Flores",
+   "company": "City of Abilene - Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://abilenetx.gov",
+    "Phone": "325-676-6676",
+    "Title": "Fire Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 198,
+    "Dept_Inbox__c": "training@abilenetx.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Abilene Fire Department \u00b7 Career \u00b7 198 career FF \u00b7 8 stations \u00b7 Taylor County \u00b7 USFA FDID WC701\nPhone is the department main line (325-676-6676), not a direct number.\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: training@abilenetx.gov \u00b7 Deliverable\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpi5MAC",
+   "key": "websignup:20261012T154700Z",
+   "name": "Kerel Patman",
+   "company": "City of Atlanta Fire Rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.atlantaga.gov/index.aspx?page=187",
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 938,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: City of Atlanta Fire Rescue Department \u00b7 Career \u00b7 938 career FF \u00b7 37 stations \u00b7 Fulton County \u00b7 USFA FDID 06001\nDept main line: 404-546-7000\nFederal grants since 2022: AFG FY2023 $272,727 (total $272,727)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9I5MAK",
+   "key": "flacademy:city-of-hialeah-training-facility",
+   "name": "Scott Disbrow",
+   "company": "City of Hialeah Training Facility",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.hialeahfl.gov/",
+    "Title": "Division Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 284,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Hialeah Fire Department \u00b7 Career \u00b7 284 career FF \u00b7 8 stations \u00b7 Miami-Dade County \u00b7 USFA FDID 01022\nDept main line: 305-883-6900\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9JhMAK",
+   "key": "flacademy:city-of-miami-fire-rescue-training-center",
+   "name": "Arturo Gomez",
+   "company": "City of Miami Fire-Rescue Training Center",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.miamigov.com/Fire/pages/default.asp",
+    "Title": "Chief of Training",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 699,
+    "Dept_Inbox__c": "fire@miamigov.com",
+    "Email_Check__c": "Unverified",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Miami Fire-Rescue \u00b7 Career \u00b7 699 career FF \u00b7 14 stations \u00b7 Miami-Dade County \u00b7 USFA FDID 01042\nDept main line: 305-416-5401\nDecision-maker: Robert Hevia, Fire Chief (name from a third-party page; check it is current)\nFederal grants since 2022: SAFER FY2024 $4,096,633; AFG FY2024 $1,597,909; AFG FY2023 $1,743,491; AFG FY2022 $1,152,909 (total $8,590,942)\nEmail check: Unverified, checked 2026-12-01\nDept inbox: fire@miamigov.com \u00b7 Unverified\nResearch note: name only found on a third-party page; check it is current\nSources:\n- https://www.miami.gov/My-Government/Departments/Fire-Rescue\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDp0XMAS",
+   "key": "ffca2026:19136497",
+   "name": "Justin Bala",
+   "company": "City of Punta Gorda Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.ci.punta-gorda.fl.us/government/fire",
+    "Phone": "941-575-5529",
+    "Title": "Training Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 32,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: City of Punta Gorda Fire Department \u00b7 Mostly career \u00b7 32 career FF \u00b7 5 volunteer FF \u00b7 3 stations \u00b7 Charlotte County \u00b7 USFA FDID 53012\nPhone is the department main line (941-575-5529), not a direct number.\nDecision-maker: Holden Gibbs, Fire Chief\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDnzeMAC",
+   "key": "websignup:20261018T120458Z",
+   "name": "Carmelo Borges",
+   "company": "Cleveland fire",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.city.cleveland.oh.us",
+    "Title": "Fire fighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 790,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Cleveland Division of Fire \u00b7 Career \u00b7 790 career FF \u00b7 26 stations \u00b7 Cuyahoga County \u00b7 USFA FDID 18027\nDept main line: 216-664-6800\nFederal grants since 2022: AFG FY2022 $812,404; FP&S FY2022 $77,619 (total $890,024)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpa1MAC",
+   "key": "websignup:20261004T201933Z",
+   "name": "Jesus Armas",
+   "company": "Coconut Creek Fire Rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://coconutcreek.net",
+    "Title": "Division Chief of Training",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 82,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Coconut Creek Fire Rescue \u00b7 Career \u00b7 82 career FF \u00b7 3 stations \u00b7 Broward County \u00b7 USFA FDID 10021\nDept main line: 954-973-6706\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpRxMAK",
+   "key": "websignup:20260925T163133Z",
+   "name": "Adrian Mendoza",
+   "company": "Community Volunteer fire department",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null
+   },
+   "after": {
+    "Title": "Lieutenant",
+    "Industry": "Fire Department",
+    "LeadSource": "Website"
+   }
+  },
+  {
+   "Id": "00QVq00000yWwMUMA0",
+   "key": "flacademy:coral-springs-fire-academy",
+   "name": "Elizabeth Williams",
+   "company": "Coral Springs Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.coralsprings.org/Fire/",
+    "Title": "Operations Manager",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 164,
+    "Email_Check__c": "Unverified",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Coral Springs-Parkland Fire Department \u00b7 Career \u00b7 164 career FF \u00b7 8 stations \u00b7 Broward County \u00b7 USFA FDID 10151\nDept main line: 954-344-5934\nFederal grants since 2022: SAFER FY2024 $2,483,447; AFG FY2023 $40,455; AFG FY2022 $95,251; FP&S FY2022 $31,686 (total $2,650,839)\nEmail check: Unverified, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDeoIMAS",
+   "key": "ffca2026:19138729",
+   "name": "Jeff King",
+   "company": "Cross Plains Solutions",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://crossplainssolutions.com",
+    "Title": "VP Sales",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Risky (domain accepts all mail), checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDDBOMA4",
+   "key": "websignup:20261021T021249Z",
+   "name": "Stephen Smith",
+   "company": "Draper City",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null
+   },
+   "after": {
+    "Title": "FF Paramedic",
+    "Industry": "Fire Department",
+    "LeadSource": "Website"
+   }
+  },
+  {
+   "Id": "00QVq00000yWY5fMAG",
+   "key": "flacademy:eastern-florida-state-college",
+   "name": "Bill Klein",
+   "company": "Eastern Florida State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://easternflorida.edu",
+    "Title": "Department Chair",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9LJMA0",
+   "key": "flacademy:englewood-fire-department",
+   "name": "Krista Powell",
+   "company": "Englewood Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.englewood-fire.com",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 53,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Englewood Area Fire Control District \u00b7 Career \u00b7 53 career FF \u00b7 6 stations \u00b7 Sarasota County \u00b7 USFA FDID 16012\nDecision-maker: Kevin Easton, Fire Chief, (941) 474-3311, keaston@englewood-fire.com \u00b7 Deliverable\nFederal grants since 2022: AFG FY2024 $402,986 (total $402,986)\nEmail check: Deliverable, checked 2026-12-01\nResearch note: Englewood Area Fire Control District\nSources:\n- https://www.englewood-fire.com/leadership-command-staff\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9MvMAK",
+   "key": "flacademy:escambia-county-fire-department",
+   "name": "Joel Richardson",
+   "company": "Escambia County Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://myescambia.com/government/departments/ps/fire",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 169,
+    "Dept_Inbox__c": "fire@myescambia.com",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Escambia County Fire Rescue \u00b7 Mostly career \u00b7 169 career FF \u00b7 30 volunteer FF \u00b7 22 stations \u00b7 Escambia County \u00b7 USFA FDID 09023\nDept main line: 850-475-5530\nDecision-maker: Adam Harrison, Fire Chief, 850-475-5530\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: fire@myescambia.com \u00b7 Deliverable\nSources:\n- https://myescambia.com/contact-us/senior-staff\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpq9MAC",
+   "key": "websignup:20261016T013741Z",
+   "name": "Corey Hojek",
+   "company": "Evergreen Park",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 2,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Evergreen Park Fire Department \u00b7 Mostly volunteer \u00b7 2 career FF \u00b7 1 stations \u00b7 Cook County \u00b7 USFA FDID CS392\nDept main line: 708-422-2148\nDecision-maker: this lead.\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpuzMAC",
+   "key": "websignup:20261017T162851Z",
+   "name": "Salvatore Mallia",
+   "company": "FDNY",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.nyc.gov/fdny/",
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 10482,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Fire Department City of New York (FDNY) \u00b7 Career \u00b7 10482 career FF \u00b7 218 stations \u00b7 Kings County \u00b7 USFA FDID 31000\nDept main line: 718-999-2000\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yWsE3MAK",
+   "key": "flacademy:fire-academy-of-the-south-florida-state-college-at-jacksonville",
+   "name": "Michael Carpenter",
+   "company": "Fire Academy of the South (Florida State College at Jacksonville)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://fscj.edu",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yWwnuMAC",
+   "key": "flacademy:first-coast-technical-college",
+   "name": "Daniel Talbert",
+   "company": "First Coast Technical College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://fctc.edu",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9Q9MAK",
+   "key": "flacademy:first-responder-training-group",
+   "name": "Jay Marquez",
+   "company": "First Responder Training Group",
+   "source": "FL academy",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead."
+   }
+  },
+  {
+   "Id": "00QVq00000yWuUNMA0",
+   "key": "flacademy:flagler-county-fire-academy",
+   "name": "Gil Aspinwall",
+   "company": "Flagler County Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://www.flaglercounty.org/",
+    "Title": "Division Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 111,
+    "Dept_Inbox__c": "firemarshal@flaglercounty.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Flagler County Fire Rescue \u00b7 Mostly career \u00b7 111 career FF \u00b7 20 volunteer FF \u00b7 9 stations \u00b7 Flagler County \u00b7 USFA FDID 61091\nDept main line: 386-313-4200\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: firemarshal@flaglercounty.gov \u00b7 Risky (domain accepts all mail)\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpADMA0",
+   "key": "ffca2026:19136688",
+   "name": "Mike DiStefano",
+   "company": "Florida Division of State Fire Marshal",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.myfloridacfo.com/sfm/",
+    "Phone": "850-413-3609",
+    "Title": "Safety Section Supervisor",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 35,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Division of State Fire Marshal \u00b7 Career \u00b7 35 career FF \u00b7 1 stations \u00b7 Leon County \u00b7 USFA FDID 13042\nPhone is the department main line (850-413-3609), not a direct number.\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yWLTOMA4",
+   "key": "flacademy:florida-gateway-college",
+   "name": "Tracey Higdon",
+   "company": "Florida Gateway College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://fgc.edu",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yWItiMAG",
+   "key": "flacademy:florida-southwestern-state-college-naples-site",
+   "name": "Michael Jimenez",
+   "company": "Florida SouthWestern State College (Naples site)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://northcollierfire.com",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Will bounce",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Will bounce, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX96nMAC",
+   "key": "flacademy:florida-state-fire-college-bureau-of-fire-standards-training",
+   "name": "Eugenia Tucker",
+   "company": "Florida State Fire College (Bureau of Fire Standards & Training)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://myfloridacfo.com",
+    "Title": "Assistant Superintendent",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yCxY3MAK",
+   "key": "ffca2026:19136686",
+   "name": "Alejandro Krause",
+   "company": "Fort Myers Beach Fire Control District",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.fmbfire.org/",
+    "Phone": "239-590-4200",
+    "Title": "Paramedic",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 45,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Fort Myers Beach Fire Control District \u00b7 Career \u00b7 45 career FF \u00b7 4 stations \u00b7 Lee County \u00b7 USFA FDID 18102\nPhone is the department main line (239-590-4200), not a direct number.\nDecision-maker: Scott Wirth, Fire Chief, swirth@fmbfirefl.gov \u00b7 Deliverable\nFederal grants since 2022: AFG FY2022 $176,480 (total $176,480)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yWJoAMAW",
+   "key": "flacademy:george-stone-technical-college",
+   "name": "Kurt Larson",
+   "company": "George Stone Technical College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://ecsdfl.us",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Risky (domain accepts all mail), checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yCzupMAC",
+   "key": "ffca2026:19136681",
+   "name": "Vaughn Palmateer",
+   "company": "Greater Naples Fire Rescue District",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.greaternaplesfire.org",
+    "Phone": "239-348-7540",
+    "Title": "Captain",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 199,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Greater Naples Fire Rescue District \u00b7 Career \u00b7 199 career FF \u00b7 17 stations \u00b7 Collier County \u00b7 USFA FDID 64027\nPhone is the department main line (239-348-7540), not a direct number.\nDecision-maker: Chris Wolfe, Fire Chief\nFederal grants since 2022: SAFER FY2024 $2,815,234 (total $2,815,234)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDp3lMAC",
+   "key": "ffca2026:19136680",
+   "name": "Matt Nixon",
+   "company": "Greater Naples Fire Rescue District",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://greaternaplesfire.org/",
+    "Phone": "239-348-7540",
+    "Title": "Battalion Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 199,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Greater Naples Fire Rescue District \u00b7 Career \u00b7 199 career FF \u00b7 17 stations \u00b7 Collier County \u00b7 USFA FDID 64027\nPhone is the department main line (239-348-7540), not a direct number.\nDecision-maker: Chris Wolfe, Fire Chief\nFederal grants since 2022: SAFER FY2024 $2,815,234 (total $2,815,234)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yWrJbMAK",
+   "key": "flacademy:gulf-coast-state-college",
+   "name": "Kevin Granberg",
+   "company": "Gulf Coast State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://gulfcoast.edu",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpLVMA0",
+   "key": "ffca2026:19136744",
+   "name": "Brittney Smith",
+   "company": "Healing Hometown Heroes / FL Firefighters Safety & Health Collaborative",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://h3adventures.org",
+    "Title": "Peer Support Director / Eastern Central FL Regional Coordinator",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9RlMAK",
+   "key": "flacademy:hillsborough-community-college",
+   "name": "Kevin Reed",
+   "company": "Hillsborough Community College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://hccfl.edu",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDprlMAC",
+   "key": "websignup:20261016T034244Z",
+   "name": "Connor Armatrout",
+   "company": "Hillsborough county fire rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.hillsboroughcounty.org/en/government/departments/fire",
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 1175,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Hillsborough County Fire Rescue \u00b7 Career \u00b7 1175 career FF \u00b7 47 stations \u00b7 Hillsborough County \u00b7 USFA FDID 03051\nDept main line: 813-272-6600\nDecision-maker: Jason Dougherty, Fire Chief, (813) 272-6600\nFederal grants since 2022: SAFER FY2024 $6,964,483; FP&S FY2024 $76,282; SAFER FY2023 $15,112,409 (total $22,153,175)\nSources:\n- https://www.hillsboroughcounty.org/en/government/departments/fire\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX2ZyMAK",
+   "key": "flacademy:hollywood-fire-rescue",
+   "name": "James Russo",
+   "company": "Hollywood Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.hollywoodfl.org/index.aspx?nid=95",
+    "Title": "Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 206,
+    "Dept_Inbox__c": "firechief@hollywoodfl.org",
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Hollywood Fire Rescue & Beach Safety Department \u00b7 Career \u00b7 206 career FF \u00b7 6 stations \u00b7 Broward County \u00b7 USFA FDID 10052\nDept main line: 954-967-4248\nDecision-maker: this lead.\nFederal grants since 2022: AFG FY2022 $235,301 (total $235,301)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nDept inbox: firechief@hollywoodfl.org \u00b7 Risky (domain accepts all mail)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yCjIBMA0",
+   "key": "ffca2026:19136716",
+   "name": "Michael Choate",
+   "company": "Immokalee Fire Control District",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.immfire.com/",
+    "Phone": "239-657-2111",
+    "Title": "Past President / Fire Chief/District Manager",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 33,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Immokalee Fire Control District \u00b7 Mostly career \u00b7 33 career FF \u00b7 6 volunteer FF \u00b7 3 stations \u00b7 Collier County \u00b7 USFA FDID 64021\nPhone is the department main line (239-657-2111), not a direct number.\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9OYMA0",
+   "key": "flacademy:indian-river-state-college",
+   "name": "Michael Kemp",
+   "company": "Indian River State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://irsc.edu",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Dept_Inbox__c": "info@irsc.edu",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: info@irsc.edu \u00b7 Deliverable"
+   }
+  },
+  {
+   "Id": "00QVq00000yDhRDMA0",
+   "key": "websignup:20260927T134911Z",
+   "name": "Kevin Tovornik",
+   "company": "Individual (no department)",
+   "source": "Website sign-up",
+   "before": {
+    "LeadSource": null
+   },
+   "after": {
+    "LeadSource": "Website"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpjhMAC",
+   "key": "websignup:20261013T152916Z",
+   "name": "Aaron Furman",
+   "company": "Individual (no department)",
+   "source": "Website sign-up",
+   "before": {
+    "LeadSource": null
+   },
+   "after": {
+    "LeadSource": "Website"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9UzMAK",
+   "key": "flacademy:lake-technical-college-fire-academy",
+   "name": "Eric Harper",
+   "company": "Lake Technical College Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://lake.k12.fl.us",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDapWMAS",
+   "key": "websignup:20261010T000246Z",
+   "name": "Aidan Stiren",
+   "company": "Lake county FL fire rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://lakecountyfl.gov/offices/fire_rescue/",
+    "Title": "FF/PM",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 234,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Lake County Fire Rescue \u00b7 Career \u00b7 234 career FF \u00b7 27 stations \u00b7 Lake County \u00b7 USFA FDID 12251\nDept main line: 352-343-9458\nFederal grants since 2022: SAFER FY2024 $7,503,887; AFG FY2023 $391,364 (total $7,895,250)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9YDMA0",
+   "key": "flacademy:manatee-technical-college-fire-academy",
+   "name": "Jay Bush",
+   "company": "Manatee Technical College Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://manateeschools.net",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yWFvuMAG",
+   "key": "flacademy:marion-technical-college",
+   "name": "Unknown",
+   "company": "Marion Technical College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://marion.k12.fl.us",
+    "Title": "Fire Program Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: Raquel Freytes, Program Manager, raquel.freytes@marion.k12.fl.us \u00b7 Risky (domain accepts all mail)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nResearch note: The existing lead is the program's decision-maker"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpTZMA0",
+   "key": "websignup:20260926T083553Z",
+   "name": "Max Klainberg",
+   "company": "Mckownville fire department",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.mckfd.org/",
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: McKownville Fire Department \u00b7 Volunteer \u00b7 45 volunteer FF \u00b7 2 stations \u00b7 Albany County \u00b7 USFA FDID 01020\nDept main line: 518-489-4340\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX1duMAC",
+   "key": "flacademy:melbourne-fire-department",
+   "name": "Payton Jones",
+   "company": "Melbourne Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.melbourneflorida.org/",
+    "Title": "Training Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 138,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Melbourne Fire Department \u00b7 Career \u00b7 138 career FF \u00b7 8 stations \u00b7 Brevard County \u00b7 USFA FDID 19072\nDept main line: 321-608-6000\nDecision-maker: this lead.\nFederal grants since 2022: SAFER FY2022 $3,317,960 (total $3,317,960)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX3uEMAS",
+   "key": "flacademy:miami-dade-college-fire-academy",
+   "name": "Karls Paul-Noel",
+   "company": "Miami Dade College - Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://mdc.edu",
+    "Title": "Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9ZpMAK",
+   "key": "flacademy:miami-dade-fire-rescue-training",
+   "name": "Nicolas Morgado",
+   "company": "Miami-Dade Fire Rescue Training",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.miamidade.gov/MDFR/",
+    "Title": "Division Chief of Training",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 2094,
+    "Dept_Inbox__c": "mdfrd@miamidade.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Miami-Dade Fire Rescue Department \u00b7 Career \u00b7 2094 career FF \u00b7 71 stations \u00b7 Miami-Dade County \u00b7 USFA FDID 01032\nDept main line: 786-331-5000\nFederal grants since 2022: AFG FY2024 $69,565; AFG FY2023 $521,739; AFG FY2022 $931,478; AFG FY2022 $817,391 (total $2,340,174)\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: mdfrd@miamidade.gov \u00b7 Deliverable\nResearch note: Training Division phone only; no training chief named\nSources:\n- https://www.miamidade.gov/global/fire/contact-fire-rescue.page\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yWLTPMA4",
+   "key": "flacademy:monroe-county-training-academy",
+   "name": "Ryan Devitt",
+   "company": "Monroe County Training Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.monroecounty-fl.gov/783/Fire-Rescue",
+    "Title": "Training Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 160,
+    "Dept_Inbox__c": "contact_omb@monroecounty-fl.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Monroe County Fire Rescue \u00b7 Mostly career \u00b7 160 career FF \u00b7 10 stations \u00b7 Monroe County \u00b7 USFA FDID 38000\nDept main line: 305-289-6004\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: contact_omb@monroecounty-fl.gov \u00b7 Risky (domain accepts all mail)\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX0jSMAS",
+   "key": "flacademy:northwest-florida-state-college",
+   "name": "Greg Lloyd",
+   "company": "Northwest Florida State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://nwfsc.edu",
+    "Title": "Fire Academy Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDoxJMAS",
+   "key": "ffca2026:19136473",
+   "name": "Tim Hoyt",
+   "company": "Ocoee Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.ocoee.org/Departments/Fire/",
+    "Phone": "407-905-3140",
+    "Title": "Sr. Fire Inspector",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 62,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Ocoee Fire Department Station 25 \u00b7 Career \u00b7 62 career FF \u00b7 4 stations \u00b7 Orange County \u00b7 USFA FDID 07202\nPhone is the department main line (407-905-3140), not a direct number.\nDecision-maker: Thomas Smothers, Fire Chief\nEmail check: Deliverable, checked 2026-12-01\nResearch note: other names seen: Tom Smothers\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpIHMA0",
+   "key": "ffca2026:19136742",
+   "name": "Nickolas Tuten",
+   "company": "Orlando Firefighters Peer Support Team",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://offba.org",
+    "Title": "Engineer",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9d3MAC",
+   "key": "flacademy:osceola-county-fire-rescue",
+   "name": "Jon Haskett",
+   "company": "Osceola County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.osceola.org",
+    "Title": "Deputy Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 355,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Osceola County Department of Fire Rescue and EMS \u00b7 Career \u00b7 355 career FF \u00b7 16 stations \u00b7 Osceola County \u00b7 USFA FDID 26032\nFederal grants since 2022: SAFER FY2022 $5,442,360 (total $5,442,360)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpF3MAK",
+   "key": "ffca2026:19136735",
+   "name": "Ney Norwood",
+   "company": "Osceola County Fire Rescue and EMS Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.firefighterovertime.org/tag/executive-exemption/page/2/",
+    "Phone": "407-742-7000",
+    "Title": "Battalion Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 355,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Osceola County Department of Fire Rescue and EMS \u00b7 Career \u00b7 355 career FF \u00b7 16 stations \u00b7 Osceola County \u00b7 USFA FDID 26032\nPhone is the department main line (407-742-7000), not a direct number.\nFederal grants since 2022: SAFER FY2022 $5,442,360 (total $5,442,360)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yW0ATMA0",
+   "key": "flacademy:palm-beach-county-fire-rescue",
+   "name": "Peter Hund",
+   "company": "Palm Beach County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://pbc.gov",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 1400,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Palm Beach County Fire Rescue \u00b7 Mostly career \u00b7 1400 career FF \u00b7 75 volunteer FF \u00b7 51 stations \u00b7 Palm Beach County \u00b7 USFA FDID 06301\nDept main line: 561-616-7000\nFederal grants since 2022: SAFER FY2022 $8,091,025; FP&S FY2022 $85,643 (total $8,176,668)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9efMAC",
+   "key": "flacademy:palm-beach-state-college-fire-academy",
+   "name": "David Hamel",
+   "company": "Palm Beach State College Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.pbsc.edu/programs/firefighter-ccp.php",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Risky (domain accepts all mail), checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9gHMAS",
+   "key": "flacademy:pasco-county-fire-rescue-training-center",
+   "name": "David Ray",
+   "company": "Pasco County Fire Rescue Training Center",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.pascocountyfl.net/firerescue",
+    "Title": "Fire Program Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 601,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pasco County Fire Rescue \u00b7 Mostly career \u00b7 601 career FF \u00b7 146 volunteer FF \u00b7 27 stations \u00b7 Pasco County \u00b7 USFA FDID 28042\nDept main line: 813-929-2750\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpWnMAK",
+   "key": "websignup:20260930T222112Z",
+   "name": "Heath Turnbaugh",
+   "company": "Pasco County Fire and Rescue",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.pascocountyfl.net/firerescue",
+    "Title": "Firefighter/emt",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 601,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pasco County Fire Rescue \u00b7 Mostly career \u00b7 601 career FF \u00b7 146 volunteer FF \u00b7 27 stations \u00b7 Pasco County \u00b7 USFA FDID 28042\nDept main line: 813-929-2750\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9htMAC",
+   "key": "flacademy:pasco-hernando-state-college",
+   "name": "William Lingo",
+   "company": "Pasco-Hernando State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://phsc.edu",
+    "Title": "Fire Program Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDptNMAS",
+   "key": "websignup:20261017T050754Z",
+   "name": "Jason Williams",
+   "company": "Pegram Vol Fire dept",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://www.pegramfire.net/",
+    "Title": "Rescue Truck 17",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 1,
+    "Dept_Inbox__c": "info@pegramfire.net",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pegram Volunteer Fire Department \u00b7 Mostly volunteer \u00b7 1 career FF \u00b7 2 stations \u00b7 Cheatham County \u00b7 USFA FDID 11151\nDept main line: 615-646-6800\nDept inbox: info@pegramfire.net\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9jVMAS",
+   "key": "flacademy:pensacola-fire-department",
+   "name": "George Foss",
+   "company": "Pensacola Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://cityofpensacola.com",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 118,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pensacola Fire Department \u00b7 Career \u00b7 118 career FF \u00b7 6 stations \u00b7 Escambia County \u00b7 USFA FDID 09022\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpbdMAC",
+   "key": "websignup:20261009T234723Z",
+   "name": "Unknown",
+   "company": "Phoenix Fire Department",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.phoenix.gov/fire/",
+    "Title": "FF",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 1678,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Phoenix Fire Department \u00b7 Career \u00b7 1678 career FF \u00b7 58 stations \u00b7 Maricopa County \u00b7 USFA FDID 08203\nDept main line: 602-262-6297\nFederal grants since 2022: SAFER FY2024 $7,458,594 (total $7,458,594)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9mjMAC",
+   "key": "flacademy:plantation-fire-department",
+   "name": "Steve Merritt",
+   "company": "Plantation Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.plantation.org/government/departments/fire-department",
+    "Title": "Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 6,
+    "Email_Check__c": "Risky",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Plantation Fire Department \u00b7 Mostly volunteer \u00b7 6 career FF \u00b7 175 volunteer FF \u00b7 6 stations \u00b7 Broward County \u00b7 USFA FDID 10031\nDept main line: 954-797-2150\nDecision-maker: this lead.\nFederal grants since 2022: AFG FY2022 $14,839 (total $14,839)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpdFMAS",
+   "key": "websignup:20261010T003604Z",
+   "name": "Martin Smith",
+   "company": "Pleasant Hill Fire Dept.",
+   "source": "Website sign-up",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.cccfpd.org/",
+    "Title": "Asst. Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 216,
+    "Dept_Inbox__c": "info@cccfpd.org",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Contra Costa County Fire Protection District \u00b7 Mostly career \u00b7 216 career FF \u00b7 23 stations \u00b7 Contra Costa County \u00b7 USFA FDID 07090\nDept main line: 925-941-3300\nDecision-maker: Lewis Broschard, Fire Chief\nFederal grants since 2022: AFG FY2023 $1,454,545; FP&S FY2022 $400,106 (total $1,854,651)\nDept inbox: info@cccfpd.org\nSources:\n- https://www.cccfpd.org/\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9oLMAS",
+   "key": "flacademy:polk-county-fire-rescue",
+   "name": "Paul Shannon",
+   "company": "Polk County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.polk-county.net/",
+    "Title": "Deputy Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 578,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Polk County Fire Rescue \u00b7 Mostly career \u00b7 578 career FF \u00b7 16 volunteer FF \u00b7 45 stations \u00b7 Polk County \u00b7 USFA FDID 05102\nFederal grants since 2022: SAFER FY2024 $10,228,827 (total $10,228,827)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9rZMAS",
+   "key": "flacademy:pompano-beach-fire-rescue",
+   "name": "Donald Desmond",
+   "company": "Pompano Beach Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://pompanobeachfl.gov",
+    "Title": "Assistant Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 199,
+    "Email_Check__c": "Unverified",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pompano Beach Fire Rescue \u00b7 Career \u00b7 199 career FF \u00b7 6 stations \u00b7 Broward County \u00b7 USFA FDID 10172\nDept main line: 954-786-4510\nEmail check: Unverified, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yWUrgMAG",
+   "key": "flacademy:public-service-training-center-florida-gateway-college",
+   "name": "Thomas Brown",
+   "company": "Public Service Training Center (Florida Gateway College)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://fgc.edu",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpGfMAK",
+   "key": "ffca2026:19136738",
+   "name": "David Dachinger",
+   "company": "Responder Resilience",
+   "source": "FFCA booth",
+   "before": {
+    "Title": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Producer",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9tBMAS",
+   "key": "flacademy:ridge-fire-academy",
+   "name": "Jim Craw",
+   "company": "Ridge Fire Academy",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://polk-fl.net",
+    "Title": "Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpgTMAS",
+   "key": "websignup:20261012T143217Z",
+   "name": "Michelle Arndt",
+   "company": "Rockwood Volunteer Fire Department",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Firefighter Health Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Rockwood Fire Department \u00b7 Volunteer \u00b7 22 volunteer FF \u00b7 1 stations \u00b7 Manitowoc County \u00b7 USFA FDID 36130\nDept main line: 920-686-9785\nDecision-maker: this lead.\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yCvg9MAC",
+   "key": "ffca2026:19139109",
+   "name": "Lucas Karth",
+   "company": "San Carlos Park Fire Protection & Rescue Service District",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.sancarlosfire.org/index.html",
+    "Phone": "239-267-7525",
+    "Title": "Division Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 58,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: San Carlos Park Fire Protection & Rescue Service District \u00b7 Career \u00b7 58 career FF \u00b7 3 stations \u00b7 Lee County \u00b7 USFA FDID 18011\nPhone is the department main line (239-267-7525), not a direct number.\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9y1MAC",
+   "key": "flacademy:seminole-state-college-of-florida",
+   "name": "Shellie Lewis",
+   "company": "Seminole State College of Florida",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://seminolestate.edu",
+    "Title": "Program Manager",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpmvMAC",
+   "key": "websignup:20261014T024250Z",
+   "name": "Landon Garner",
+   "company": "Signal Mountain Fire Department",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Title": "Senior Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 29,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Signal Mountain Fire Department \u00b7 Career \u00b7 29 career FF \u00b7 2 stations \u00b7 Hamilton County \u00b7 USFA FDID 33173\nDept main line: 423-886-7075\nFederal grants since 2022: AFG FY2022 $36,290 (total $36,290)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpVBMA0",
+   "key": "websignup:20260930T093637Z",
+   "name": "John Price",
+   "company": "Silverton Fire company",
+   "source": "Website sign-up",
+   "before": {
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null
+   },
+   "after": {
+    "Title": "Firefighter",
+    "Industry": "Fire Department",
+    "LeadSource": "Website"
+   }
+  },
+  {
+   "Id": "00QVq00000yX23jMAC",
+   "key": "flacademy:south-florida-state-college",
+   "name": "Larry Taylor",
+   "company": "South Florida State College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://southflorida.edu",
+    "Title": "Fire Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yWQzKMAW",
+   "key": "flacademy:southwest-florida-fire-academy-lee-county-schools",
+   "name": "John R. Wayne",
+   "company": "Southwest Florida Fire Academy (Lee County Schools)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://leeschools.net",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDLX8MAO",
+   "key": "ffca2026:19139111",
+   "name": "Curtis Taylor",
+   "company": "St Johns County Fire and Rescue",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "http://www.sjcfl.us/FireRescue/index.aspx",
+    "Phone": "904-209-1747",
+    "Title": "Chaplain/Lieutenant",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 405,
+    "Dept_Inbox__c": "fireadmin@sjcfl.us",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Saint Johns County Fire Rescue \u00b7 Career \u00b7 405 career FF \u00b7 17 stations \u00b7 Saint Johns County \u00b7 USFA FDID 20151\nPhone is the department main line (904-209-1747), not a direct number.\nFederal grants since 2022: AFG FY2024 $325,827; SAFER FY2023 $7,060,872; AFG FY2022 $164,313 (total $7,551,011)\nEmail check: Deliverable, checked 2026-12-01\nDept inbox: fireadmin@sjcfl.us \u00b7 Deliverable (domain accepts all mail)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yWlR5MAK",
+   "key": "flacademy:st-petersburg-college-fire-training-center",
+   "name": "Steven Marfongella",
+   "company": "St. Petersburg College Fire Training Center",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://spcollege.edu",
+    "Title": "Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDp5NMAS",
+   "key": "ffca2026:19136682",
+   "name": "Anthony Dawkins",
+   "company": "Sumter County Fire & EMS",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Dept_Inbox__c": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.sumtercountyfl.gov/86/Fire-EMS",
+    "Phone": "352-689-4400",
+    "Title": "Chief Officer",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 116,
+    "Dept_Inbox__c": "administrativeservices@sumtercountyfl.gov",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Sumter County Fire and EMS \u00b7 Career \u00b7 116 career FF \u00b7 10 stations \u00b7 Sumter County \u00b7 USFA FDID 44015\nPhone is the department main line (352-689-4400), not a direct number.\nDecision-maker: Rob Hanson, Fire Chief, (352) 689-5400, rob.hanson@sumtercountyfl.gov \u00b7 Deliverable\nEmail check: Deliverable (domain accepts all mail), checked 2026-12-01\nDept inbox: administrativeservices@sumtercountyfl.gov\nResearch note: Chief listed on the county Fire & EMS page; email from the FFCA contact list\nSources:\n- https://www.ffca.org/assets/docs/SERP/serp%20erc%20contact%20list.pdf\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9zdMAC",
+   "key": "flacademy:suncoast-technical-college",
+   "name": "Charles Joseph",
+   "company": "Suncoast Technical College",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://sarasotacountyschools.net",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yXA1FMAW",
+   "key": "flacademy:tallahassee-state-college-florida-public-safety-institute",
+   "name": "Kermit Washington",
+   "company": "Tallahassee State College (Florida Public Safety Institute)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://tsc.fl.edu",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yX3vqMAC",
+   "key": "flacademy:tampa-fire-rescue-training-facility",
+   "name": "David Dittman",
+   "company": "Tampa Fire Rescue Training Facility",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.tampagov.net/fire-rescue",
+    "Title": "Division Training Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 703,
+    "Email_Check__c": "Unverified",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Tampa Fire Rescue \u00b7 Career \u00b7 703 career FF \u00b7 22 stations \u00b7 Hillsborough County \u00b7 USFA FDID 03072\nDept main line: 813-274-7011\nFederal grants since 2022: FP&S FY2024 $229,822; AFG FY2023 $22,727 (total $252,549)\nEmail check: Unverified, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDperMAC",
+   "key": "websignup:20261011T084650Z",
+   "name": "Michael Newton",
+   "company": "Tarrant Fire Department",
+   "source": "Website sign-up",
+   "before": {
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Phone": "205-849-2820",
+    "Title": "Firefighter Paramedic",
+    "Industry": "Fire Department",
+    "LeadSource": "Website",
+    "NumberOfEmployees": 14,
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Tarrant Fire & Rescue \u00b7 Mostly career \u00b7 14 career FF \u00b7 6 volunteer FF \u00b7 1 stations \u00b7 Jefferson County \u00b7 USFA FDID 00108\nPhone is the department main line (205-849-2820), not a direct number.\nFederal grants since 2022: AFG FY2024 $16,056 (total $16,056)\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDM50MAG",
+   "key": "ffca2026:19136717",
+   "name": "Xavier Miranda",
+   "company": "Temple Terrace Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.templeterrace.com/",
+    "Phone": "813-506-6700",
+    "Title": "Training Captain",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 51,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Temple Terrace Fire Department \u00b7 Career \u00b7 51 career FF \u00b7 2 stations \u00b7 Hillsborough County \u00b7 USFA FDID 03082\nPhone is the department main line (813-506-6700), not a direct number.\nDecision-maker: Ian M. Kemp, Fire Chief, 813-506-6700\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- https://www.templeterrace.gov/m/directory/employee?eid=41\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDovhMAC",
+   "key": "ffca2026:19136462",
+   "name": "Robert Goldenberg",
+   "company": "The Villages Public Safety (Fire Dept)",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.districtgov.org/departments/public-safety/public-safety.aspx",
+    "Phone": "352-205-8280",
+    "Title": "Captain Training",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 128,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Villages Public Safety Department \u00b7 Mostly career \u00b7 128 career FF \u00b7 3 volunteer FF \u00b7 8 stations \u00b7 Sumter County \u00b7 USFA FDID 44052\nPhone is the department main line (352-205-8280), not a direct number.\nDecision-maker: Brian Twiss, Fire Chief\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- https://www.districtgov.org/contact-us/leadership-team\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpJtMAK",
+   "key": "ffca2026:19136743",
+   "name": "Jenifer Robbins",
+   "company": "Titusville Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.titusville.com/190/Fire-Department",
+    "Phone": "321-567-3800",
+    "Title": "Firefighter/Paramedic",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 60,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Titusville Fire Department \u00b7 Career \u00b7 60 career FF \u00b7 4 stations \u00b7 Brevard County \u00b7 USFA FDID 19172\nPhone is the department main line (321-567-3800), not a direct number.\nDecision-maker: John Hustoles, Fire Chief, 321-567-3800, john.hustoles@titusville.com \u00b7 Deliverable\nFederal grants since 2022: SAFER FY2024 $385,304 (total $385,304)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDoyvMAC",
+   "key": "ffca2026:19136483",
+   "name": "Roddy Barnes",
+   "company": "Town of Davie Fire Rescue",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.daviefire.com/",
+    "Phone": "954-797-1213",
+    "Title": "Assistant Fire Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 147,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Town of Davie Fire Rescue \u00b7 Career \u00b7 147 career FF \u00b7 5 stations \u00b7 Broward County \u00b7 USFA FDID 10242\nPhone is the department main line (954-797-1213), not a direct number.\nDecision-maker: Jorge Gonzalez, Fire Chief, 954-797-1213\nFederal grants since 2022: AFG FY2022 $260,849 (total $260,849)\nEmail check: Deliverable (domain accepts all mail), checked 2026-12-01\nResearch note: Deputy Chief Frank Suriano, Assistant Chief Christopher Abramczyk (command staff page)\nSources:\n- https://www.davie-fl.gov/m/directory/department?did=71\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpOjMAK",
+   "key": "ffca2026:19139659",
+   "name": "Trip Barrs",
+   "company": "Treasure Island Fire Rescue",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Phone": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.mytreasureisland.org/residents/departments/fire_dept/index.php",
+    "Phone": "727-547-4590",
+    "Title": "Fire Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "NumberOfEmployees": 17,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Treasure Island Fire Rescue \u00b7 Career \u00b7 17 career FF \u00b7 1 stations \u00b7 Pinellas County \u00b7 USFA FDID 04172\nPhone is the department main line (727-547-4590), not a direct number.\nDecision-maker: this lead.\nEmail check: Deliverable (personal address), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yXA2rMAG",
+   "key": "flacademy:valencia-college-fire-rescue-institute",
+   "name": "Tracy Braley",
+   "company": "Valencia College Fire Rescue Institute",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://valenciacollege.edu",
+    "Title": "Program Director",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: this lead.\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yXA4TMAW",
+   "key": "flacademy:volusia-county-fire-training-center-with-daytona-state-college",
+   "name": "Daniel Pronovost",
+   "company": "Volusia County Fire Training Center (with Daytona State College)",
+   "source": "FL academy",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "NumberOfEmployees": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://www.volusia.org/fireservices/",
+    "Title": "Coordinator",
+    "Industry": "Fire Department",
+    "LeadSource": "Other",
+    "NumberOfEmployees": 199,
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Volusia County Fire Services \u00b7 Mostly career \u00b7 199 career FF \u00b7 50 volunteer FF \u00b7 23 stations \u00b7 Volusia County \u00b7 USFA FDID 08182\nDept main line: 386-736-5940\nDecision-maker: this lead.\nFederal grants since 2022: AFG FY2024 $104,171; AFG FY2023 $583,636 (total $687,807)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpN7MAK",
+   "key": "ffca2026:19139108",
+   "name": "Jeff McDowell",
+   "company": "WJArchitects",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://wjarc.com",
+    "Title": "Public Safety Director",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nEmail check: Deliverable, checked 2026-12-01"
+   }
+  },
+  {
+   "Id": "00QVq00000yDpDRMA0",
+   "key": "ffca2026:19136734",
+   "name": "Al Gothard",
+   "company": "Washington County Fire Department",
+   "source": "FFCA booth",
+   "before": {
+    "Website": null,
+    "Title": null,
+    "Industry": null,
+    "LeadSource": null,
+    "Email_Check__c": null,
+    "Enrichment_Notes__c": null
+   },
+   "after": {
+    "Website": "https://washingtonfl.com",
+    "Title": "District Chief",
+    "Industry": "Fire Department",
+    "LeadSource": "Trade Show",
+    "Email_Check__c": "Deliverable",
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDecision-maker: Justin Barron, Fire Chief (name from a third-party page; check it is current)\nEmail check: Deliverable, checked 2026-12-01\nResearch note: name only found on a third-party page; check it is current\nSources:\n- https://www.facebook.com/washingtoncountyfire/"
+   }
+  }
+ ]
+}

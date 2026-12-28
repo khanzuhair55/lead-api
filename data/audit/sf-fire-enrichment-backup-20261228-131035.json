@@ -1,0 +1,1135 @@
+[
+ {
+  "Id": "00QVq00000yDpYPMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpoXMAS",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWr0EMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWFr1MAG",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX98PMAS",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9A1MAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDGXSMA4",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9BdMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDgZyMAK",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9ErMAK",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9GTMA0",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDp6zMAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpi5MAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9I5MAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9JhMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDp0XMAS",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDnzeMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpa1MAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpRxMAK",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWwMUMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDeoIMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDDBOMA4",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWY5fMAG",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9LJMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9MvMAK",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpq9MAC",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpuzMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWsE3MAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWwnuMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9Q9MAK",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWuUNMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpADMA0",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWLTOMA4",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWItiMAG",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX96nMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yCxY3MAK",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWJoAMAW",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yCzupMAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDp3lMAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWrJbMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpLVMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9RlMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDprlMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX2ZyMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yCjIBMA0",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9OYMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDhRDMA0",
+  "before": {
+   "LeadSource": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpjhMAC",
+  "before": {
+   "LeadSource": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9UzMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDapWMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9YDMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWFvuMAG",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpTZMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX1duMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX3uEMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9ZpMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWLTPMA4",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX0jSMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDoxJMAS",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpIHMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9d3MAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpF3MAK",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yW0ATMA0",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9efMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9gHMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpWnMAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9htMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDptNMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9jVMAS",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpbdMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9mjMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpdFMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9oLMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9rZMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWUrgMAG",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpGfMAK",
+  "before": {
+   "Title": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9tBMAS",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpgTMAS",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yCvg9MAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9y1MAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpmvMAC",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpVBMA0",
+  "before": {
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX23jMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWQzKMAW",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDLX8MAO",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yWlR5MAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDp5NMAS",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Dept_Inbox__c": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX9zdMAC",
+  "before": {
+   "Website": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yXA1FMAW",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yX3vqMAC",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDperMAC",
+  "before": {
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDM50MAG",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDovhMAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpJtMAK",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDoyvMAC",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpOjMAK",
+  "before": {
+   "Website": null,
+   "Phone": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yXA2rMAG",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yXA4TMAW",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "NumberOfEmployees": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpN7MAK",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ },
+ {
+  "Id": "00QVq00000yDpDRMA0",
+  "before": {
+   "Website": null,
+   "Title": null,
+   "Industry": null,
+   "LeadSource": null,
+   "Email_Check__c": null,
+   "Enrichment_Notes__c": null
+  }
+ }
+]

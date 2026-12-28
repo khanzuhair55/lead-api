@@ -31,9 +31,26 @@ Set up by hand in the Salesforce UI; none of it is provisioned by code.
   `Street`, `City`, `State`, `PostalCode` was required — without it the sync
   can create a Lead but silently cannot write any contact detail. Verify with
   a `describe` call, not by reading the profile UI.
+  **Widened 2026-12-28** for the fire-lead enrichment: Read + Edit on `Title`,
+  `LeadSource`, `Industry`, `NumberOfEmployees` (before this they were hidden, which is
+  why titles sat in `Description`). `HasOptedOutOfEmail` and `DoNotCall` are visible
+  and currently editable; no script writes them, and read-only would be safer.
+  `MobilePhone` and `Rating` are visible too. Still no access to Account, Contact,
+  Opportunity, Task or the Setup objects (`PermissionSetAssignment`, `DuplicateRule`).
+  Campaign is read-only; CampaignMember is read/create/edit/delete.
 - **Custom fields on `Lead`** (created by hand):
   - `Airtable_Record_Id__c` — Text(255), External ID, Unique. The upsert key.
   - `Airtable_Source_Table__c` — Text(50). Which Airtable table the row came from.
+  - Added 2026-12-28 for enrichment (deliberately three, not one per fact: only what
+    marketing filters or sends on gets its own field):
+    - `Email_Check__c` — Picklist: Deliverable / Risky / Will bounce / Unverified. The
+      Orbisearch result for the Lead's **own** `Email`; blank when not checked.
+    - `Dept_Inbox__c` — Email. The department's general inbox; never one that bounces.
+    - `Enrichment_Notes__c` — Long Text(32,768). **Code-owned**, replaced whole on each
+      push: department size, main line, decision-maker, federal grants, email check
+      and sources. Kept apart from `Description` so booth notes are never touched.
+  - When a custom field is created, its FLS step lists profiles only: the permission
+    set needs Read + Edit ticked separately, or writes are silently dropped.
 
 Upserts use Salesforce's native external-ID upsert
 (`PATCH /sobjects/Lead/Airtable_Record_Id__c/{value}`), so re-running updates
@@ -336,6 +353,19 @@ pushed Airtable rows one-for-one. The other three have a null
 `Airtable_Record_Id__c` and predate or sit outside this sync — two 2025 leads
 (Oscar Health, ChenMed) and one 2026-09-04 test row. Query on
 `Airtable_Source_Table__c` rather than the raw Lead total.
+
+**Fire-lead enrichment pushed 2026-12-28** to the 100 Leads of the campaign
+"all florida (academies + signups) - marketing" (`701Vq00001RUZjVIAX`) by
+`scripts/oneoff/push_fire_enrichment_sf.py`, from `fire-leads-enriched-2026-11-23.csv`
+matched on `Airtable_Record_Id__c`. Standard fields are filled **only when empty**
+(written: LeadSource 100, Industry 93, Website 88, Title 87, NumberOfEmployees 57,
+Phone 20 = department main line, flagged in the notes); Email Check 77 (2 Will bounce:
+Cawby, Jimenez), Dept Inbox 16, Enrichment Notes 95. Never writes `Description`,
+`Status`, `Email` or the opt-out fields, and never a guessed email. LeadSource mapping:
+booth → Trade Show, sign-ups → Website, academies → Other (no academy value in the
+picklist yet; Industry is Fire Department for academies for the same reason). Plans
+and before-value backups: `data/audit/sf-fire-enrichment-{plan,backup}-20261228-*.json`.
+A re-run with no new data shows 0 changes.
 
 ---
 

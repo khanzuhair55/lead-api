@@ -1,0 +1,58 @@
+{
+ "campaign": "701Vq00001RUZjVIAX",
+ "unmatched": [],
+ "plan": [
+  {
+   "Id": "00QVq00000yX9LJMA0",
+   "key": "flacademy:englewood-fire-department",
+   "name": "Krista Powell",
+   "company": "Englewood Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Englewood Area Fire Control District \u00b7 Career \u00b7 53 career FF \u00b7 6 stations \u00b7 Sarasota County \u00b7 USFA FDID 16012\nDecision-maker: Kevin Easton, Fire Chief, (941) 474-3311, keaston@englewood-fire.com \u00b7 Deliverable\nFederal grants since 2022: AFG FY2024 $402,986 (total $402,986)\nEmail check: Deliverable, checked 2026-12-01\nResearch note: Englewood Area Fire Control District\nSources:\n- https://www.englewood-fire.com/leadership-command-staff\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   },
+   "after": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Englewood Area Fire Control District \u00b7 Career \u00b7 53 career FF \u00b7 6 stations \u00b7 Sarasota County \u00b7 USFA FDID 16012\nPhone is the department main line (941-474-3311), not a direct number.\nDecision-maker: Kevin Easton, Fire Chief, (941) 474-3311, keaston@englewood-fire.com \u00b7 Deliverable\nFederal grants since 2022: AFG FY2024 $402,986 (total $402,986)\nEmail check: Deliverable, checked 2026-12-01\nResearch note: Englewood Area Fire Control District\nSources:\n- https://www.englewood-fire.com/leadership-command-staff\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9d3MAC",
+   "key": "flacademy:osceola-county-fire-rescue",
+   "name": "Jon Haskett",
+   "company": "Osceola County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Osceola County Department of Fire Rescue and EMS \u00b7 Career \u00b7 355 career FF \u00b7 16 stations \u00b7 Osceola County \u00b7 USFA FDID 26032\nFederal grants since 2022: SAFER FY2022 $5,442,360 (total $5,442,360)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   },
+   "after": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Osceola County Department of Fire Rescue and EMS \u00b7 Career \u00b7 355 career FF \u00b7 16 stations \u00b7 Osceola County \u00b7 USFA FDID 26032\nPhone is the department main line (407-742-7000), not a direct number.\nFederal grants since 2022: SAFER FY2022 $5,442,360 (total $5,442,360)\nEmail check: Risky (domain accepts all mail), checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9jVMAS",
+   "key": "flacademy:pensacola-fire-department",
+   "name": "George Foss",
+   "company": "Pensacola Fire Department",
+   "source": "FL academy",
+   "before": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pensacola Fire Department \u00b7 Career \u00b7 118 career FF \u00b7 6 stations \u00b7 Escambia County \u00b7 USFA FDID 09022\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   },
+   "after": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Pensacola Fire Department \u00b7 Career \u00b7 118 career FF \u00b7 6 stations \u00b7 Escambia County \u00b7 USFA FDID 09022\nPhone is the department main line (850-436-5200), not a direct number.\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry"
+   }
+  },
+  {
+   "Id": "00QVq00000yX9oLMAS",
+   "key": "flacademy:polk-county-fire-rescue",
+   "name": "Paul Shannon",
+   "company": "Polk County Fire Rescue",
+   "source": "FL academy",
+   "before": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Polk County Fire Rescue \u00b7 Mostly career \u00b7 578 career FF \u00b7 16 volunteer FF \u00b7 45 stations \u00b7 Polk County \u00b7 USFA FDID 05102\nFederal grants since 2022: SAFER FY2024 $10,228,827 (total $10,228,827)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   },
+   "after": {
+    "Enrichment_Notes__c": "=== Enrichment (2026-12-28) ===\nDepartment: Polk County Fire Rescue \u00b7 Mostly career \u00b7 578 career FF \u00b7 16 volunteer FF \u00b7 45 stations \u00b7 Polk County \u00b7 USFA FDID 05102\nPhone is the department main line (863-519-7350), not a direct number.\nFederal grants since 2022: SAFER FY2024 $10,228,827 (total $10,228,827)\nEmail check: Deliverable, checked 2026-12-01\nSources:\n- USFA National Fire Department Registry\n- USAspending.gov (FEMA AFG / SAFER awards)"
+   }
+  }
+ ]
+}
