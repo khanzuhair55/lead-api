@@ -167,8 +167,11 @@ The Firecrawl client itself is `firecrawl_api.py`.
   same row.
 - **Other sites** (news, social) are used only when the department's own site has nothing,
   and are flagged "check".
-- **Email.** Either published, or guessed from the lead's own address pattern (first.last,
-  flast, …) on the lead's domain. A guess is always labelled in `buyer_email_basis`.
+- **Email.** Published only. Guessing from an address pattern was turned off on
+  2026-12-10 (`GUESS_EMAILS = False` in `extract_fire_research.py`), and earlier guesses
+  are stripped at build time (`enrich_fire_leads.is_guess`) with a note "guessed email X
+  removed". A published address must match the person's surname plus first name or
+  initial.
 - **Hand-checked research wins.** `data/exports/fire-leads-research-2026-11-23.json` is
   checked by hand and always overrides the automatic result. `research_source` says which
   one a row used.
@@ -227,10 +230,8 @@ byte-identical output to before.
   - The **9 rows with a confirmed name and email get no lookup.**
   - The rest are looked up. If the academy's site still shows the sheet's name, it's
     marked confirmed. If it shows someone else, the note says so.
-- **Florida departments have no lead email to copy a pattern from.** A chief email is
-  either published, or guessed from another staff address on the department's *own* page
-  whose owner is named there. Guesses are always labelled. The address's domain may differ
-  from the site's, e.g. jacksonville.gov and @coj.net.
+- **Florida departments:** a chief email counts only when it is published. No guessing
+  (since 2026-12-10).
 
 ## Prospect lists (2026-12-09, researched 2026-12-10)
 
@@ -306,10 +307,15 @@ These are flagged in `research_note`:
 - Hevia (City of Miami): miami.gov, which isn't the domain of the lead's email
 - DeWitt (Bonita Springs): from a 2021 budget
 
-Anything with a `buyer_email_basis` of "guessed" was verified, but a catch-all `safe` is
-weak.
+Guessed emails were removed on 2026-12-10 and are never pushed. A catch-all `safe` is
+still weak evidence.
 
-## 3. Nothing goes to Salesforce yet
+## 3. Salesforce
+
+Pushed 2026-12-28 to the 100 Leads of the "all florida" campaign; see `SALESFORCE.md`.
+The text below predates that push.
+
+### Before 2026-12-28: nothing went to Salesforce
 The CSV goes to marketing first; Salesforce writes wait for their approval. The
 marketing CSV's columns already say which Lead field each would go into (see "Marketing
 CSV"). A Salesforce-specific export is still to be built. Where enriched

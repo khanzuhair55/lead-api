@@ -47,7 +47,7 @@ CHECKS = os.path.join(EXPORTS, "fire-leads-email-checks-2026-12-01.json")    # v
 GRANTS = os.path.join(SEEDS, "usfa-afg-safer-awards-2026-12-01.csv")  # fetch_fire_grants.py
 OUT_FULL = os.path.join(EXPORTS, "fire-leads-enriched-2026-11-23.csv")
 OUT_TRIAL = os.path.join(EXPORTS, "fire-leads-trial-2026-11-23.csv")
-OUT_MARKETING = os.path.join(EXPORTS, "fire-leads-marketing-2026-12-01.csv")
+OUT_MARKETING = os.path.join(EXPORTS, "fire-leads-marketing-2026-12-02.csv")  # renamed by hand
 
 STATE_CODE = {v: k for k, v in ev.STATES.items()}
 
@@ -287,6 +287,12 @@ def verdict(checks, addr, full=True):
     return f"{c['status']} ({sub})" if full and sub and sub != "deliverable" else c["status"]
 
 
+def is_guess(r):
+    """True when a buyer email was built from an address pattern rather than published."""
+    text = f"{r.get('buyer_email_basis', '')} {r.get('research_confidence', '')}".lower()
+    return bool(r.get("buyer_email")) and "guess" in text
+
+
 def research_for(key, reviewed, auto, checks):
     """Buyer fields whole from the reviewed file when it has a buyer, else from the auto file;
     the other fields from reviewed when set, else auto. Statuses fall back to the checks."""
@@ -298,6 +304,13 @@ def research_for(key, reviewed, auto, checks):
         r[c] = rv.get(c) or au.get(c, "")
     if use_rv and rv.get("buyer_email") and not r["buyer_email_basis"]:
         r["buyer_email_basis"] = "reviewed by hand, 2026-11-23"
+    if is_guess(r):
+        # No guessed emails (owner's decision, 2026-12-10), including the three hand-reviewed
+        # trial rows whose address was built from the town's pattern.
+        r["research_note"] = "; ".join(x for x in (r["research_note"],
+                                                    f"guessed email {r['buyer_email']} removed") if x)
+        r.update(buyer_email="", buyer_email_status="", buyer_email_basis="",
+                 research_confidence="name published; no email")
     if r["buyer_email"] and not r["buyer_email_status"]:
         r["buyer_email_status"] = verdict(checks, r["buyer_email"])
     r["dept_email_status"] = verdict(checks, r["dept_email"])

@@ -51,13 +51,13 @@
   "current_website": "osufst.org",
   "buyer_name": "Caroline Reed",
   "buyer_title": "Director (Director position was posted in 2026 - confirm; alt: Ed Kirtley, ed.kirtley@okstate.edu)",
-  "buyer_email": "reedc@osufst.org",
+  "buyer_email": "",
   "buyer_phone": "800-304-5727",
   "dept_email": "",
   "research_source_url": "https://www.osufst.org/about-osu-fst/",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "name confirmed on the academy's site",
-  "buyer_email_basis": "guessed from the lastf pattern of huffm@osufst.org (Mark Huff, named on the page)"
+  "buyer_email_basis": ""
  },
  "top50:nys-academy-of-fire-science-office-of-fire-prevention-contro": {
   "current_website": "https://www.dhses.ny.gov/fire-training-programs",
@@ -1023,13 +1023,13 @@
   "current_website": "https://www.fortmyersfire.com/",
   "buyer_name": "Tracy McMillion",
   "buyer_title": "Fire Chief",
-  "buyer_email": "tmcmillion@cityftmyers.com",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "https://fortmyersfire.com/158/Chiefs-Message",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the flast pattern of cmulvey@cityftmyers.com (Chris Mulvey, named on the page)"
+  "buyer_email_basis": ""
  },
  "usfa:FL:36161": {
   "current_website": "https://waltonso.org/dedicated-to-public-safety-walton-county-fire-rescue-welcomes-first-ever-ems-chief",
@@ -1143,13 +1143,13 @@
   "current_website": "https://www.emfr.org/about-us/meet-the-staff",
   "buyer_name": "Henry Sheffield",
   "buyer_title": "Fire Chief",
-  "buyer_email": "hsheffield@emfr.org",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "admin@emfr.org",
   "research_source_url": "https://www.emfr.org/about-us/chiefs-welcome",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the flast pattern of lwhitehurst@emfr.org (Lee Whitehurst, named on the page)"
+  "buyer_email_basis": ""
  },
  "usfa:FL:38012": {
   "current_website": "https://www.cityofkeywest-fl.gov/1123/About-Us",

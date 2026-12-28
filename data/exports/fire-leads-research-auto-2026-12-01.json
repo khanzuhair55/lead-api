@@ -15,37 +15,37 @@
   "current_website": "https://www.ci.punta-gorda.fl.us/government/fire",
   "buyer_name": "Holden Gibbs",
   "buyer_title": "Fire Chief",
-  "buyer_email": "hgibbs@puntagordafl.gov",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the flast pattern of jbala@puntagordafl.gov"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136680": {
   "current_website": "https://greaternaplesfire.org/",
   "buyer_name": "Chris Wolfe",
   "buyer_title": "Fire Chief",
-  "buyer_email": "cwolfe@gnfire.org",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the flast pattern of vpalmateer@gnfire.org"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136462": {
   "current_website": "https://www.districtgov.org/departments/public-safety/public-safety.aspx",
   "buyer_name": "Brian Twiss",
   "buyer_title": "Fire Chief",
-  "buyer_email": "brian.twiss@districtgov.org",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "https://www.districtgov.org/contact-us/leadership-team",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the first.last pattern of robert.goldenberg@districtgov.org"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136483": {
   "current_website": "https://www.daviefire.com/",
@@ -75,13 +75,13 @@
   "current_website": "www.greaternaplesfire.org",
   "buyer_name": "Chris Wolfe",
   "buyer_title": "Fire Chief",
-  "buyer_email": "cwolfe@gnfire.org",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the flast pattern of vpalmateer@gnfire.org"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136682": {
   "current_website": "https://www.sumtercountyfl.gov/86/Fire-EMS",
@@ -147,25 +147,25 @@
   "current_website": "https://www.templeterrace.com/",
   "buyer_name": "Ian M. Kemp",
   "buyer_title": "Fire Chief",
-  "buyer_email": "ikemp@templeterrace.gov",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "other names seen: Ryan Crawford, Mike Tucker, Carlos Aviles",
-  "buyer_email_basis": "guessed from the flast pattern of xmiranda@templeterrace.gov"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136734": {
   "current_website": "https://washingtonfl.com",
   "buyer_name": "Justin Barron",
   "buyer_title": "Fire Chief",
-  "buyer_email": "jbarron@washingtonfl.com",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "",
   "research_source_url": "https://www.facebook.com/washingtoncountyfire/",
   "research_confidence": "name from a third-party page; check",
   "research_note": "name only found on a third-party page; check it is current",
-  "buyer_email_basis": "guessed from the flast pattern of agothard@washingtonfl.com"
+  "buyer_email_basis": ""
  },
  "ffca2026:19136735": {
   "current_website": "https://www.firefighterovertime.org/tag/executive-exemption/page/2/",
@@ -291,13 +291,13 @@
   "current_website": "http://www.brevardfl.gov/FireRescue",
   "buyer_name": "James Stables",
   "buyer_title": "Fire Chief",
-  "buyer_email": "james.stables@brevardfl.gov",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "fire.rescue@brevardfl.gov",
   "research_source_url": "http://www.brevardfl.gov/FireRescue",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the first.last pattern of wayne.strawser@brevardfl.gov"
+  "buyer_email_basis": ""
  },
  "websignup:20260925T163133Z": {
   "current_website": "",
@@ -615,13 +615,13 @@
   "current_website": "http://www.brevardfl.gov/FireRescue",
   "buyer_name": "James Stables",
   "buyer_title": "Fire Chief",
-  "buyer_email": "james.stables@brevardfl.gov",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "fire.rescue@brevardfl.gov",
   "research_source_url": "http://www.brevardfl.gov/FireRescue",
-  "research_confidence": "name published; email guessed",
+  "research_confidence": "name published; no email",
   "research_note": "",
-  "buyer_email_basis": "guessed from the first.last pattern of chad.cawby@brevardfl.gov"
+  "buyer_email_basis": ""
  },
  "flacademy:broward-fire-academy-broward-county-public-schools": {
   "current_website": "https://browardschools.com",
@@ -651,13 +651,13 @@
   "current_website": "http://citruscountyfire.com/",
   "buyer_name": "Craig Stevens",
   "buyer_title": "Fire Chief",
-  "buyer_email": "craig.stevens@citruscountyfire.com",
+  "buyer_email": "",
   "buyer_phone": "(352) 527-5406",
   "dept_email": "fireinfo@citruscountyfire.com",
   "research_source_url": "http://citruscountyfire.com/",
-  "research_confidence": "name published; email guessed",
-  "research_note": "other names seen: Open Records",
-  "buyer_email_basis": "guessed from the first.last pattern of alfred.mcclendon@citruscountyfire.com"
+  "research_confidence": "name published; no email",
+  "research_note": "",
+  "buyer_email_basis": ""
  },
  "flacademy:city-of-hialeah-training-facility": {
   "current_website": "https://www.hialeahfl.gov/",
@@ -675,13 +675,13 @@
   "current_website": "https://www.miami.gov/My-Government/Departments/Office-of-the-City-Manager/Chief-of-Staff-Joel-Bello",
   "buyer_name": "Robert Hevia",
   "buyer_title": "Fire Chief",
-  "buyer_email": "rhevia@miamigov.com",
+  "buyer_email": "",
   "buyer_phone": "",
   "dept_email": "fire@miamigov.com",
   "research_source_url": "https://www.miami.gov/My-Government/Departments/Fire-Rescue",
   "research_confidence": "name from a third-party page; check",
   "research_note": "name only found on a third-party page; check it is current",
-  "buyer_email_basis": "guessed from the flast pattern of agomez@miamigov.com"
+  "buyer_email_basis": ""
  },
  "flacademy:coral-springs-fire-academy": {
   "current_website": "https://www.coralsprings.gov/Government/City-Managers-Office/City-Management/Fire-Chief-Whalen",

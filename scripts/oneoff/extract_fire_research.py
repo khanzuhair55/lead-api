@@ -34,6 +34,7 @@ from paths import EXPORTS  # noqa: E402
 
 import enrich_fire_leads as ef  # noqa: E402
 
+GUESS_EMAILS = False      # owner's decision 2026-12-10: only published or given emails
 CANDIDATES = os.path.join(EXPORTS, "fire-leads-research-candidates-2026-12-01.json")
 OUT = os.path.join(EXPORTS, "fire-leads-research-auto-2026-12-01.json")
 
@@ -360,7 +361,10 @@ def extract(row, c):
                     row["last_name"] and out["buyer_name"].endswith(row["last_name"]):
                 pat = None                               # the sheet's own email is below
                 out.update(buyer_email=row["email"], buyer_email_basis="from the Top 50 sheet")
-            if pat and "/" not in company:
+            # No guessed emails (owner's decision, 2026-12-10): a pattern-built address is
+            # never used, even when a verifier says the mailbox exists. pattern_for and
+            # page_pattern stay for reference; GUESS_EMAILS turns them back on.
+            if pat and "/" not in company and GUESS_EMAILS:
                 parts = out["buyer_name"].replace(".", "").split()
                 first, lastn = parts[0], [p for p in parts[1:]
                                           if p not in ("Jr", "Sr", "II", "III", "IV")

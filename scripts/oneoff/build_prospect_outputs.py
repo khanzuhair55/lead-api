@@ -68,6 +68,11 @@ def main():
                 lead = rows_by_key[key].get("email", "")
                 r["lead_email_check"] = ef.email_check(ef.verdict(checks, lead)) if lead else ""
             r.update({c: a.get(c, "") for c in ADDED})
+            if ef.is_guess(r):                       # no guessed emails (2026-12-10)
+                r["research_note"] = "; ".join(x for x in (
+                    r["research_note"], f"guessed email {r['buyer_email']} removed") if x)
+                r.update(buyer_email="", buyer_email_basis="",
+                         research_confidence="name published; no email")
             r["buyer_email_check"] = (ef.email_check(ef.verdict(checks, r["buyer_email"]))
                                       if r["buyer_email"] else "")
             r["dept_email_check"] = (ef.email_check(ef.verdict(checks, r["dept_email"]))
