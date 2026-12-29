@@ -4,7 +4,7 @@ Written by `check_base_health.py`, which runs after the nightly sync. Checks
 field *contents*, not just that fields exist — see the module docstring for the
 two incidents that motivated it.
 
-**Last run:** 2026-12-28 08:06 UTC  
+**Last run:** 2026-12-29 08:06 UTC  
 **Status:** WARN
 
 ## Checks
@@ -14,21 +14,21 @@ two incidents that motivated it.
 | OK | state codes | 24777 values across 5 columns: shape, membership and name agreement all clean |
 | OK | match keys | all keys present and unique across 5 columns (3 allowlisted keyless Orgs) |
 | WARN | row counts | Awards: 4459 → 9329 (+109%) |
-| WARN | row counts | Events: 508 → 734 (+44%) |
+| WARN | row counts | Events: 508 → 736 (+45%) |
 | WARN | row counts | Opportunities: 459 → 559 (+22%) |
 | WARN | row counts | Orgs: 2771 → 5542 (+100%) |
 | WARN | null rates | Awards.activityType: 16.01% → 36.91% empty (+20.9pp) — 3443 of 9329 rows |
 | WARN | stale drift | Awards: 3967 of 9329 rows (42.52%) not in this run's payload (baseline 1814) — growing; consider prune_awards.py |
 | WARN | stale drift | Orgs: 1437 of 5542 rows (25.93%) not in this run's payload (baseline 725) — growing; consider prune_awards.py |
 | WARN | duplicate awards | 6 stale awards are exact copies of a live one (RCJ reissued their ids): AK 6 — review `prune_awards.py --generate`, then --apply |
-| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 63 · 7–29 days 342 · 30+ days 1748 · before 2026-10-19 1814 |
+| OK | awards gone | stale Awards by time missing from RCJ: 1–6 days 63 · 7–29 days 340 · 30+ days 1750 · before 2026-10-19 1814 |
 
 ## Row counts
 
 | table | rows |
 | --- | --- |
 | Awards | 9329 |
-| Events | 734 |
+| Events | 736 |
 | Facilities | 9804 |
 | Opportunities | 559 |
 | Orgs | 5542 |
@@ -58,8 +58,8 @@ award is really gone. Tracking began 2026-10-19.
 | missing for | awards |
 | --- | --- |
 | 1–6 days | 63 |
-| 7–29 days | 342 |
-| 30+ days | 1748 |
+| 7–29 days | 340 |
+| 30+ days | 1750 |
 | before 2026-10-19 | 1814 |
 
 ## Null rates on scoring fields
